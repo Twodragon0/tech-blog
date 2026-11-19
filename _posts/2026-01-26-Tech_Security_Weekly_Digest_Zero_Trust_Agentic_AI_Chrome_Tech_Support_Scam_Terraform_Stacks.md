@@ -10,9 +10,11 @@ last_modified_at: 2026-04-24T21:30:07+09:00
 description: '2026년 1월 26일 주요 기술/보안 뉴스: HashiCorp AI 에이전트 시대 비인간 ID(NHI) 관리 Zero Trust 전략, Google Chrome Gemini Nano 기반 온디바이스 기술지원 사기 탐지, Terraform Stacks 네이티브 모노레포 지원,...'
 excerpt: "2026년 01월 26일 수집한 15건의 보안 이슈 중 HashiCorp의 비인간 ID(NHI) 대규모 관리 전략 - · Gemini Nano 온디바이스 LLM으로 기술지원 사기 실시간 차단을 중심으로 영향 범위와 패치 우선순위를 분석합니다. 사안별 소스와 영향도를 표로 정리해 우선순위 판단 근거를 남겼습니다."
 image: /assets/images/2026-01-26-Tech_Security_Weekly_Digest_Zero_Trust_Agentic_AI_Chrome_Tech_Support_Scam_Terraform_Stacks.svg
-image_alt: Tech and Security Weekly Digest January 2026 - Zero Trust for AI Agents,
-  Chrome Scam Detection, Terraform Stacks
 layout: post
+image_alt: "Tech and Security Weekly Digest January 2026 - Zero Trust for AI Agents, Chrome Scam Detection, Terraform Stacks"
+keywords: [Security-Weekly, Zero-Trust, AI-Agents, Chrome-Security, Terraform, HashiCorp, Google-Security, Non-Human-Identity]
+title: "2026년 01월 26일 주간 보안 다이제스트: BYOVD EDR·DNS 유출·AI 에이전트 (5건)"
+toc: true
 tags:
 - Security-Weekly
 - Zero-Trust
@@ -26,9 +28,6 @@ tags:
 - Prompt-Injection
 - DevSecOps
 - '2026'
-keywords: [Security-Weekly, Zero-Trust, AI-Agents, Chrome-Security, Terraform, HashiCorp, Google-Security, Non-Human-Identity]
-title: "2026년 01월 26일 주간 보안 다이제스트: BYOVD EDR·DNS 유출·AI 에이전트 (5건)"
-toc: true
 redirect_from:
   - /posts/2026/01/Tech_Security_Weekly_Digest_Zero_Trust_Agentic_AI_Chrome_Tech_Support_Scam_Terraform_Stacks/
   - /posts/2026-01-26-Tech_Security_Weekly_Digest_Zero_Trust_Agentic_AI_Chrome_Tech_Support_Scam_Terraform_Stacks/

@@ -89,9 +89,8 @@ python3 scripts/verify_images_unified.py --all
 # Show posts with missing images
 python3 scripts/verify_images_unified.py --missing
 
-# 다음에 미사용 이미지 점검·정리할 때 (두 단계로 실행)
+# 이미지 검토 후보 확인 (읽기 전용, 삭제 목록이 아님)
 python3 scripts/verify_images_unified.py --unused
-python3 scripts/verify_images_unified.py --unused --move-unused-to-archive
 
 # Convert Korean filenames to English
 python3 scripts/rename_images_to_english.py --yes
@@ -99,6 +98,18 @@ python3 scripts/rename_images_to_english.py --yes
 # Generate Gemini CLI commands
 python3 scripts/verify_images_unified.py --all --generate-commands
 ```
+
+`--unused`는 루트 문서와 `_posts`, `_drafts`, `_includes`, `_layouts`,
+`_data`, `_sass`, `_plugins`, `pages`, `assets`의 텍스트 소스에서 이미지 참조를
+찾습니다. CSS의 상대 URL과 URL 쿼리·fragment도 처리하며, 참조된 이미지의
+PNG/WebP/AVIF·OG·카드 변형은 함께 보존합니다. 이미 `_unused_archive/`에 있는
+파일은 다시 정리 후보에 넣지 않습니다.
+
+소스에서 참조를 찾지 못해도 Liquid/JavaScript의 동적 경로, 빌드 시 변환되는
+경로, 외부 사이트·기존 공개 URL에서 사용할 수 있습니다. 결과만 보고 파일을
+삭제하거나 옮기지 마세요. 기존 `--move-unused-to-archive` 옵션은 실제 URL을
+바꾸는 파일 이동이므로, 렌더링 결과·외부 사용·복구 방법을 수동 검토한 경우에만
+사용합니다. 같은 stem의 다른 포맷은 중복 파일이라는 이유로 삭제하지 않습니다.
 
 ### Image Generation
 

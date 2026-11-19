@@ -5,7 +5,7 @@ date: 2026-06-11 09:38:20 +0900
 last_modified_at: 2026-06-11T09:38:20+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, Botnet, Patch, CVE]
-excerpt: "중국 연계 JDY 봇넷, 사이버 정찰 목적으로 1,500개 이상의 · Ivanti, Fortinet, SAP가 다수의 중요 취약점에 대한 등 2026년 06월 11일 보고된 30건의 보안/기술 이슈를 운영 관점에서 점검합니다. 영향받는 자산 식별과 SBOM 기반 의존성 패치, EDR 룰 보강 가이드를 다룹니다."
+excerpt: "중국 연계 JDY 봇넷 사이버 정찰 확산 · Ivanti, Fortinet, SAP 다수 중요 취약점 패치 등 2026년 06월 11일 보고된 30건의 보안/기술 이슈를 운영 관점에서 점검합니다. 영향받는 자산 식별과 SBOM 기반 의존성 패치, EDR 룰 보강 가이드를 다룹니다."
 description: "2026년 06월 11일 보안 뉴스 요약. The Hacker News, BleepingComputer 등 30건을 분석하고 중국 연계 JDY 봇넷, 사이버 정찰, Ivanti 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, Botnet, Patch]
 author: Twodragon

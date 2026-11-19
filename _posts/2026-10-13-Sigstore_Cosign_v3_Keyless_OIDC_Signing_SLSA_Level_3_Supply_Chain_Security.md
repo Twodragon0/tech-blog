@@ -72,29 +72,11 @@ CI 파이프라인부터 쿠버네티스 배포 게이트까지의 전체 무결
 
 ```mermaid
 flowchart LR
-    subgraph CI["GitHub Actions CI Pipeline"]
-        Build["Docker Build & Syft SBOM"]
-        OIDC["GitHub OIDC Token Provider"]
-        Cosign["Cosign v3 Keyless Signer"]
-    end
-
-    subgraph Sigstore["Sigstore Public Good Infrastructure"]
-        Fulcio["Fulcio Ephemeral CA"]
-        Rekor["Rekor Transparency Log"]
-    end
-
-    subgraph K8s["Production Kubernetes Cluster"]
-        Admission["Kyverno Admission Controller"]
-        Registry["OCI Container Registry"]
-    end
-
-    Build --> Cosign
-    OIDC -->|"1. JWT Token"| Fulcio
-    Fulcio -->|"2. 10m Cert"| Cosign
-    Cosign -->|"3. Push Signature"| Registry
-    Cosign -->|"4. Log Leaf"| Rekor
-    Registry --> Admission
-    Rekor -.->|"5. Verify Proof"| Admission
+    OIDC["GitHub OIDC Token"] -->|"1. Request Cert"| Fulcio["Fulcio CA (10m X.509)"]
+    Fulcio -->|"2. Ephemeral Cert"| Cosign["Cosign v3 Keyless Signer"]
+    Cosign -->|"3. Push .sig & SLSA"| Registry["OCI Container Registry"]
+    Cosign -->|"4. Append Merkle Leaf"| Rekor["Rekor Transparency Log"]
+    Registry & Rekor -->|"5. Admission Verify"| Kyverno["Kyverno ClusterPolicy"]
 ```
 
 ### 2.1 L1: OIDC 신원 확인 및 Fulcio 단기 인증서 발급
@@ -107,7 +89,7 @@ Cosign은 서명 결과물과 Syft로 생성된 SPDX/CycloneDX 형식의 SBOM(So
 빌드 환경이 소스 코드 체크아웃부터 컴파일, 컨테이너 패키징까지 독립된 격리 빌더에서 수행되었음을 증명하는 In-toto Attestation 규격의 문서를 생성하고 서명합니다.
 
 ### 2.4 L4: 쿠버네티스 Admission Controller 차단 게이트
-Kubernetes 클러스터에 파드가 스케줄링될 때 Kyverno가 OCI 레지스트리의 서명과 Rekor 로그를 실시간 검증하여, 정책을 통과하지 못한 이미지는 배포를 즉시 거부(`fail-closed`)합니다.
+Kubernetes 클러스터에 파드가 스케줄링될 때 Kyverno가 OCI 레지스트리의 서명과 Rekor 로그를 실시간 검증하여, 정책을 통과하지 못한 이미지를 배포 즉시 거부(`fail-closed`)합니다.
 
 ---
 
@@ -122,16 +104,11 @@ Kubernetes 클러스터에 파드가 스케줄링될 때 Kyverno가 OCI 레지�
 jobs:
   build-and-sign:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-      id-token: write
+    permissions: { contents: read, packages: write, id-token: write }
     steps:
       - uses: actions/checkout@v4
       - uses: sigstore/cosign-installer@v3.8.0
-      - run: |
-          cosign sign --yes \
-            ghcr.io/twodragon/payment-service:v2.0.0
+      - run: cosign sign --yes ghcr.io/twodragon/payment-service:v2.0.0
 ```
 
 ### 3.2 SLSA Level 3 빌드 출처 증명(Provenance) 서명
@@ -166,13 +143,7 @@ spec:
   rules:
     - name: verify-cosign
       match: { any: [{ resources: { kinds: ["Pod"] } }] }
-      verifyImages:
-        - imageReferences: ["ghcr.io/twodragon/*"]
-          attestors:
-            - entries:
-                - keyless:
-                    issuer: "https://token.actions.githubusercontent.com"
-                    subjectRegExp: "https://github.com/Twodragon0/.*"
+      verifyImages: [{ imageReferences: ["ghcr.io/twodragon/*"], attestors: [{ entries: [{ keyless: { issuer: "https://token.actions.githubusercontent.com", subjectRegExp: "https://github.com/Twodragon0/.*" } }] }] }]
 ```
 
 ---

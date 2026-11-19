@@ -78,25 +78,15 @@ summary_card:
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Dev as Developer / Engineer
-    participant IdP as Enterprise IdP (Okta / Entra)
-    participant SSO as AWS IAM Identity Center
-    participant STS as AWS STS (Session Token)
-    participant Res as AWS Target Account (S3/KMS/EC2)
-
-    Dev->>IdP: 1. SSO Login & MFA Authentication
-    IdP->>SSO: 2. SAML 2.0 Assertion (with User Attributes)
-    Note over SSO: Claims: Department=Security, Project=FinTech, Env=Prod
-    Dev->>SSO: 3. Select Target AWS Account & Permission Set
-    SSO->>STS: 4. AssumeRoleWithSAML (Inject Dynamic Session Tags)
-    STS-->>Dev: 5. Temporary Credentials with aws:PrincipalTag
-    Dev->>Res: 6. API Call (e.g., s3:GetObject, kms:Decrypt)
-    Note over Res: Evaluates Condition: aws:PrincipalTag == aws:ResourceTag
-    alt Tags Match (Department == Security & Project == FinTech)
-        Res-->>Dev: 7a. 200 OK (Access Granted)
-    else Tags Mismatch or Missing
-        Res-->>Dev: 7b. 403 AccessDenied (Explicit Deny)
-    end
+    actor Dev as Engineer
+    participant IdP as Enterprise IdP
+    participant SSO as IAM Identity Center
+    participant STS as AWS STS
+    participant Res as Target AWS Resource
+    Dev->>IdP: 1. SSO Login + Phishing-Resistant MFA
+    IdP->>SSO: 2. SAML 2.0 Assertion (Dept, Project, Env)
+    SSO->>STS: 3. AssumeRoleWithSAML + Inject PrincipalTag
+    Dev->>Res: 4. API Call Checked Against ResourceTag == PrincipalTag
 ```
 
 ### 2.1 인증 및 속성 주입 메커니즘
@@ -118,15 +108,8 @@ IAM Identity Center의 **Permission Set**에 단 한 번만 등록하여 모든 
   "Version": "2012-10-17",
   "Statement": [{
     "Sid": "AllowResourceAccessIfTagsMatch",
-    "Effect": "Allow",
-    "Action": ["s3:GetObject", "s3:PutObject", "kms:Decrypt"],
-    "Resource": "*",
-    "Condition": {
-      "StringEquals": {
-        "aws:ResourceTag/Department": "${aws:PrincipalTag/Department}",
-        "aws:ResourceTag/Project": "${aws:PrincipalTag/Project}"
-      }
-    }
+    "Effect": "Allow", "Action": ["s3:GetObject", "s3:PutObject", "kms:Decrypt"], "Resource": "*",
+    "Condition": { "StringEquals": { "aws:ResourceTag/Department": "${aws:PrincipalTag/Department}", "aws:ResourceTag/Project": "${aws:PrincipalTag/Project}" } }
   }]
 }
 ```
@@ -140,14 +123,8 @@ IAM Identity Center의 **Permission Set**에 단 한 번만 등록하여 모든 
   "Version": "2012-10-17",
   "Statement": [{
     "Sid": "DenyModifyingGovernanceTags",
-    "Effect": "Deny",
-    "Action": ["tag:UntagResources", "tag:TagResources"],
-    "Resource": "*",
-    "Condition": {
-      "ForAnyValue:StringEquals": {
-        "aws:TagKeys": ["Department", "Project", "Environment"]
-      }
-    }
+    "Effect": "Deny", "Action": ["tag:UntagResources", "tag:TagResources"], "Resource": "*",
+    "Condition": { "ForAnyValue:StringEquals": { "aws:TagKeys": ["Department", "Project", "Environment"] } }
   }]
 }
 ```
@@ -161,14 +138,8 @@ IAM Identity Center의 **Permission Set**에 단 한 번만 등록하여 모든 
   "Version": "2012-10-17",
   "Statement": [{
     "Sid": "RequirePermissionBoundaryOnRoleCreation",
-    "Effect": "Deny",
-    "Action": ["iam:CreateRole", "iam:PutRolePermissionsBoundary"],
-    "Resource": "*",
-    "Condition": {
-      "StringNotEquals": {
-        "iam:PermissionsBoundary": "arn:aws:iam::*:policy/EnterpriseBoundary"
-      }
-    }
+    "Effect": "Deny", "Action": ["iam:CreateRole", "iam:PutRolePermissionsBoundary"], "Resource": "*",
+    "Condition": { "StringNotEquals": { "iam:PermissionsBoundary": "arn:aws:iam::*:policy/EnterpriseBoundary" } }
   }]
 }
 ```

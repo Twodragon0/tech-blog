@@ -1,102 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <title>FALCO 0 38 MODERN EBPF K8S</title>
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b1120"/>
-      <stop offset="52%" stop-color="#121a2f"/>
-      <stop offset="100%" stop-color="#170f25"/>
-    </linearGradient>
-    <linearGradient id="panel" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#111827" stop-opacity="0.86"/>
-    </linearGradient>
-    <pattern id="microGrid" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M36 0H0V36" fill="none" stroke="#334155" stroke-width="1" opacity="0.25"/>
-      <circle cx="18" cy="18" r="1.2" fill="#a78bfa" opacity="0.15"/>
-    </pattern>
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="10" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="sg" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="36"/>
-    </filter>
-    <filter id="shadow" x="-30%" y="-30%" width="180%" height="180%">
-      <feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="#020617" flood-opacity="0.42"/>
-    </filter>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#microGrid)"/>
-  <circle cx="202" cy="150" r="190" fill="#a78bfa" opacity="0.08" filter="url(#sg)"/>
-  <circle cx="1020" cy="486" r="220" fill="#6d28d9" opacity="0.08" filter="url(#sg)"/>
-  <circle cx="920" cy="160" r="140" fill="#38bdf8" opacity="0.04" filter="url(#sg)"/>
-  <path d="M0 96 C224 46 426 44 654 118 L654 630 L0 630 Z" fill="#020617" opacity="0.24"/>
-  <path d="M0 526 C248 490 426 486 654 548" fill="none" stroke="#475569" stroke-width="1.2" opacity="0.22"/>
-  <rect x="720" y="132" width="388" height="292" rx="28" fill="url(#panel)" stroke="#a78bfa" stroke-opacity="0.28" stroke-width="1.4" filter="url(#shadow)"/>
-  <rect x="738" y="150" width="352" height="256" rx="22" fill="none" stroke="#334155" stroke-opacity="0.7" stroke-width="1"/>
-  <rect x="742" y="152" width="108" height="12" rx="6" fill="#a78bfa" opacity="0.28"/>
-  <rect x="864" y="152" width="72" height="12" rx="6" fill="#334155" opacity="0.55"/>
-  <rect x="948" y="152" width="48" height="12" rx="6" fill="#334155" opacity="0.35"/>
-  
-  <path d="M704 148 C792 118 892 122 980 176" fill="none" stroke="#67e8f9" stroke-width="1.3" opacity="0.24"/>
-  <path d="M716 430 C804 462 914 458 1010 390" fill="none" stroke="#f59e0b" stroke-width="1.2" opacity="0.22"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Falco 0.38 Modern eBPF CO-RE Probe and Automated Kubernetes Pod Isolation">
+<title>Falco 0.38 Modern eBPF Runtime Threat Detection and Automated K8s Response</title>
+<defs>
+  <linearGradient id="bgGradFalco" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#060D1A"/>
+    <stop offset="50%" stop-color="#0C1B2E"/>
+    <stop offset="100%" stop-color="#19102C"/>
+  </linearGradient>
+  <linearGradient id="falcoAccentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="50%" stop-color="#F59E0B"/>
+    <stop offset="100%" stop-color="#EF4444"/>
+  </linearGradient>
+  <linearGradient id="panelGradFalco" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#10213A"/>
+    <stop offset="100%" stop-color="#081120"/>
+  </linearGradient>
+  <radialGradient id="cyanGlowFalco" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.38"/>
+    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="amberGlowFalco" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.32"/>
+    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="gridFalco" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+    <circle cx="16" cy="16" r="0.9" fill="#284266" opacity="0.65"/>
+  </pattern>
+</defs>
 
-  <g transform="translate(914,278)" filter="url(#shadow)">
-    <circle r="96" fill="#0f172a" stroke="#a78bfa" stroke-width="2.6" opacity="0.94"/>
-    <circle r="124" fill="none" stroke="#a78bfa" stroke-opacity="0.15" stroke-width="1.2" stroke-dasharray="8 8"/>
-    <circle r="54" fill="none" stroke="#e2e8f0" stroke-opacity="0.15" stroke-width="1"/>
+<rect width="1200" height="630" fill="url(#bgGradFalco)"/>
+<rect width="1200" height="630" fill="url(#gridFalco)"/>
+<circle cx="270" cy="260" r="250" fill="url(#cyanGlowFalco)"/>
+<circle cx="960" cy="360" r="230" fill="url(#amberGlowFalco)"/>
 
-    <circle cx="-60" cy="0" r="22" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
-    <circle cx="0" cy="0" r="22" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
-    <circle cx="60" cy="0" r="22" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
-    <line x1="-38" y1="0" x2="-22" y2="0" stroke="#a78bfa" stroke-width="2"/>
-    <line x1="22" y1="0" x2="38" y2="0" stroke="#a78bfa" stroke-width="2"/>
-    <polygon points="-25,-4 -18,0 -25,4" fill="#a78bfa"/>
-    <polygon points="35,-4 42,0 35,4" fill="#a78bfa"/>
-    <path d="M-8,-35 L0,-25 L8,-35" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0.5"/>
-    <path d="M-8,35 L0,25 L8,35" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0.5"/>
+<!-- Header Bar -->
+<rect x="0" y="0" width="1200" height="54" fill="#040811" opacity="0.95"/>
+<text x="40" y="35" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#22D3EE" letter-spacing="2.5">FALCO 0.38 RUNTIME THREAT DETECTION</text>
+<text x="1160" y="35" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#94A3B8" letter-spacing="1" text-anchor="end">MODERN eBPF CO-RE &amp; SIDEKICK</text>
+<rect x="0" y="52" width="1200" height="2" fill="url(#falcoAccentGrad)"/>
+
+<!-- Left Hero Panel -->
+<g transform="translate(60, 92)">
+  <rect x="0" y="0" width="680" height="486" rx="14" fill="url(#panelGradFalco)" stroke="#22D3EE" stroke-width="1.6"/>
+
+  <rect x="36" y="32" width="216" height="26" rx="13" fill="#083344" stroke="#22D3EE" stroke-width="1"/>
+  <text x="144" y="49" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#A5F3FC" text-anchor="middle" letter-spacing="1.4">BTF CO-RE &amp; AUTO-QUARANTINE</text>
+
+  <text x="36" y="98" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="800" fill="#FFFFFF">Falco 0.38 Modern eBPF</text>
+  <text x="36" y="134" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#FBBF24">CO-RE RingBuf &amp; Sidekick Pod Isolation</text>
+
+  <!-- Falco Config & Rule Box -->
+  <g transform="translate(36, 158)">
+    <rect x="0" y="0" width="608" height="224" rx="8" fill="#050A14" stroke="#1E3A8A" stroke-width="1.2"/>
+    <rect x="0" y="0" width="608" height="26" rx="8" fill="#0F172A"/>
+    <circle cx="16" cy="13" r="4" fill="#EF4444"/>
+    <circle cx="30" cy="13" r="4" fill="#F59E0B"/>
+    <circle cx="44" cy="13" r="4" fill="#10B981"/>
+    <text x="64" y="17" font-family="Courier, monospace" font-size="11" font-weight="700" fill="#94A3B8">falco-quarantine.yaml</text>
+
+    <text x="20" y="54" font-family="Courier, monospace" font-size="13" font-weight="700" fill="#22D3EE">engine: <tspan fill="#34D399">{ kind: "modern_ebpf" }</tspan></text>
+    <text x="20" y="84" font-family="Courier, monospace" font-size="13" font-weight="700" fill="#F43F5E">- rule: <tspan fill="#FBBF24">Container Escape / Ptrace</tspan></text>
+    <text x="36" y="114" font-family="Courier, monospace" font-size="13" font-weight="600" fill="#E2E8F0">condition: evt.type in (ptrace, setns)</text>
+    <text x="20" y="144" font-family="Courier, monospace" font-size="13" font-weight="700" fill="#34D399">sidekick: <tspan fill="#A7F3D0">label "quarantine=true"</tspan></text>
+    <text x="20" y="174" font-family="Courier, monospace" font-size="13" font-weight="700" fill="#FBBF24">netpol: <tspan fill="#E2E8F0">Deny All Ingress + Egress</tspan></text>
   </g>
-  <g transform="translate(84 66)">
-    <rect width="164" height="36" rx="18" fill="#a78bfa" opacity="0.2" stroke="#a78bfa" stroke-width="1.2"/>
-    <text x="82" y="23" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#a78bfa" text-anchor="middle">DEVSECOPS</text>
+
+  <!-- Feature Badges -->
+  <g transform="translate(36, 412)">
+    <rect x="0" y="0" width="188" height="38" rx="6" fill="#083344" stroke="#22D3EE" stroke-width="1"/>
+    <text x="94" y="24" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#A5F3FC" text-anchor="middle">BTF CO-RE Probe</text>
+
+    <rect x="210" y="0" width="188" height="38" rx="6" fill="#3B1D06" stroke="#F59E0B" stroke-width="1"/>
+    <text x="304" y="24" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#FDE68A" text-anchor="middle">8MB Shared RingBuf</text>
+
+    <rect x="420" y="0" width="188" height="38" rx="6" fill="#3B071A" stroke="#F43F5E" stroke-width="1"/>
+    <text x="514" y="24" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#FECDD3" text-anchor="middle">Sidekick Auto-Isolate</text>
   </g>
-  <text x="84" y="170" font-family="Arial,sans-serif" font-size="50" font-weight="700" fill="#f8fafc" letter-spacing="0.5">FALCO 0.38 MODERN EBPF</text>
-  <text x="84" y="232" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="#dbeafe" letter-spacing="0.5">RUNTIME THREAT &amp; K8S RESPONSE</text>
-  <text x="84" y="288" font-family="Arial,sans-serif" font-size="18" fill="#cbd5e1">DEVSECOPS / EBPF / FALCO / KUBERNETES</text>
-  <rect x="84" y="314" width="520" height="1.5" fill="#334155" opacity="0.9"/>
-  <text x="84" y="344" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#94a3b8">KERNEL-LEVEL RUNTIME SECURITY</text>
-  <text x="84" y="372" font-family="Arial,sans-serif" font-size="14" fill="#94a3b8">Driverless Modern eBPF probe, container escape detection, and automated pod isolation.</text>
-  <g transform="translate(84 474)">
-    <rect width="124" height="38" rx="19" fill="#a78bfa" opacity="0.16" stroke="#a78bfa" stroke-width="1.2"/>
-    <text x="62.0" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">DEVSECOPS</text>
+</g>
+
+<!-- Right Side Control Tower -->
+<g transform="translate(770, 92)">
+  <!-- Top Card: 4-Stage Single-Topic Architecture Flow -->
+  <rect x="0" y="0" width="370" height="248" rx="14" fill="url(#panelGradFalco)" stroke="#1E3A8A" stroke-width="1.4"/>
+  <text x="22" y="30" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#22D3EE" letter-spacing="1.4">DETECT-TO-ISOLATE PIPELINE</text>
+
+  <g transform="translate(20, 44)">
+    <!-- Stage 1 -->
+    <rect x="0" y="0" width="148" height="54" rx="6" fill="#083344" stroke="#22D3EE" stroke-width="1.2"/>
+    <text x="12" y="21" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#CFFAFE">1. Kernel BTF CO-RE</text>
+    <text x="12" y="39" font-family="Courier, monospace" font-size="10" fill="#67E8F9">BPF RingBuf Stream</text>
+
+    <line x1="150" y1="27" x2="178" y2="27" stroke="#22D3EE" stroke-width="2"/>
+    <polygon points="175,22 183,27 175,32" fill="#22D3EE"/>
+
+    <!-- Stage 2 -->
+    <rect x="184" y="0" width="146" height="54" rx="6" fill="#3B1D06" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="196" y="21" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FEF3C7">2. Falco 0.38 Engine</text>
+    <text x="196" y="39" font-family="Courier, monospace" font-size="10" fill="#FCD34D">Sinsp + K8s Meta</text>
+
+    <line x1="257" y1="56" x2="257" y2="76" stroke="#F59E0B" stroke-width="2"/>
+    <polygon points="252,73 257,81 262,73" fill="#F59E0B"/>
+
+    <!-- Stage 3 -->
+    <rect x="184" y="82" width="146" height="54" rx="6" fill="#2E1065" stroke="#A855F7" stroke-width="1.2"/>
+    <text x="196" y="103" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#F3E8FF">3. Falcosidekick</text>
+    <text x="196" y="121" font-family="Courier, monospace" font-size="10" fill="#D8B4FE">Webhook &amp; K8s API</text>
+
+    <line x1="182" y1="109" x2="154" y2="109" stroke="#F43F5E" stroke-width="2"/>
+    <polygon points="157,104 149,109 157,114" fill="#F43F5E"/>
+
+    <!-- Stage 4 -->
+    <rect x="0" y="82" width="148" height="54" rx="6" fill="#3B071A" stroke="#F43F5E" stroke-width="1.2"/>
+    <text x="12" y="103" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFE4E6">4. Pod Quarantined</text>
+    <text x="12" y="121" font-family="Courier, monospace" font-size="10" fill="#FDA4AF">Zero-Egress NetPol</text>
+
+    <!-- Defense Callout -->
+    <rect x="0" y="148" width="330" height="44" rx="6" fill="#050A14" stroke="#F59E0B" stroke-width="1"/>
+    <text x="12" y="167" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FCD34D">IMMUTABLE OS READY (BOTTLEROCKET / COS / TALOS)</text>
+    <text x="12" y="183" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Runs without kernel headers or gcc toolchain on host node</text>
   </g>
-  <g transform="translate(222 474)">
-    <rect width="134" height="38" rx="19" fill="#a78bfa" opacity="0.16" stroke="#a78bfa" stroke-width="1.2"/>
-    <text x="67.0" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">KUBERNETES</text>
+
+  <!-- Bottom Card: Quantitative Impact -->
+  <g transform="translate(0, 262)">
+    <rect x="0" y="0" width="370" height="224" rx="14" fill="url(#panelGradFalco)" stroke="#1E3A8A" stroke-width="1.4"/>
+    <text x="22" y="32" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#34D399" letter-spacing="1.4">OPERATIONAL &amp; MTTR METRICS</text>
+
+    <g transform="translate(22, 54)">
+      <text x="0" y="26" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="900" fill="#22D3EE">0 Kernel Headers</text>
+      <text x="0" y="48" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">Pre-Compiled CO-RE Bytecode via Linux BTF</text>
+
+      <line x1="0" y1="68" x2="326" y2="68" stroke="#1E293B" stroke-width="1"/>
+
+      <text x="0" y="104" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="900" fill="#F59E0B">&lt; 1s Containment</text>
+      <text x="0" y="126" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">Automated NetworkPolicy Quarantine via Sidekick</text>
+    </g>
   </g>
-  <g transform="translate(370 474)">
-    <rect width="114" height="38" rx="19" fill="#a78bfa" opacity="0.16" stroke="#a78bfa" stroke-width="1.2"/>
-    <text x="57.0" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">SECURITY</text>
-  </g>
-  <g transform="translate(84 536)">
-    <rect width="144" height="58" rx="16" fill="#111827" fill-opacity="0.78" stroke="#a78bfa" stroke-opacity="0.35" stroke-width="1.2"/>
-    <text x="18" y="24" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#94a3b8">CATEGORY</text>
-    <text x="18" y="43" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#f8fafc">DEVSECOPS</text>
-  </g>
-  <g transform="translate(246 536)">
-    <rect width="144" height="58" rx="16" fill="#111827" fill-opacity="0.78" stroke="#a78bfa" stroke-opacity="0.35" stroke-width="1.2"/>
-    <text x="18" y="24" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#94a3b8">SIGNALS</text>
-    <text x="18" y="43" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#f8fafc">05</text>
-  </g>
-  <g transform="translate(408 536)">
-    <rect width="144" height="58" rx="16" fill="#111827" fill-opacity="0.78" stroke="#a78bfa" stroke-opacity="0.35" stroke-width="1.2"/>
-    <text x="18" y="24" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#94a3b8">TAGS</text>
-    <text x="18" y="43" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#f8fafc">03</text>
-  </g>
-  <g transform="translate(1030 74)">
-    <rect width="130" height="34" rx="17" fill="#1d4ed8" opacity="0.18" stroke="#3b82f6" stroke-width="1.2"/>
-    <text x="65" y="22" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#bfdbfe" text-anchor="middle">October 17, 2026</text>
-  </g>
-  <line x1="50" y1="588" x2="1150" y2="588" stroke="#334155" stroke-width="1" opacity="0.5"/>
-  <text x="1150" y="612" font-family="Arial,sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">tech.2twodragon.com</text>
+</g>
+
+<!-- Footer Signature -->
+<text x="1140" y="608" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#64748B" text-anchor="end">tech.2twodragon.com</text>
 </svg>

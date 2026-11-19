@@ -13,8 +13,11 @@ description: DevSecOps 자동차 보안 완벽 가이드. SDV(Software Defined V
 excerpt: "DevSecOps 자동차 보안 완벽 가이드. SDV 보안 아키텍처, 자동차 위협 분석(네트워크/물리적/소프트웨어/공급망), DevSecOps 라이프사이클 통합, ISO 21434·UN R155/R156 규제 컴플라이언스, SAST/DAST/SBOM 도구 스택까지 실무 정리."
 image: /assets/images/2026-01-06-DevSecOps_Viewing_Automotive_Security_Complete_Guide.svg
 cover_style: l20
-image_alt: 'DevSecOps Viewing Automotive Security Complete Guide: Connected Car Era'
 layout: post
+keywords: [DevSecOps, Automotive-Security, Connected-Car, SAST, DAST]
+image_alt: 'DevSecOps Viewing Automotive Security Complete Guide: Connected Car Era'
+title: 'DevSecOps가 바라보는 자동차 보안 완벽 가이드: 커넥티드 카 시대의 보안 전략'
+toc: true
 tags:
 - DevSecOps
 - Automotive-Security
@@ -23,8 +26,6 @@ tags:
 - DAST
 - SBOM
 - Supply-Chain-Security
-title: 'DevSecOps가 바라보는 자동차 보안 완벽 가이드: 커넥티드 카 시대의 보안 전략'
-toc: true
 redirect_from:
   - /posts/2026/01/DevSecOps가_바라보는_자동차_보안_완벽_가이드/
   - /posts/2026/01/DevSecOps_Viewing_Automotive_Security_Complete_Guide/
@@ -44,11 +45,11 @@ summary_card:
     - "SBOM"
     - "Supply-Chain-Security"
   highlights:
-    - { source: "SDV(Software Defined Vehicle) 시대 보안", title: "중앙 집중식 컴퓨팅 플랫폼, 서비스 지향 아키텍처(SOA), OTA 업데이트 의존성, Zero Trust 내부 통신, HSM 통합, Secure Boot 체인" }
-    - { source: "자동차 보안 위협 분석", title: "네트워크 공격(Wi-Fi/Bluetooth/4G/5G, V2X, OTA), 물리적 공격(OBD-II, ECU 탬퍼링), 소프트웨어 취약점(메모리/암호화/인증), 공급망 공격(악성 코드 삽입, 의존성 취약점)" }
-    - { source: "DevSecOps 라이프사이클 통합", title: "Plan(위협 모델링 STRIDE/TARA), Code(SAST, Secret 스캔), Build(SCA, 이미지 스캔), Test(DAST/IAST, Fuzz), Release(SBOM, 서명/암호화), Deploy(Secure Boot), Monitor(런타임 보안, 침입 탐지)" }
-    - { source: "규제 및 컴플라이언스", title: "ISO 21434(자동차 사이버 보안), UN R155/R156(2025년 글로벌 확대 적용), V2X 보안 표준화(IEEE 1609.2, SCMS), GDPR/개인정보보호법" }
-    - { source: "실무 보안 도구 스택", title: "SAST(SonarQube, Semgrep, Clang Static Analyzer), Secret 스캔(Gitleaks, GitGuardian), SCA(Trivy, Snyk, Grype), DAST(OWASP ZAP, Burp Suite), Fuzz(AFL, LibFuzzer), SBOM(Syft, SPDX), 런타임 보안(Falco, Sysdig)" }
+    - { source: "SDV(Software Defined Vehicle) 시대 보안", title: "중앙 집중식 컴퓨팅, 서비스 지향 아키텍처(SOA), OTA 업데이트, Zero Trust 통신, HSM, Secure Boot" }
+    - { source: "자동차 보안 위협 분석", title: "네트워크 공격(V2X, OTA), 물리적 공격(OBD-II, ECU), 소프트웨어 취약점, 공급망 공격" }
+    - { source: "DevSecOps 라이프사이클 통합", title: "위협 모델링(STRIDE/TARA), SAST/SCA, DAST/Fuzz, SBOM 서명, Secure Boot, 런타임 침입 탐지" }
+    - { source: "규제 및 컴플라이언스", title: "ISO 21434(자동차 사이버 보안), UN R155/R156, V2X 보안 표준화(IEEE 1609.2), GDPR" }
+    - { source: "실무 보안 도구 스택", title: "SonarQube, Semgrep, Gitleaks, Trivy, Snyk, OWASP ZAP, AFL, Syft, Falco" }
 ---
 {% include ai-summary-card.html %}
 

@@ -14,8 +14,11 @@ description: 블록체인 암호화폐 보안 완벽 가이드. 2024-2025년 34�
 excerpt: "블록체인 암호화폐 보안 완벽 가이드. 2024-2025년 34억 달러 손실(Bybit 15억 달러) 분석, 스마트 컨트랙트 보안 도구(Slither/Mythril/Securify), Reentrancy·51% 공격 대응, CI/CD 파이프라인 통합까지 DevSecOps 실무 정리."
 image: /assets/images/2026-01-08-Blockchain_Cryptocurrency_Security_Complete_Guide_DevSecOps_From_Perspective_View_GitHub_Security_Tools_and_Best_Practice.svg
 cover_style: l20
-image_alt: 'Blockchain Cryptocurrency Security Complete Guide: DevSecOps Perspective on'
 layout: post
+keywords: [Blockchain, Cryptocurrency, Bitcoin, Ethereum, Smart-Contract]
+image_alt: 'Blockchain Cryptocurrency Security Complete Guide: DevSecOps Perspective on'
+title: '블록체인 암호화폐 보안 완벽 가이드: DevSecOps 관점에서 본 GitHub 보안 도구 및 모범 사례'
+toc: true
 original_url: https://twodragon.tistory.com
 tags:
 - Blockchain
@@ -30,8 +33,6 @@ tags:
 - Mythril
 - Securify
 - CI-CD
-title: '블록체인 암호화폐 보안 완벽 가이드: DevSecOps 관점에서 본 GitHub 보안 도구 및 모범 사례'
-toc: true
 redirect_from:
   - /posts/2026/01/Blockchain_Cryptocurrency_Security_Complete_Guide_DevSecOps_From_Perspective_View_GitHub_Security_Tools_And_Best_Practice/
   - /posts/2026-01-08-Blockchain_Cryptocurrency_Security_Complete_Guide_DevSecOps_From_Perspective_View_GitHub_Security_Tools_And_Best_Practice/
@@ -50,11 +51,11 @@ summary_card:
     - "Slither"
     - "Mythril"
   highlights:
-    - { source: "스마트 컨트랙트 보안 도구 비교", title: "Slither(정적 분석, 빠른 초기 검사), Mythril(심볼릭 실행, 깊이 있는 분석), Securify 2.0(패턴+데이터 흐름, 높은 정확도), Medusa 2025(차세대 퍼저, 커버리지 기반)" }
-    - { source: "CI/CD 보안 파이프라인 통합", title: "GitHub Actions를 통한 자동화된 보안 검사(Slither, Mythril, Securify), 의존성 취약점 스캔(npm audit), Fuzz 테스트(Foundry, Medusa), 배포 전 최종 검증" }
-    - { source: "2024-2025년 보안 사고 분석", title: "총 34억 달러 손실, Bybit 15억 달러 해킹(북한 Lazarus), 스마트 컨트랙트 취약점 60%, 거래소 해킹 30%, 지갑 보안 10%" }
-    - { source: "블록체인 보안 위협", title: "Reentrancy, Integer Overflow, Access Control 취약점, Oracle Manipulation, Front-running, 51% 공격, Sybil/Eclipse 공격" }
-    - { source: "실무 보안 모범 사례", title: "다중 도구 조합 사용, 자동화된 보안 검사, 속성 기반 테스팅(Echidna), Fuzz 테스트(Foundry, Medusa), 보안 감사 체크리스트" }
+    - { source: "스마트 컨트랙트 보안 도구 비교", title: "Slither(정적 분석), Mythril(심볼릭 실행), Securify 2.0(데이터 흐름), Medusa(커버리지 퍼저)" }
+    - { source: "CI/CD 보안 파이프라인 통합", title: "GitHub Actions 기반 자동화 보안 검사(Slither, Mythril), 의존성 스캔, Fuzz 테스트" }
+    - { source: "2024-2025년 보안 사고 분석", title: "총 34억 달러 손실, Bybit 15억 달러 해킹, 스마트 컨트랙트 취약점 60%, 거래소 30%" }
+    - { source: "블록체인 보안 위협", title: "Reentrancy, Integer Overflow, Access Control, Oracle Manipulation, Front-running" }
+    - { source: "실무 보안 모범 사례", title: "다중 도구 조합, 자동화 보안 검사, 속성 기반 테스팅(Echidna), Fuzz 테스트, 감사 체크리스트" }
 ---
 {% include ai-summary-card.html %}
 

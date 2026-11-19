@@ -74,19 +74,35 @@ python3 scripts/validate_post_quality.py --all --threshold 85
 - **Claude Phase**: Refactor post structure, add Mermaid architecture diagrams, write in natural professional Korean DevSecOps tone.
 - **Codex Phase**: Audit YAML/Python/Bash snippets for syntax validity and modernize CLI commands (e.g. kubectl, terraform, docker).
 
-### 3. Image & Cover Verification
-- Ensure English-only SVG cover exists at `/assets/images/YYYY-MM-DD-English_Title.svg`.
-- Run image verification:
+### 3. Single-Topic Detailed Image & Cover Architecture
+- Every single-topic post MUST have an English-only SVG cover at `/assets/images/YYYY-MM-DD-English_Title.svg` that focuses deeply on **1 single topic (`1개 주제 심층 아키텍처`)** rather than generic multi-topic summaries or empty geometric placeholders:
+  - **Left Hero Panel**: Topic domain badge, clear 1-topic title & technical subtitle, a **Technical Code/Config/Policy Spec Box** (showing real YAML/JSON/CLI/kernel hook syntax from the post), and **3 Core Control Badges**.
+  - **Right Control Tower Panel**:
+    1. **Top Card (4-Stage Mechanism & Control-Flow Diagram)**: Concrete step-by-step component boxes (`1 -> 2 -> 3 -> 4`) with directional arrows and a blocked-threat/enforcement callout banner.
+    2. **Bottom Card (Quantitative Security & Runtime Impact)**: 2 high-signal quantitative KPIs with technical descriptions.
+- **Protected Cover Rules**:
+  - Do NOT overwrite the 32 visual baseline canary covers (`TARGET_SVGS` in `scripts/svg_visual_baseline.py`), the 33 spec-driven digest covers (`_data/digest_covers/*.yml`), or the 7 rollup covers (`_data/rollup_covers/*.yml`).
+- Run image and SVG compliance verification:
 ```bash
-python3 scripts/verify_images_unified.py --all
+.venv/bin/python scripts/generate_post_images.py _posts/YYYY-MM-DD-English_Title.md --svg-only
+.venv/bin/python scripts/check_svg_quality.py --ci assets/images/
+.venv/bin/python scripts/lint_svg_compliance.py --report
+.venv/bin/python scripts/check_svg_title_ascii.py
+.venv/bin/python scripts/check_svg_size_gate.py --all --strict --baseline scripts/svg_size_gate_baseline.txt
+.venv/bin/python scripts/score_cover_honesty.py --all --baseline scripts/cover_honesty_baseline.txt --strict
+.venv/bin/python scripts/verify_images_unified.py --all
 ```
 
-### 4. Zero-Regression Gate & Verification
+### 4. Zero-Regression Gate, Anti-Boilerplate & Baseline Sync
+- Every post's Mermaid diagram and checklist MUST be 100% unique to its single topic (`scripts/check_post_boilerplate.py` forbids duplicate Mermaid blocks or duplicate checklists across `_posts/*.md`).
+- Whenever post quality scores change, regenerate `scripts/tests/fixtures/quality_baseline.json`:
 ```bash
-# Run structural and link validation
-python3 scripts/check_posts.py
-python3 scripts/fix_links_unified.py --fix
-python3 scripts/check_kst_midnight.py
+# Run structural, link, and anti-boilerplate validation
+.venv/bin/python scripts/check_posts.py
+.venv/bin/python scripts/check_post_boilerplate.py --all
+.venv/bin/python scripts/fix_links_unified.py --fix
+.venv/bin/python scripts/check_kst_midnight.py
+.venv/bin/python scripts/regen_quality_baseline.py
 
 # Run unit tests
 .venv/bin/pytest scripts/tests/ --cov-fail-under=40

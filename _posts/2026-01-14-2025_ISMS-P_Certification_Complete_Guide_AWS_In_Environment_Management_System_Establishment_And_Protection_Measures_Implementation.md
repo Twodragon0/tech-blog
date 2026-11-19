@@ -13,8 +13,11 @@ description: "2025년 개정 ISMS-P 인증 기준(101개 항목) 완벽 분석. 
 excerpt: "2025년 개정 ISMS-P 인증 기준(101개 항목) 완벽 분석. AWS 환경 관리체계 수립 방법, 보호대책 구현 절차, NIST CSF 2.0 연계 전략, AI 보안 요구사항, CIS Benchmark 준수까지 DevSecOps 실무 관점의 단계별 가이드를 제공합니다."
 image: /assets/images/2026-01-14-2025_ISMS-P_Certification_Complete_Guide_AWS_Environment_Management_System_Establishment_and_Protection_Measures_Implementation.svg
 cover_style: l20
-image_alt: '2025 ISMS-P Certification Complete Guide: AWS Environment Management System'
 layout: post
+keywords: [ISMS-P, AWS, Security, Compliance, ISMS]
+image_alt: '2025 ISMS-P Certification Complete Guide: AWS Environment Management System'
+title: '2025년 ISMS-P 인증 완벽 가이드: AWS 환경에서 관리체계 수립 및 보호대책 구현'
+toc: true
 tags:
 - ISMS-P
 - AWS
@@ -23,8 +26,6 @@ tags:
 - ISMS
 - NIST-CSF
 - AI-Security
-title: '2025년 ISMS-P 인증 완벽 가이드: AWS 환경에서 관리체계 수립 및 보호대책 구현'
-toc: true
 redirect_from:
   - /posts/2026/01/2025_ISMS-P_인증_완벽_가이드_AWS_환경에서의_관리체계_수립_및_보호조치_구현/
   - /posts/2026/01/2025_ISMS-P_Certification_Complete_Guide_AWS_In_Environment_Management_System_Establishment_And_Protection_Measures_Implementation/
@@ -44,10 +45,10 @@ summary_card:
     - "NIST-CSF"
     - "AI-Security"
   highlights:
-    - { source: "2025년 ISMS-P 개정 기준 반영", title: "101개 기준 상세 설명 (관리체계 수립 16개, 보호대책 64개, 개인정보 처리 21개), NIST CSF 2.0 연계 방안, AI 보안 요구사항 추가" }
-    - { source: "AWS 환경 ISMS-P 인증 전략", title: "클라우드 환경 특화 요구사항, AWS 서비스 기반 컴플라이언스 구현, Defense in Depth 보안 아키텍처 설계" }
-    - { source: "관리체계 수립 실무 가이드", title: "정보보안 정책 수립, 조직 구성 및 역할 정의, 위험 관리 체계 구축, 지속적 개선 프로세스" }
-    - { source: "보호대책 구현 상세 가이드", title: "접근 통제 (IAM, Security Group, NACL), 암호화 (전송/저장 데이터), 로그 관리 및 모니터링 (CloudTrail, CloudWatch), 네트워크 보안 (VPC, Subnet)" }
+    - { source: "2025년 ISMS-P 개정 기준 반영", title: "101개 기준(관리체계 16개, 보호대책 64개, 개인정보 21개), NIST CSF 2.0 연계, AI 보안" }
+    - { source: "AWS 환경 ISMS-P 인증 전략", title: "클라우드 특화 요구사항, AWS 기반 컴플라이언스 구현, Defense in Depth 아키텍처 설계" }
+    - { source: "관리체계 수립 실무 가이드", title: "정보보안 정책 수립, 조직 구성 및 역할 정의, 위험 관리 체계 구축, 지속적 개선" }
+    - { source: "보호대책 구현 상세 가이드", title: "접근 통제(IAM, SG, NACL), 암호화, 로그 모니터링(CloudTrail, CloudWatch), VPC 보안" }
     - { source: "개인정보 처리 단계별 요구사항", title: "수집, 이용, 제공, 파기 단계별 보안 요구사항 및 AWS 서비스 활용 방법" }
     - { source: "실무 적용 사례", title: "AWS 기반 ISMS-P 인증 사례, 보안 감사 대응 방법, 문제 해결 사례" }
 ---

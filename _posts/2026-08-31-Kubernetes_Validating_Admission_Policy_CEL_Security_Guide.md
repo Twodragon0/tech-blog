@@ -77,23 +77,14 @@ Google이 개발한 선언적 평가 엔진인 **Common Expression Language(CEL)
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Dev as Developer / CI Pipeline
+    actor Dev as Developer / CI
     participant API as kube-apiserver
     participant CEL as In-Process CEL Engine
     participant ETCD as etcd Storage
-
     Dev->>API: 1. kubectl apply (Pod / Deployment)
-    Note over API: Authentication & Authorization Complete
-    API->>CEL: 2. Match ValidatingAdmissionPolicy Rules
-    Note over CEL: Fast in-memory CEL expression evaluation (< 1ms)
-    alt CEL Evaluation Passes
-        CEL-->>API: 3a. Allowed
-        API->>ETCD: 4a. Persist Resource State
-        API-->>Dev: 5a. 201 Created (Success)
-    else CEL Evaluation Fails (Validation Denied)
-        CEL-->>API: 3b. Rejected with custom message
-        API-->>Dev: 5b. 403 Forbidden ("Privileged containers forbidden")
-    end
+    API->>CEL: 2. Evaluate ValidatingAdmissionPolicy (< 1ms)
+    CEL-->>API: 3. Pass / Deny Decision (No External Webhook)
+    API->>ETCD: 4. Persist Verified Resource or Return 403
 ```
 
 ### 2.1 VAP의 핵심 리소스 분리
@@ -119,19 +110,12 @@ CEL 평가 시 `kube-apiserver`가 제공하는 컨텍스트 변수는 다음과
 # https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
-metadata:
-  name: "disallow-privileged"
+metadata: { name: "disallow-privileged" }
 spec:
   failurePolicy: Fail
-  matchConstraints:
-    resourceRules:
-      - apiGroups: [""]
-        apiVersions: ["v1"]
-        operations: ["CREATE", "UPDATE"]
-        resources: ["pods"]
+  matchConstraints: { resourceRules: [{ apiGroups: [""], apiVersions: ["v1"], operations: ["CREATE", "UPDATE"], resources: ["pods"] }] }
   validations:
-    - expression: "!has(object.spec.hostNetwork) || object.spec.hostNetwork == false"
-      message: "hostNetwork access is prohibited."
+    - { expression: "!has(object.spec.hostNetwork) || !object.spec.hostNetwork", message: "hostNetwork access is prohibited." }
 ```
 
 ### 3.2 레시피 2: 사내 승인된 프라이빗 레지스트리 강제
@@ -141,19 +125,12 @@ spec:
 # https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
-metadata:
-  name: "enforce-trusted-registry"
+metadata: { name: "enforce-trusted-registry" }
 spec:
   failurePolicy: Fail
-  matchConstraints:
-    resourceRules:
-      - apiGroups: [""]
-        apiVersions: ["v1"]
-        operations: ["CREATE", "UPDATE"]
-        resources: ["pods"]
+  matchConstraints: { resourceRules: [{ apiGroups: [""], apiVersions: ["v1"], operations: ["CREATE", "UPDATE"], resources: ["pods"] }] }
   validations:
-    - expression: "object.spec.containers.all(c, c.image.startsWith('123456789012.dkr.ecr.ap-northeast-2.amazonaws.com/'))"
-      message: "Untrusted registry is prohibited."
+    - { expression: "object.spec.containers.all(c, c.image.startsWith('123456789012.dkr.ecr.ap-northeast-2.amazonaws.com/'))", message: "Untrusted registry is prohibited." }
 ```
 
 ### 3.3 레시피 3: 정책 바인딩(Binding) 및 단계적 배포 (Warn -> Deny)
@@ -163,15 +140,12 @@ spec:
 # https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
-metadata:
-  name: "enforce-trusted-registry-binding"
+metadata: { name: "enforce-trusted-registry-binding" }
 spec:
   policyName: "enforce-trusted-registry"
   validationActions: [Warn, Audit]
   matchResources:
-    namespaceSelector:
-      matchLabels:
-        environment: "production"
+    namespaceSelector: { matchLabels: { environment: "production" } }
 ```
 
 ---

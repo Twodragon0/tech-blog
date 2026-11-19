@@ -76,26 +76,11 @@ Envoy 프록시에 CVE 보안 패치가 발행되거나 설정이 변경될 때�
 Ambient Mesh는 네트워크 책임을 명확히 두 계층으로 분할하여 보안과 성능의 균형을 유지합니다.
 
 ```mermaid
-flowchart TD
-    subgraph NodeA["Kubernetes Worker Node A"]
-        PodA["Client Pod A"]
-        ztunnelA["ztunnel (Rust Node Daemon)"]
-        PodA -->|Plain TCP| ztunnelA
-    end
-
-    subgraph NodeB["Kubernetes Worker Node B"]
-        ztunnelB["ztunnel (Rust Node Daemon)"]
-        PodB["Server Pod B"]
-        ztunnelB -->|Plain TCP| PodB
-    end
-
-    subgraph AmbientL7["Optional L7 Waypoint Layer"]
-        Waypoint["Waypoint Proxy (Envoy)"]
-    end
-
-    ztunnelA ==>|"HBONE mTLS (Port 15008)"| ztunnelB
-    ztunnelA -.->|L7 Policy Route| Waypoint
-    Waypoint -.->|HBONE mTLS| ztunnelB
+flowchart LR
+    PodA["Client Pod A (Node A)"] -->|"Plain TCP"| ztunnelA["ztunnel (Rust L4)"]
+    ztunnelA ==>|"HBONE mTLS (:15008)"| Waypoint["Waypoint Proxy (Envoy L7)"]
+    Waypoint ==>|"HBONE mTLS + AuthzPolicy"| ztunnelB["ztunnel (Node B)"]
+    ztunnelB -->|"Plain TCP"| PodB["Server Pod B"]
 ```
 
 ### 2.1 노드 공유형 Rust 데몬 ztunnel의 내부 메커니즘
@@ -141,15 +126,10 @@ Kubernetes Gateway API 표준을 준수하여 대상 워크로드를 위한 Wayp
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
-metadata:
-  name: payment-waypoint
-  namespace: default
+metadata: { name: payment-waypoint, namespace: default }
 spec:
   gatewayClassName: istio-waypoint
-  listeners:
-    - name: mesh
-      port: 15008
-      protocol: HBONE
+  listeners: [{ name: mesh, port: 15008, protocol: HBONE }]
 ```
 
 ### 3.4 L7 세부 접근 제어 정책(AuthorizationPolicy)
@@ -158,19 +138,12 @@ Waypoint 프록시를 통해 특정 HTTP 메서드와 엔드포인트 경로에 
 ```yaml
 apiVersion: security.istio.io/v1beta1
 kind: AuthorizationPolicy
-metadata:
-  name: payment-rbac
-  namespace: default
+metadata: { name: payment-rbac, namespace: default }
 spec:
-  targetRefs:
-    - kind: Gateway
-      name: payment-waypoint
+  targetRefs: [{ kind: Gateway, name: payment-waypoint }]
   action: ALLOW
   rules:
-    - to:
-        - operation:
-            methods: ["POST"]
-            paths: ["/v1/charge"]
+    - to: [{ operation: { methods: ["POST"], paths: ["/v1/charge"] } }]
 ```
 
 ---
