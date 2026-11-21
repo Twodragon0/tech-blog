@@ -211,6 +211,16 @@ def collect_all_referenced_images() -> set:
         content = source.read_text(encoding="utf-8")
         refs.update(extract_image_paths(content, include_attr_refs=True))
         refs.update(_ASSET_REFERENCE_RE.findall(content))
+        # Cover spec YAMLs under _data/{l20,digest,rollup}_covers/<stem>.yml
+        # own assets/images/<stem>.svg via upgrade_l20_cover / drift gates.
+        rel_parts = source.relative_to(PROJECT_ROOT).parts
+        if (
+            len(rel_parts) >= 3
+            and rel_parts[0] == "_data"
+            and rel_parts[1] in {"l20_covers", "digest_covers", "rollup_covers"}
+            and source.suffix.lower() in {".yml", ".yaml"}
+        ):
+            refs.add(f"{source.stem}.svg")
         # CSS/Sass can resolve images relative to the stylesheet itself.
         if source.suffix.lower() in {".css", ".scss", ".sass"}:
             for reference in _CSS_URL_RE.findall(content):
