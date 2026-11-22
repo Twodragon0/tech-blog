@@ -17,7 +17,7 @@ image_alt: 'Cloud Security Course 8Batch 8Week: CI/CD and Kubernetes Security Pr
 keywords: [CI/CD, Kubernetes, DevSecOps, K8s-Security, Cloud-Security, ArgoCD, Jenkins, Network-Policies]
 title: "클라우드 보안 8기 8주차: CI/CD와 Kubernetes 보안 실전 가이드"
 toc: true
-original_url: https://twodragon.tistory.com/708
+original_url: https://twodragon.tistory.com/709
 series: "Cloud Security Course 8기"
 series_order: 9
 series_total: 9
