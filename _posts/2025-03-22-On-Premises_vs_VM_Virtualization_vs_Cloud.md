@@ -14,9 +14,49 @@ image: /assets/images/2025-03-22-On-Premises_vs_VM_Virtualization_vs_Cloud.png
 image_alt: "On-Premises vs VM Virtualization vs Cloud"
 toc: true
 original_url: https://2twodragon.com/idc-cloud-k8s/
+summary_card:
+  title: "온프레미스 vs 가상머신 가상화 vs 클라우드"
+  period: "2025-03-22"
+  audience: "클라우드·인프라 아키텍트, 플랫폼 엔지니어, 데브옵스 입문자"
+  categories:
+    - { class: "cloud", label: "클라우드" }
+    - { class: "kubernetes", label: "쿠버네티스" }
+  tags:
+    - "On-Premises"
+    - "Virtualization"
+    - "Cloud"
+    - "Kubernetes"
+  highlights:
+    - { source: "인프라 패러다임 진화(IDC → VM → Cloud → K8s)", title: "물리 데이터센터(On-Premises)에서 하이퍼바이저 가상화(VM), 퍼블릭 클라우드, 컨테이너 오케스트레이션으로의 발전" }
+    - { source: "클라우드 서비스 모델(IaaS·CaaS·PaaS·FaaS·SaaS) 책임 분담", title: "추상화 수준에 따른 인프라 관리 주체와 보안 공동 책임 모델(Shared Responsibility Model) 비교" }
+    - { source: "온프레미스 리소스와 쿠버네티스 오브젝트 1:1 매핑", title: "물리 서버·L4 스위치·방화벽·스토리지가 K8s Node·Service/Ingress·NetworkPolicy·PV/PVC로 추상화되는 구조" }
 ---
 
+{% include ai-summary-card.html %}
+
 > 이 글은 2twodragon.com(워드프레스)에서 2025-03-22에 처음 게시된 글을 옮긴 것입니다.
+
+<!-- wp-post-upgraded:v1 -->
+## Executive Summary
+
+> **경영진 브리핑**: 온프레미스 데이터센터(IDC)와 VM 하이퍼바이저 가상화, 퍼블릭 클라우드(IaaS/CaaS/PaaS/FaaS/SaaS), 그리고 쿠버네티스(Kubernetes) 리소스 추상화 계층까지의 인프라 진화 과정을 아키텍처·비용·보안 책임 관점에서 종합 비교합니다.
+
+### 위험 스코어카드
+
+| 주요 위협 및 취약점 | 위험도 | 비즈니스 영향 | 핵심 완화 조치 |
+| :--- | :---: | :--- | :--- |
+| **클라우드 전환 시 온프레미스식 고정 프로비저닝 유지(Lift & Shift 방치)** | Medium | 오토스케일링과 관리형 서비스를 활용하지 않아 온프레미스보다 오히려 높은 운영 비용 발생 | 클라우드 네이티브 아키텍처(컨테이너·서버리스)로 단계적 현대화 |
+| **공동 책임 모델(Shared Responsibility) 오해로 인한 보안 공백** | High | CSP가 OS 패치·IAM·데이터 암호화까지 모두 책임진다고 오인하여 설정 오류 방치 | 서비스 모델(IaaS vs PaaS vs SaaS)별 고객 보안 책임 범위 명확화 |
+| **컨테이너(Kubernetes) 환경에서 호스트 커널 공유 리스크 간과** | High | VM과 달리 컨테이너는 호스트 OS 커널을 공유하므로 특권(Privileged) 컨테이너 침해 시 노드 전체 탈취 | Pod Security Standards(Restricted) 및 최소 권한 컨테이너 실행 강제 |
+
+### 핵심 아키텍처 및 보안 비교
+
+| 영역 / 구분 | 세부 구성 및 특징 | 아키텍처·보안 영향 | 실무 권장 기준 |
+| :--- | :--- | :--- | :--- |
+| **격리 단위 및 부팅 속도** | 물리 서버: 하드웨어 완전 격리 (수 분~수십 분) | 가상머신(VM): 하이퍼바이저·게스트 OS 격리 (수십 초~수 분) | 컨테이너(K8s): 호스트 커널 공유·네임스페이스/cgroup 격리 (밀리초~수 초) |
+| **네트워크·로드밸런싱 추상화** | 물리 L2/L3 스위치, 하드웨어 L4/L7 스위치(F5 등) | SDN 가상 스위치(vSwitch), 클라우드 ALB/NLB | CNI 플러그인(Cilium/Calico), K8s Service, Ingress / Gateway API |
+| **스토리지 추상화** | 외장 SAN / NAS 스토리지 어레이 직접 마운트 | 가상 디스크(VMDK) 및 클라우드 블록 스토리지(EBS) | CSI 드라이버 기반 PersistentVolume(PV) / PersistentVolumeClaim(PVC) |
+| **보안 통제 지점** | 물리 방화벽, IPS, 서버 에이전트 | VPC Security Group, NACL, 하이퍼바이저 보안 | NetworkPolicy, RBAC, Pod Security Standards, Service Mesh(mTLS) |
 
 ## 1. 온프레미스(IDC) vs 클라우드 데이터 센터(CDC)
 
@@ -206,3 +246,39 @@ original_url: https://2twodragon.com/idc-cloud-k8s/
 ---
 
 이와 같이 온프레미스, 가상머신 가상화, 그리고 클라우드 환경은 각기 다른 특성과 장점을 가지고 있으며, 현재 IT 인프라는 이들 기술이 단계적으로 발전 및 통합되어 서비스의 확장성과 운영 효율을 극대화하고 있습니다.
+---
+
+## 실무 적용 및 아키텍처 보강 가이드
+
+### 서비스 모델(IaaS → CaaS → PaaS → FaaS → SaaS)별 보안 공동 책임
+
+IaaS(EC2)에서는 게스트 OS 패치와 방화벽부터 고객이 책임지지만, CaaS(EKS)·PaaS(RDS)·FaaS(Lambda)로 올라갈수록 인프라·OS 계층 책임은 CSP로 이전되고 고객은 IAM 권한, 애플리케이션 코드, 데이터 암호화에 집중하게 됩니다.
+
+### VM 가상화(Hypervisor)와 컨테이너(Container Runtime)의 보안 경계 차이
+
+VM은 하이퍼바이저 위에서 독립된 커널을 구동하므로 커널 수준 격리가 강력한 반면, 컨테이너는 호스트 커널을 공유하므로 민감 멀티테넌트 워크로드에서는 Kata Containers, AWS Fargate, gVisor 같은 마이크로VM 샌드박스를 결합합니다.
+
+### 온프레미스 엔지니어를 위한 쿠버네티스 추상화 매핑
+
+온프레미스의 L4 스위치는 K8s `Service(LoadBalancer/ClusterIP)`로, L7 리버스 프록시는 `Ingress`로, 방화벽 ACL은 `NetworkPolicy`로, SAN LUN 할당은 `StorageClass`와 `PVC` 동적 프로비저닝으로 일대일 대응됩니다.
+
+### 운영 점검 및 검증 매트릭스
+
+| 점검 단계 | 검증 대상 | 권장 검증 방법 | 목표 상태 |
+| :--- | :--- | :--- | :--- |
+| **1단계: 인프라 패러다임 진화(IDC → VM → Cloud → K8s)** | 핵심 설정 및 정책 정합성 | `인프라 패러다임 진화(IDC → VM → Cloud → K8s)` 설정 감사 및 자동화 스캔 | 물리 데이터센터(On-Premises)에서 하이퍼바이저 가상화(VM), 퍼블릭 클라우드, 컨테이너 오케스트레이션으로의 발전 |
+| **2단계: 클라우드 서비스 모델(IaaS·CaaS·PaaS·FaaS·SaaS) 책임 분담** | 핵심 설정 및 정책 정합성 | `클라우드 서비스 모델(IaaS·CaaS·PaaS·FaaS·SaaS) 책임 분담` 설정 감사 및 자동화 스캔 | 추상화 수준에 따른 인프라 관리 주체와 보안 공동 책임 모델(Shared Responsibility Model) 비교 |
+| **3단계: 온프레미스 리소스와 쿠버네티스 오브젝트 1:1 매핑** | 핵심 설정 및 정책 정합성 | `온프레미스 리소스와 쿠버네티스 오브젝트 1:1 매핑` 설정 감사 및 자동화 스캔 | 물리 서버·L4 스위치·방화벽·스토리지가 K8s Node·Service/Ingress·NetworkPolicy·PV/PVC로 추상화되는 구조 |
+
+## 실무 적용 체크리스트
+
+- [ ] 도입하려는 클라우드 서비스 모델(IaaS, CaaS, PaaS, SaaS)에 따른 CSP와 조직 간의 보안 공동 책임 매트릭스를 문서화한다
+- [ ] 온프레미스에서 클라우드/쿠버네티스로 마이그레이션 시 고정 스펙 대신 HPA/Karpenter 기반 오토스케일링 정책을 설계한다
+- [ ] 쿠버네티스 환경에서 호스트 커널 보호를 위해 특권 컨테이너(privileged: true)와 루트 사용자 실행을 차단한다
+- [ ] 기존 물리 방화벽 규칙을 클라우드 Security Group과 쿠버네티스 NetworkPolicy(기본 Deny-All)로 세분화하여 이관한다
+- [ ] 상태 저장(Stateful) 워크로드 이관 시 CSI 기반 PVC 스냅샷 또는 관리형 DB(RDS) 백업 아키텍처를 검증한다
+
+### 연관 기술 가이드
+
+- [클라우드 보안 8기 1주차: 인프라의 본질부터 보안의 미래까지]({% post_url 2025-11-26-Cloud_Security_8Batch_1Week_Infrastructure_EssenceFrom_Security_FutureTo %})
+- [클라우드 보안 8기 7주차: Docker & Kubernetes 보안 실전 가이드]({% post_url 2026-01-15-Cloud_Security_Course_8Batch_7Week_Docker_Kubernetes_Security_Practical_Guide %})

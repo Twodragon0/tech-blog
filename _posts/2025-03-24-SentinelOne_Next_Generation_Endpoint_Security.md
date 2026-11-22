@@ -14,9 +14,47 @@ image: /assets/images/2025-03-24-SentinelOne_Next_Generation_Endpoint_Security.p
 image_alt: "SentinelOne Next Generation Endpoint Security"
 toc: true
 original_url: https://2twodragon.com/sentinelone/
+summary_card:
+  title: "SentinelOne: 차세대 엔드포인트 보안을 위한 혁신적 솔루션"
+  period: "2025-03-24"
+  audience: "엔드포인트 보안(EDR/XDR) 엔지니어, SOC 분석가, 인프라 보안 관리자"
+  categories:
+    - { class: "security", label: "보안" }
+  tags:
+    - "SentinelOne"
+    - "EDR"
+    - "XDR"
+    - "Endpoint-Security"
+  highlights:
+    - { source: "AI 기반 자율형 EDR 및 Storyline 기술", title: "시그니처뿐 아니라 정적·행위 기반 AI 엔진으로 제로데이·랜섬웨어를 실시간 차단하고 공격 전체 맥락을 Storyline ID로 자동 그룹화" }
+    - { source: "Deep Visibility 헌팅 및 Remote Shell 대응", title: "프로세스·네트워크·레지스트리 전수 텔레메트리 쿼리와 VirusTotal 연동, 원격 격리 셸을 통한 즉각 포렌식" }
+    - { source: "엔터프라이즈 에이전트 운영(EA vs GA 및 자동 롤백)", title: "미션 크리티컬 서버를 위한 GA(General Availability) 버전 채택 기준과 1-Click 랜섬웨어 복원" }
 ---
 
+{% include ai-summary-card.html %}
+
 > 이 글은 2twodragon.com(워드프레스)에서 2025-03-24에 처음 게시된 글을 옮긴 것입니다.
+
+<!-- wp-post-upgraded:v1 -->
+## Executive Summary
+
+> **경영진 브리핑**: 차세대 자율형 엔드포인트 보안 플랫폼인 SentinelOne(센티넬원)의 온디바이스 AI 탐지 엔진, 공격 전 과정을 단일 컨텍스트로 묶어주는 Storyline 기술, Deep Visibility 위협 헌팅, 그리고 엔터프라이즈 에이전트 버전 관리(EA vs GA) 모범 사례를 정리합니다.
+
+### 위험 스코어카드
+
+| 주요 위협 및 취약점 | 위험도 | 비즈니스 영향 | 핵심 완화 조치 |
+| :--- | :---: | :--- | :--- |
+| **프로덕션 핵심 서버에 EA(Early Adopter) 에이전트 무분별 자동 배포** | Medium | 신규 커널 드라이버나 커스텀 애플리케이션과의 충돌로 서비스 불안정 유발 가능 | 일반 프로덕션에는 검증된 GA(General Availability) 버전을 단계적으로 배포 |
+| **과도한 경로·프로세스 예외(Exclusions) 설정** | High | 개발 편의를 위해 광범위한 폴더를 탐지 예외로 등록하면 공격자가 해당 경로를 악용해 EDR 우회 | 해시·서명 인증서 기반 최소 범위 예외만 허용하고 분기별 감사 수행 |
+| **탐지 전용(Detect-Only) 모드 장기 방치 및 VSS 보호 미설정** | High | 랜섬웨어 실행 시 알림만 발생하고 실제 프로세스 종료 및 롤백용 섀도 복사본 보호가 작동하지 않음 | Protect(차단) 모드 전환 및 Anti-Tampering·VSS 롤백 보호 활성화 |
+
+### 핵심 아키텍처 및 보안 비교
+
+| 영역 / 구분 | 세부 구성 및 특징 | 아키텍처·보안 영향 | 실무 권장 기준 |
+| :--- | :--- | :--- | :--- |
+| **레거시 안티바이러스 (AV)** | 알려진 파일 해시 및 정적 시그니처 매칭 | 파일리스(Fileless) 공격, 파워셸 스크립트, 신종 랜섬웨어 탐지 불가 | 실행 후 행위 추적 및 포렌식 가시성 부재 |
+| **1세대 EDR** | 행위 로그를 클라우드로 전송 후 보안 관제사(SOC)가 수동 분석·대응 | 네트워크 단절 시 대응 지연 및 경보 피로도(Alert Fatigue) 심각 | 숙련된 분석가 개입 전까지 초기 확산 허용 위험 |
+| **SentinelOne (자율형 EDR/XDR)** | 에이전트 내장 정적 AI + 행위 AI 엔진 및 자동 Storyline 상관 분석 | 오프라인 상태에서도 밀리초 단위 실시간 차단 및 Kill·Quarantine·Rollback 자동 수행 | Deep Visibility 쿼리 및 Remote Shell로 원격 즉시 조치 |
 
 최근 사이버 위협이 날로 진화함에 따라, 기업들은 지능적이고 신속한 대응이 가능한 보안 솔루션을 필요로 하고 있습니다. SentinelOne은 **AI 기반 자율 엔드포인트 보호 플랫폼**으로, 실시간 위협 탐지, 예방 및 대응을 제공합니다. 이번 포스팅에서는 SentinelOne의 전반적인 개요와 함께 주요 기능, 그리고 Deep Visibility 및 VirusTotal 연동 기능을 비롯해 Device Control, Network Control, 미보호 엔드포인트, 태그, Cloud Rougues, Star Custom Rules, Application Scan Policy 기능까지 자세히 살펴보겠습니다. 😊
 
@@ -141,3 +179,43 @@ SentinelOne은 AI 기반 자율 엔드포인트 보안 플랫폼으로,
 - **Device & Network Control, 미보호 엔드포인트 식별, 태그 관리, Cloud Rougues, Star Custom Rules, Application Scan Policy**
 
 등 다양한 기능을 통해 기업 보안 운영에 혁신적인 변화를 가져옵니다. 각 기능을 적절히 활용하면 신속하고 효율적인 보안 대응 체계를 구축할 수 있으며, 종합적인 위협 인텔리전스를 통해 보다 안전한 엔드포인트 환경을 마련할 수 있습니다. SentinelOne을 통해 여러분의 보안 전략을 한층 강화해 보시길 바랍니다. 😊👍
+---
+
+## 실무 적용 및 아키텍처 보강 가이드
+
+### Autonomous Storyline과 1-Click Remediation/Rollback
+
+SentinelOne 에이전트는 최초 침투 프로세스부터 파생된 자식 프로세스, 파일 수정, 레지스트리 변경, 네트워크 연결 전체에 동일한 `Storyline ID`를 부여하므로, 공격 탐지 시 클릭 한 번으로 연관된 모든 아티팩트를 제거하고 암호화된 파일을 VSS 기반으로 원상 복구합니다.
+
+### Deep Visibility(S1QL)와 VirusTotal 교차 위협 헌팅
+
+SOC 분석가는 Deep Visibility 콘솔에서 프로세스 해시, 명령줄 인자(`CmdLine`), DNS 쿼리, 외부 접속 IP를 검색하고 내장된 VirusTotal 링크로 평판을 즉시 대조하여 잠복 중인 APT 활동을 헌팅할 수 있습니다.
+
+### Remote Shell 실행 시 보안 거버넌스 및 2FA 통제
+
+원격 분석 및 복구를 위한 Remote Shell은 강력한 권한을 가지므로, 콘솔 사용자에 대해 MFA와 역할 기반 접근 제어(RBAC)를 강제하고 실행 시 세션 전체 트랜스크립트를 감사 로그에 기록하도록 설정합니다.
+
+### 에이전트 배포 전략: 파일럿(EA) → 스테이징(GA) → 프로덕션(GA)
+
+신규 기능이 포함된 EA(Early Adopter) 버전은 보안팀 및 소수 테스트 단말에서만 검증하고, 실제 업무용 노트북과 프로덕션 서버에는 안정성이 검증된 GA(General Availability) 버전을 링(Ring) 방식으로 순차 배포합니다.
+
+### 운영 점검 및 검증 매트릭스
+
+| 점검 단계 | 검증 대상 | 권장 검증 방법 | 목표 상태 |
+| :--- | :--- | :--- | :--- |
+| **1단계: AI 기반 자율형 EDR 및 Storyline 기술** | 핵심 설정 및 정책 정합성 | `AI 기반 자율형 EDR 및 Storyline 기술` 설정 감사 및 자동화 스캔 | 시그니처뿐 아니라 정적·행위 기반 AI 엔진으로 제로데이·랜섬웨어를 실시간 차단하고 공격 전체 맥락을 Storyline ID로 자동 그룹화 |
+| **2단계: Deep Visibility 헌팅 및 Remote Shell 대응** | 핵심 설정 및 정책 정합성 | `Deep Visibility 헌팅 및 Remote Shell 대응` 설정 감사 및 자동화 스캔 | 프로세스·네트워크·레지스트리 전수 텔레메트리 쿼리와 VirusTotal 연동, 원격 격리 셸을 통한 즉각 포렌식 |
+| **3단계: 엔터프라이즈 에이전트 운영(EA vs GA 및 자동 롤백)** | 핵심 설정 및 정책 정합성 | `엔터프라이즈 에이전트 운영(EA vs GA 및 자동 롤백)` 설정 감사 및 자동화 스캔 | 미션 크리티컬 서버를 위한 GA(General Availability) 버전 채택 기준과 1-Click 랜섬웨어 복원 |
+
+## 실무 적용 체크리스트
+
+- [ ] 전사 워크스테이션 및 서버의 SentinelOne 정책이 Detect(탐지) 모드가 아닌 Protect(차단 및 자동 완화) 모드로 설정되어 있는지 확인한다
+- [ ] 에이전트 무력화를 방지하는 Anti-Tampering 옵션과 랜섬웨어 복원용 VSS(Volume Shadow Copy) 보호 기능이 켜져 있는지 점검한다
+- [ ] 프로덕션 서버 그룹에는 EA(Early Adopter) 대신 안정성이 검증된 GA(General Availability) 에이전트 버전을 표준으로 배포한다
+- [ ] 등록된 탐지 예외(Exclusions) 목록을 분기별로 전수 감사하여 와일드카드 경로 예외나 불필요한 프로세스 예외를 제거한다
+- [ ] SentinelOne 콘솔의 고위험 위협 경보를 사내 SIEM(Datadog 등) 및 Slack 보안 채널과 실시간 웹훅으로 연동한다
+
+### 연관 기술 가이드
+
+- [Kandji macOS 완벽 마스터: 초기 설정부터 보안 규정 준수까지 올인원 가이드]({% post_url 2025-05-02-Kandji_macOS_Complete_Master_SetupFrom_Security_Regulation_ComplianceTo_All-in-One_Guide %})
+- [SKT BPFDoor부터 SIM 스와핑까지 – 최신 사이버 위협 완벽 분석 및 통합 대응 전략]({% post_url 2025-04-25-SKT_BPFDoor_And_SIM_Swapping_Threat_Analysis %})
