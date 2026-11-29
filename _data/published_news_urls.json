@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-11-28T15:33:12.015012+00:00",
+  "updated_at": "2026-11-29T15:34:47.958201+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/11/attackers-exploit-unrealircd-flaw-that.html",
-      "title": "Attackers Exploit UnrealIRCd Flaw That Enables Server-Level Command Injection",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/cursor-confirms-security-breach-led-to-malicious-claude-code-extension/",
-      "title": "Cursor confirms security breach led to malicious Claude Code extension",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/us-disrupts-north-korean-campaign-behind-400-million-crypto-theft/",
-      "title": "US disrupts North Korean campaign behind $400 million crypto theft",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://techcrunch.com/2026/11/14/transportation-secretary-blames-routine-equipment-upgrade-for-grounding-flights-nationwide/",
-      "title": "Transportation secretary blames ‘routine’ equipment upgrade for grounding flight",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://www.securityweek.com/is-ai-making-us-worse-at-cybersecurity/",
-      "title": "Is AI Making Us Worse at Cybersecurity?",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://bitcoinmagazine.com/markets/bitcoin-price-crashes-13-percent-65600",
-      "title": "Bitcoin Price Falls 14% in a Week to $65,000 as Weekend Selling Breaks Friday’s ",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/microsoft-365-outage-resolved-cyberattack-ruled-out?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Microsoft confirms global outage resolved, rules out cyberattack",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/megaeth-parent-cuts-20-percent-staff-ai-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "MegaETH parent cuts 20% of staff amid restructuring, AI push",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/markets/bitcoin-etf-outflows-2-35-billion-blackrock-11-session-streak?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Bitcoin ETFs shed $2.35B in 2 weeks, BlackRock’s losing streak hits 11",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://www.coindesk.com/business/2026/11/14/ethereum-scaling-project-megaeth-slashes-staff-by-20-as-it-pursues-ai-business",
-      "title": "Ethereum scaling project MegaETH slashes staff by 20% as it pursues AI business",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=37189&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "Show HN: 순수 JAX 약 200줄로 구현한 DeepSeek V3",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=37187&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "Nvidia, 순환 금융 거래로 GPU 가격을 의도적으로 높게 유지했다는 의혹",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=37186&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "LinkedIn과 Monster, CBC 조사 후 가짜 채용 공고 1,000건 이상 삭제",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=37185&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "컨텐츠 플랫폼에서 웹인프라서비스의 시대로",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=37183&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "ChatGPT 내 비즈니스 기능 소개",
-      "published_date": "2026-11-15",
-      "expires_at": "2026-11-22T03:54:41.242344+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/11/italy-fines-meta-805-million-over.html",
       "title": "Italy Fines Meta €805 Million Over Facebook's Android Gallery Access Without Exp",
@@ -1170,6 +1080,96 @@
       "title": "Show GN: 눈떠보니 건물주 – Expo로 1인 개발한 건물 운영 시뮬레이션 게임 (유료, iOS·Android)",
       "published_date": "2026-11-29",
       "expires_at": "2026-12-05T15:33:12.014837+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+      "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
+      "title": "Webz.io launches self-service dark web APIs with free monthly credits",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+      "title": "College Board confirms data breach after unauthorized password changes",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
+      "title": "Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Imp",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/pots-money-ibs-exploit-drains-571m-in-usdt-on-bnb-chain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Pots Money IBS exploit drains $5.71M in USDT on BNB Chain",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/crypto-atm-kiosks-face-potential-january-deadline-in-massachusetts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Crypto ATM kiosks face potential January deadline in Massachusetts: Report",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/opinion/ai-agents-can-already-move-money-who-is-accountable-when-they-get-it-wrong?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "AI agents can already move money — who is accountable when they get it wrong?",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/musk-says-google-is-interested-in-renting-more-computing-capacity-from-spacex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Musk says Google is interested in renting more computing capacity from SpaceX",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Here’s what happened in crypto today",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://www.coindesk.com/business/2026/11/29/former-binance-boss-cz-blasts-outrageously-false-netflix-ftx-show-the-altruists",
+      "title": "Binance founder CZ blasts ‘outrageously false’ Netflix FTX show ‘The Altruists’",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38062&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Show GN: 긴 프롬프트 대신 12개 독립 슬롯·레이어로 장면을 제어하는 AI 이미지 웹 스튜디오 SAIR",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38061&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Google Antigravity ACP, 커스텀 에이전트 사용 시 토큰당 할당량 4배 소모",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38059&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "원하는 것은 FP64, 필요한 것은 INT8, 가진 것은 FP4/6/8",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38058&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "“엄청난 공포”: 흠잡을 데 없는 서류 기록에도 ICE에 체포된 과학자의 경험",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38056&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Show GN: AI Manga Translator - 만화·웹툰 페이지를 말풍선 모양 그대로 번역해 주는 서비스",
+      "published_date": "2026-11-30",
+      "expires_at": "2026-12-06T15:34:47.957884+00:00"
     }
   ]
 }
