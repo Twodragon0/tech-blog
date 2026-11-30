@@ -20,10 +20,10 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
-    "terser": "^5.51.2",
+    "terser": "^5.51.4",
     "vitest": "^5.0.0"
   },
   "dependencies": {
