@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-11-29T15:34:47.958201+00:00",
+  "updated_at": "2026-12-01T16:15:05.070377+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/11/italy-fines-meta-805-million-over.html",
-      "title": "Italy Fines Meta €805 Million Over Facebook's Android Gallery Access Without Exp",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/stolen-fireworks-ai-key-led-to-cursor.html",
-      "title": "Cursor Says Stolen Fireworks AI Key Led to Trojanized Claude Code Extension Inci",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/",
-      "title": "FBI warns ARTEX AI hacking tool is powering global cyberattacks",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/tsmc-employee-data-breach-linked-to-cloud-provider/",
-      "title": "TSMC employee data breach linked to cloud provider",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://www.securityweek.com/pentagon-renames-cdao-super-intelligence-office/",
-      "title": "Pentagon Renames CDAO ‘Super Intelligence Office’",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/ai-day-seoul-wrapup/",
-      "title": "AI Day Seoul Brings Together Korea’s Industry Leaders, Startups and Developer Co",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://openai.com/index/step-toward-defining-the-standard-model",
-      "title": "A step toward defining the Standard Model on a lattice",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://openai.com/index/our-new-blog-for-science",
-      "title": "Our new blog for science",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/getting-started-with-aws-emulator-local-testing-without-an-aws-account/",
-      "title": "AWS Emulator 시작하기 – 계정 없이 AWS 애플리케이션을 로컬에서 테스트하는 방법과 활용 사례",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/luxor-ceo-warns-of-ai-dark-forest-after-bitcoin-miner-hijack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Luxor CEO warns of AI ‘dark forest’ after Bitcoin miner hijack",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/jensen-huang-weighs-nvidia-comeback-days-after-shock-exit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Jensen Huang weighs Nvidia comeback days after shock exit: FT",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/opinion/enterprise-blockchain-come-back-from-dead?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Enterprise blockchain is going to come back from the dead",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/coinone-data-breach-phishing-identity-theft-customer-information?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Coinone warns of phishing, identity theft after customer data breach",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/rwa-protocol-stusdt-winds-down-three-years-after-23b-tvl-peak?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "RWA protocol stUSDT winds down three years after $2.3B TVL peak",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
-    {
-      "url": "https://d2.naver.com/helloworld/1599966",
-      "title": "흩어진 행동을 연결하다: 네이버 전 지면의 사용자 행동을 학습하는 추천 모델 개발기",
-      "published_date": "2026-11-16",
-      "expires_at": "2026-11-23T03:55:26.618953+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/11/researchers-claim-two-rce-exploits-that.html",
       "title": "Researchers Claim Two RCE Exploits That Bypass Telegram’s New Android Defenses",
@@ -1170,6 +1080,96 @@
       "title": "Show GN: AI Manga Translator - 만화·웹툰 페이지를 말풍선 모양 그대로 번역해 주는 서비스",
       "published_date": "2026-11-30",
       "expires_at": "2026-12-06T15:34:47.957884+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
+      "title": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API ",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
+      "title": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/3-winning-moves-to-grow-mssp-profits.html",
+      "title": "3 Winning Moves to Grow MSSP Profits and Keep SOC Costs Under Control",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
+      "title": "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html",
+      "title": "New Protopterus Windows Spyware Found Targeting Families of Azerbaijani Politica",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai/",
+      "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/geonemo-open-toolkit/",
+      "title": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence fr",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/genesis-mission-fusion-research/",
+      "title": "NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Di",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/",
+      "title": "Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/",
+      "title": "From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents/",
+      "title": "Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/",
+      "title": "What’s new in AI infrastructure and orchestration in November",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/networking/govern-ai-agents-for-gke-with-agent-gateway/",
+      "title": "Govern AI agents on GKE: a deep dive into Gemini platform agent governance",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/",
+      "title": "AWS builds new paths from idea to app for developers",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/ko/blogs/tech/datarize-ai-studio-text2sql-to-am-digital-twin-with-bedrock-agentcore/",
+      "title": "Text-to-SQL에서 AM Digital Twin까지: Amazon Bedrock AgentCore로 확장한 Datarize AI Studi",
+      "published_date": "2026-12-02",
+      "expires_at": "2026-12-08T16:15:05.070149+00:00"
     }
   ]
 }
