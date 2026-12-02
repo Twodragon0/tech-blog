@@ -57,6 +57,12 @@
 
     var slots = document.querySelectorAll('.adsbygoogle:not([data-ads-initialized])');
     for (var i = 0; i < slots.length; i += 1) {
+      // A slow SDK may arrive after our deadline; undo only our own failure state.
+      if (slots[i].getAttribute('data-ad-load-failed') === 'true') {
+        slots[i].style.removeProperty('display');
+        slots[i].style.removeProperty('min-height');
+        slots[i].removeAttribute('data-ad-load-failed');
+      }
       try {
         window.adsbygoogle.push({});
         slots[i].setAttribute('data-ads-initialized', '1');

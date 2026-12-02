@@ -55,3 +55,14 @@ it('arms the timeout when initialization registers after the request-start event
   vi.advanceTimersByTime(5000);
   expect(slot().getAttribute('data-ad-load-failed')).toBe('true');
 });
+it('restores its timeout-hidden slot when a slow SDK eventually loads', () => {
+  execute(runtime); execute(initializer); intersect();
+  vi.advanceTimersByTime(5000);
+  expect(slot().style.display).toBe('none');
+  expect(slot().getAttribute('data-ad-load-failed')).toBe('true');
+  const push = vi.fn(); window.adsbygoogle = { push }; sdk().onload();
+  expect(slot().style.display).not.toBe('none');
+  expect(slot().style.minHeight).toBe('');
+  expect(slot().hasAttribute('data-ad-load-failed')).toBe(false);
+  expect(push).toHaveBeenCalledTimes(1);
+});
