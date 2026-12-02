@@ -1,7 +1,8 @@
 name: Dependabot Auto-Merge
 
 # Keep the historical workflow/job names stable for required-check references.
-# This workflow only reports CI readiness; humans decide whether to merge.
+# This workflow reports observed checks only, not required-CI completeness.
+# Humans verify required checks/reviews and decide whether to merge.
 # No merge, approval, comment or repository-rule changes are performed.
 
 on:
@@ -9,8 +10,10 @@ on:
     types: [opened, synchronize, reopened]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
+  checks: read
+  statuses: read
 
 # Cancel superseded runs for the same PR; never reuse a previous head's checks.
 concurrency:
@@ -26,6 +29,8 @@ jobs:
     steps:
       - name: Checkout (for fallback classifier script)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
+        with:
+          persist-credentials: false
 
       - name: Get Dependabot metadata
         id: meta
@@ -70,7 +75,7 @@ jobs:
           python3 scripts/wait_for_pr_checks.py --pr "$PR_URL" --timeout-seconds 2700
           current_head="$(gh pr view "$PR_URL" --json headRefOid --jq .headRefOid)"
           [[ "$current_head" == "$EXPECTED_HEAD_SHA" ]] || { echo "PR head changed during checks"; exit 1; }
-          printf 'PR #%s: CI checks passed for %s. Awaiting explicit human merge approval.\n' "$PR_NUMBER" "$EXPECTED_HEAD_SHA" >> "$GITHUB_STEP_SUMMARY"
+          printf 'PR #%s: Observed checks only for %s; not proof that all required CI is complete or merge-ready. Awaiting explicit human merge approval.\n' "$PR_NUMBER" "$EXPECTED_HEAD_SHA" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Report manual review for major or unclassified updates
         if: |

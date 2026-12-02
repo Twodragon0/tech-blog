@@ -74,7 +74,10 @@ exit "$HEAD_EXIT"
     if success:
         text = summary.read_text()
         assert 'a' * 40 in text
+        assert 'Observed checks only' in text
+        assert 'not proof that all required CI is complete or merge-ready' in text
         assert 'Awaiting explicit human merge approval' in text
+        assert 'CI checks passed' not in text
     else:
         assert not summary.exists()
 
@@ -88,3 +91,15 @@ def test_major_and_unknown_are_manual_only() -> None:
     assert 'semver-patch' in step['if'] and 'semver-minor' in step['if']
     assert '!=' in step['if']
     assert 'gh ' not in step['run']
+
+
+def test_reporting_uses_only_read_permissions_and_no_git_credentials() -> None:
+    workflow = yaml.safe_load(
+        (ROOT / '.github/workflows/dependabot-auto-merge.yml').read_text()
+    )
+    assert workflow['permissions'] == {
+        'contents': 'read', 'pull-requests': 'read',
+        'checks': 'read', 'statuses': 'read',
+    }
+    checkout = workflow['jobs']['auto-merge']['steps'][0]
+    assert checkout['with']['persist-credentials'] is False
