@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-01T16:15:05.070377+00:00",
+  "updated_at": "2026-12-02T21:42:16.479708+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/11/researchers-claim-two-rce-exploits-that.html",
-      "title": "Researchers Claim Two RCE Exploits That Bypass Telegram’s New Android Defenses",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/security/introducing-simplified-onboarding-for-aws-waf-bot-control-at-the-targeted-inspection-level/",
-      "title": "Introducing simplified onboarding for AWS WAF Bot Control at the targeted inspec",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/oracle-to-patch-11-java-flaws-today-as.html",
-      "title": "Oracle to Patch 11 Java Flaws Today as Critical OpenJDK RCE (CVE-2026-114938) Re",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/trigram-campaign-impersonates-about-50.html",
-      "title": "Trigram Campaign Impersonates About 50 AI and Blockchain Brands to Target Devs w",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/security/securely-exposing-amazon-bedrock-agentcore-runtime/",
-      "title": "Securely exposing Amazon Bedrock AgentCore Runtime",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
-      "title": "Introducing GPT-6.2 Astra and Sol",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/",
-      "title": "Put Gemini to work for you",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/ian-buck-sc26/",
-      "title": "Ian Buck Kicks Off NVIDIA’s Week at SC26 as Science Enters the Age of Agents",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://openai.com/index/introducing-chatgpt-for-sales",
-      "title": "Introducing ChatGPT for Sales",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://bitcoinmagazine.com/news/coinbase-chatgpt-plugin-bitcoin-trading",
-      "title": "Coinbase Launches ChatGPT Plugin for Trading Bitcoin, Stocks, and Derivatives",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/developers-practitioners/how-to-build-durable-agentic-systems-with-google-antigravity-from-instructions-to-loops/",
-      "title": "How to Build Durable Agentic Systems with Google Antigravity: From Instructions ",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/networking/cross-cloud-interconnect-for-microsoft-azure/",
-      "title": "Simplifying multicloud networking to Azure with partner Cross-Cloud Interconnect",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/ai-machine-learning/google-cloud-is-a-leader-in-the-2026-gartner-magic-quadrant/",
-      "title": "Google Cloud is a Leader in the 2026 Gartner Magic Quadrant for AI Application D",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/business-intelligence/modern-data-visualizations-and-custom-charts-in-looker/",
-      "title": "The visual evolution of Looker: Modern design for enterprise data storytelling",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/partners/2026-google-cloud-partner-all-stars-winners/",
-      "title": "Congratulations to our 2026 Google Cloud Partner All-stars",
-      "published_date": "2026-11-18",
-      "expires_at": "2026-11-25T00:31:27.044114+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/11/php-warns-of-critical-security-flaws.html",
       "title": "PHP Warns of Critical Security Flaws Affecting All Supported Versions, Fixes Com",
@@ -1170,6 +1080,96 @@
       "title": "Text-to-SQL에서 AM Digital Twin까지: Amazon Bedrock AgentCore로 확장한 Datarize AI Studi",
       "published_date": "2026-12-02",
       "expires_at": "2026-12-08T16:15:05.070149+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html",
+      "title": "Google Fixes Android Video Decoder and IMS Flaws That Could Allow RCE Without Us",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "title": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Da",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+      "title": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html",
+      "title": "Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should A",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+      "title": "Autonomous AI attack targeted Perplexity to steal cloud credentials",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "title": "The demand for frontier intelligence",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+      "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "title": "Bringing dots to more people in ChatGPT",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/",
+      "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/",
+      "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Age",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/networking/inside-googles-self-healing-global-network-for-the-ai-era/",
+      "title": "Built for enterprise reliability: Inside Google's self-healing global network fo",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/how-google-cloud-uses-ai-to-diagnose-and-repair-hardware-faster/",
+      "title": "How Google Cloud uses AI to diagnose and repair data center hardware faster",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud/",
+      "title": "Announcing Conversational Analytics for Bigtable and Firestore",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/identity-security/how-confidential-agents-can-help-you-achieve-continuous-compliance/",
+      "title": "How Confidential Agents can help you achieve continuous compliance",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/partners/how-google-cloud-partners-cut-demo-prep-to-minutes/",
+      "title": "How Google Cloud partners build live Gemini demos in under 15 minutes",
+      "published_date": "2026-12-03",
+      "expires_at": "2026-12-09T21:42:16.479461+00:00"
     }
   ]
 }
