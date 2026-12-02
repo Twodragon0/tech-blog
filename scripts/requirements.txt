@@ -12,7 +12,7 @@ python-frontmatter>=1.3.0
 # asserts that script stays. Audit dynamic imports before calling anything here
 # unused.
 tweepy>=4.17.0
-PyYAML>=6.0.3
+PyYAML>=6.0.4
 Pillow>=13.0.0,<14.0  # majors arrive as dependabot PRs, gated by the CI resolver dry-run
 python-dotenv>=1.2.4
 
