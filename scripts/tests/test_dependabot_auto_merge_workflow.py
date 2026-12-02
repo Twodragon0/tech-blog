@@ -1,52 +1,9 @@
 #!/usr/bin/env python3
-"""CI config regression guards for .github/workflows/dependabot-auto-merge.yml.
+"""Regression guards for read-only Dependabot CI readiness reporting.
 
-Concrete incident this protects against
-----------------------------------------
-The workflow once carried an ``Approve PR`` step running
-``gh pr review --approve``. Because the repo setting "Allow GitHub Actions to
-create and approve pull requests" is disabled by design, that step failed on
-EVERY Dependabot PR with::
-
-    failed to create review: GraphQL: GitHub Actions is not permitted to
-    approve pull requests. (addPullRequestReview)
-
-which blocked the entire auto-merge workflow (PRs #369/#368/#393/#370). The
-step was removed; ``gh pr merge --auto`` does not need it. These guards make a
-silent re-introduction of the self-approve anti-pattern — or an accidental
-removal of the real auto-merge mechanism — fail loudly and reviewably.
-
-Second incident (2026-09-14 batch)
-----------------------------------
-7 of 8 dependabot auto-merge runs failed with ``timed out after 1500s``. Two
-causes, both invisible to the guards above:
-
-1. The waiter's budget sat *inside* the observed spread of the slowest check.
-   Vercel preview wall time, from the ``Vercel`` commit statuses: #726 427s,
-   #696 725s, #699 1130s, #701 1540s, #727 1779s. #701 passed by ~8s; #727
-   missed by 279s. The file said in prose that the step budget expires before
-   ``timeout-minutes`` — nothing checked the two numbers against each other.
-2. Dependabot's rebase left two runs alive on one PR. The older one polls by PR
-   URL (current head) and therefore sees the *newer* run's ``auto-merge`` check,
-   which ``--exclude-run-id`` does not drop. Exactly the 2 runs that were the
-   older half of a force-pushed pair reported ``2 check(s) still running:
-   auto-merge, Vercel``. A ``concurrency`` block keyed to the PR number cancels
-   the superseded run.
-
-Invariant directions
----------------------
-* self-approve step : MUST be ABSENT  (presence => regression)
-* ``gh pr merge --auto`` : MUST be PRESENT (absence => merge mechanism lost)
-* fetch-metadata pin comment : the pinned SHA must be labelled with the tag it
-  actually resolves to (consistency; stale labels break supply-chain audits)
-* ``concurrency`` with ``cancel-in-progress`` keyed to the PR : MUST be PRESENT
-* waiter budget < job ``timeout-minutes`` : the waiter must lose the race, so a
-  slow check fails the step (skipping merge) rather than killing the job
-* waiter budget : MUST clear the observed slowest check with headroom
-
-Comments are stripped before scanning for the self-approve / auto-merge tokens,
-because the workflow header legitimately *mentions* ``gh pr review --approve``
-when explaining why it is not used. A naive substring scan would self-trip.
+Keep historical workflow/job identities, pin metadata, PR concurrency and waiter
+budgets while forbidding merge/approval/comment operations. Runtime summary tests
+execute the actual shell step against offline command fixtures.
 """
 
 from __future__ import annotations
@@ -129,12 +86,12 @@ def test_no_self_approve_step(code: str) -> None:
     )
 
 
-def test_auto_merge_mechanism_present(code: str) -> None:
-    """The actual merge mechanism must remain (absence=broken automation)."""
-    assert "gh pr merge --auto" in code, (
-        "'gh pr merge --auto' is gone from dependabot-auto-merge.yml — the "
-        "workflow no longer auto-merges anything. Restore the auto-merge step."
-    )
+def test_no_external_mutations(code: str) -> None:
+    """No merge fallback, review, comment or rule mutation may be introduced."""
+    for command in ("gh pr merge", "gh pr review", "gh pr comment", "gh api"):
+        assert command not in code
+    assert '"$GITHUB_STEP_SUMMARY"' in code
+    assert "EXPECTED_HEAD_SHA" in code
 
 
 def _waiter_budget_seconds(code: str) -> int:

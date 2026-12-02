@@ -101,8 +101,10 @@ def wait(
         checks = fetch()
         if checks is None:
             reason = "could not read check status from gh"
-        elif not checks:
-            reason = "no checks reported for this PR yet"
+        elif not any(
+            not _belongs_to_run(c.get("link", ""), exclude_run_id) for c in checks
+        ):
+            reason = "no foreign checks reported for this PR yet"
         else:
             pending, failed = partition(checks, exclude_run_id)
             if failed:

@@ -112,10 +112,12 @@ class TestWait:
         rc, _ = self._wait([[check("build", "pass", 111)]])
         assert rc == 0
 
-    def test_self_only_checks_do_not_hang(self):
-        """Regression: only our own job present -> must not spin to the deadline."""
-        rc, n = self._wait([[check("auto-merge", "pending", 222)]])
-        assert rc == 0 and n == 1
+    def test_self_only_checks_fail_closed(self):
+        """Our own excluded check alone does not prove any foreign CI passed."""
+        rc, n = self._wait(
+            [[check("auto-merge", "pending", 222)]], timeout_seconds=90
+        )
+        assert rc != 0 and n > 1
 
     def test_polls_until_pending_clears(self):
         rc, n = self._wait(
