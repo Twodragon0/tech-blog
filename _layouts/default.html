@@ -1,3 +1,7 @@
+{%- assign post_ads_enabled = false -%}
+{%- if page.layout == 'post' and site.google_adsense and site.google_adsense != '' -%}
+  {%- assign post_ads_enabled = true -%}
+{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'ko' }}">
 {% include head.html %}

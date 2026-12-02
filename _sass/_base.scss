@@ -228,23 +228,6 @@ ins.adsbygoogle[style*="display:none"] {
   position: relative !important;
 }
 
-/* Google Annotation Skip CLS 방지 */
-.google-anno-skip,
-[class*="google-anno-skip"] {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  contain: strict !important;
-  z-index: -1 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
 /* Google Knowledge Panel / Topics Widget 제거 (Chrome에서 자동 삽입되는 요소) */
 /* "도움말과 관련된 주제 중 관심이 있을 만한 항목입니다" 등의 Google 추천 위젯 차단 */
 insertion,

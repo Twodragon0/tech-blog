@@ -4,7 +4,7 @@ layout: default
 <div class="reading-progress" id="reading-progress"></div>
 
 <article class="post-article" itemscope itemtype="http://schema.org/BlogPosting">
-  <header class="post-header">
+  <header class="post-header google-anno-skip">
     {% comment %} 합성 콘텐츠(synthetic content) 배지: front matter의 synthetic: true 일 때만 표시.
        프로덕션 노출 전 리뷰용으로 사용. {% endcomment %}
     {% if page.synthetic %}
@@ -152,12 +152,6 @@ layout: default
   {% endif %}
 
   {% include series-nav.html %}
-
-  {% comment %} TOC 아래 광고 - 긴 글에서만 표시 {% endcomment %}
-  {% assign word_count = content | number_of_words %}
-  {% if word_count > 500 and site.google_adsense %}
-  {% include adsense.html type="in-article" %}
-  {% endif %}
 
   <div class="post-content" itemprop="articleBody" lang="ko">
     {{ content }}
