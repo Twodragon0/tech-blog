@@ -21,13 +21,14 @@
 
   function isAdsenseReady() {
     return (
+      window._adsenseLoaded === true &&
       typeof window.adsbygoogle !== 'undefined' &&
       typeof window.adsbygoogle.push === 'function'
     );
   }
 
   function startFallbackGuard() {
-    if (_fallbackTimer !== null) {
+    if (_fallbackTimer !== null || isAdsenseReady()) {
       return;
     }
 
@@ -65,8 +66,12 @@
 
   window.__adsenseSlotInitializer = initializeAdsenseSlots;
   window.addEventListener('adsense:ready', initializeAdsenseSlots);
-  window.addEventListener('load', function () {
+  // Deferred slots are not failures: start the deadline only when the SDK is requested.
+  window.addEventListener('adsense:loading', startFallbackGuard);
+  if (window.__adsenseLoadInitiated) {
     startFallbackGuard();
+  }
+  window.addEventListener('load', function () {
     setTimeout(initializeAdsenseSlots, 300);
   }, { once: true });
 })();

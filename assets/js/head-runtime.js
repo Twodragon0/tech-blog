@@ -244,6 +244,7 @@
           }
         };
 
+        window.dispatchEvent(new Event('adsense:loading'));
         document.head.appendChild(script);
       } catch (_error) {
         window._adsenseLoaded = false;
