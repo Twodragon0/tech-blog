@@ -55,8 +55,8 @@ VALIDATION_STEPS = (
 # Steps whose only job is to post a PR comment. Soft is CORRECT here: a comment API
 # failure must not fail the build. They must still announce the failure.
 REPORTING_STEPS = (
-    "Post coverage comment (PR only)",
-    "Post quality dashboard comment (PR only)",
+    "Report coverage summary (PR only)",
+    "Report quality dashboard summary (PR only)",
 )
 
 
@@ -148,19 +148,14 @@ def test_quote_gate_diff_is_not_inside_process_substitution():
 
 
 @pytest.mark.parametrize("name", REPORTING_STEPS)
-def test_reporting_steps_stay_soft_but_announce_failures(name: str):
-    """Comment posting should not fail CI — but must not vanish silently either."""
-    steps = _steps()
-    assert name in steps, f"reporting step {name!r} disappeared"
-    assert steps[name].get("continue-on-error") is True, (
-        f"{name!r} is now hard-failing. A GitHub comment API hiccup would break "
-        "unrelated PRs; keep it soft."
-    )
-    run = steps[name].get("run") or ""
-    assert "::warning::" in run, (
-        f"{name!r} swallows posting failures without a trace. Emit ::warning:: so a "
-        "missing comment is visible, following indexnow-ping.yml."
-    )
+def test_reporting_steps_stay_soft_and_write_job_summary(name: str):
+    """Advisory summaries do not weaken validation gates or write PR comments."""
+    step = _steps()[name]
+    assert step.get("continue-on-error") is True
+    run = step.get("run") or ""
+    assert "GITHUB_STEP_SUMMARY" in run
+    assert "gh pr comment" not in run and "gh api" not in run
+    assert "GH_TOKEN" not in step.get("env", {})
 
 
 def test_coverage_floor_still_pinned():
