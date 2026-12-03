@@ -154,3 +154,14 @@ class TestWait:
     def test_fetch_error_is_retried_then_fails_closed(self):
         rc, _ = self._wait([None], timeout_seconds=90)
         assert rc != 0, "an unreadable gh response must not fall through to merge"
+
+
+    @pytest.mark.parametrize("bucket", ["pass", "skipping"])
+    def test_success_report_limits_claim_to_observed_checks(self, capsys, bucket):
+        rc, _ = self._wait([[check("build", bucket, 111)]])
+        assert rc == 0
+        output = capsys.readouterr().out
+        assert "observed foreign checks" in output
+        assert "pass/skipping" in output
+        assert "required CI and merge readiness are not certified" in output
+        assert "all checks on this PR" not in output

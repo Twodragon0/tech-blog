@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Block until a PR's CI checks finish, ignoring the caller's own check run.
+"""Wait for observed foreign PR checks to reach accepted terminal states.
 
 Why this exists
 ---------------
@@ -18,8 +18,9 @@ This helper polls the same ``gh pr checks`` data but drops any check whose link
 points at the current workflow run, so the waiter never blocks on itself. It
 keeps the fail-closed contract the original gate existed for: a red check, a
 cancelled check, an unreadable response, or an elapsed deadline all exit
-non-zero, which skips the merge step. Only an affirmative "every other check
-reached a passing state" exits 0.
+non-zero. Exit 0 means the currently observed foreign checks are pass or
+skipping; it does not establish required-check completeness, satisfied reviews,
+or permission to merge.
 
 Usage:
     python3 scripts/wait_for_pr_checks.py --pr "$PR_URL" [--timeout-seconds 1500]
@@ -94,7 +95,7 @@ def wait(
     sleep=time.sleep,
     now=time.monotonic,
 ) -> int:
-    """Poll ``fetch`` until every foreign check is terminal. Returns an exit code."""
+    """Poll observed foreign checks; exit 0 accepts pass/skipping, not merge readiness."""
     deadline = now() + timeout_seconds
     reason = "no checks reported for this PR"
     while True:
@@ -111,7 +112,7 @@ def wait(
                 print(f"FAIL: {len(failed)} check(s) are not green: {_names(failed)}")
                 return 1
             if not pending:
-                print("OK: all checks on this PR reached a passing state.")
+                print("OK: observed foreign checks are pass/skipping; required CI and merge readiness are not certified.")
                 return 0
             reason = f"{len(pending)} check(s) still running: {_names(pending)}"
 
