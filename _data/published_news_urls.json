@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-02T21:42:16.479708+00:00",
+  "updated_at": "2026-12-04T01:12:43.510170+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/11/php-warns-of-critical-security-flaws.html",
-      "title": "PHP Warns of Critical Security Flaws Affecting All Supported Versions, Fixes Com",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/10-year-old-nginx-http2-flaw-lets.html",
-      "title": "10-Year-Old NGINX HTTP/2 Flaw Lets Unauthenticated Attackers Execute Code on Ser",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/security/step-up-authentication-how-to-right-size-authentication-to-risk/",
-      "title": "Step-up authentication: how to right-size authentication to risk",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/f5-warns-6-critical-big-ip-flaws-can.html",
-      "title": "F5 Warns 6 Critical BIG-IP Flaws Can Crash Traffic in Specific Setups, May Allow",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/critical-apache-roller-rce-flaw-under.html",
-      "title": "Critical Apache Roller RCE Flaw Under Active Exploitation, No Authentication Req",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
-      "title": "The Gemini app is now available on lower-memory Android devices.",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/",
-      "title": "How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://engineering.fb.com/2026/11/18/ml-applications/design-once-deploy-at-scale-template-driven-ml-ecosystem/",
-      "title": "Design Once, Deploy at Scale: Building a Template-Driven ML Ecosystem",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-now/",
-      "title": "NVIDIA RTX Spark Compact Desktops Out Now",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://openai.com/index/the-silent-consensus",
-      "title": "The Silent Consensus",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/chrome-enterprise/a-bridge-to-modernization-what-idcs-market-note-says-about-cameyo-by-google/",
-      "title": "A bridge to modernization: What IDC’s Market Note says about Cameyo by Google",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/startups/google-cloud-highlights-emea-startup-momentum-at-slush-2026/",
-      "title": "EMEA startups building the next-generation of agents on Google Cloud",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/introducing-okf-v0-3/",
-      "title": "What’s new in OKF v0.3: enterprise-ready knowledge, use cases, and skills",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/databases/database-center-assessments-for-cloud-sql-for-postgresql/",
-      "title": "Testing changes, fast: Introducing agentic assessments in Database Center",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/application-development/lessons-from-building-sashiko-an-agentic-code-review-system/",
-      "title": "Sashiko: Lessons from building an agentic code review system for Linux",
-      "published_date": "2026-11-19",
-      "expires_at": "2026-11-26T05:08:17.946322+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html",
       "title": "WhatsApp Patches 3 Security Flaws, Including Android Bug Suspected of Use in Sca",
@@ -1170,6 +1080,96 @@
       "title": "How Google Cloud partners build live Gemini demos in under 15 minutes",
       "published_date": "2026-12-03",
       "expires_at": "2026-12-09T21:42:16.479461+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
+      "title": "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Craf",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
+      "title": "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + ",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+      "title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Pa",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
+      "title": "8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malwa",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+      "title": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing M",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
+      "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
+      "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Center",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
+      "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Break",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+      "title": "The latest AI news we announced in November 2026",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/public-sector/how-state-health-agencies-can-tackle-complex-workflows-with-gemini/",
+      "title": "How state health agencies can tackle complex workflows with Gemini",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/startups/prescribing-innovation-lessons-from-myralis-ai-journey-with-cortex-framework/",
+      "title": "Prescribing innovation: Lessons from Myralis’ AI journey with Cortex Framework",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/containers-kubernetes/fast-self-service-gke-scaling-to-5000-nodes/",
+      "title": "Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/databases/alloydb-scann-index-automatic-vector-compression/",
+      "title": "Flattening PostgreSQL vector index memory with AlloyDB ScaNN",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/",
+      "title": "Pull request Overview updates for comments and reviews",
+      "published_date": "2026-12-04",
+      "expires_at": "2026-12-11T01:12:43.509967+00:00"
     }
   ]
 }
