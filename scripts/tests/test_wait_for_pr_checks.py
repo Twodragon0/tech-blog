@@ -114,9 +114,7 @@ class TestWait:
 
     def test_self_only_checks_fail_closed(self):
         """Our own excluded check alone does not prove any foreign CI passed."""
-        rc, n = self._wait(
-            [[check("auto-merge", "pending", 222)]], timeout_seconds=90
-        )
+        rc, n = self._wait([[check("auto-merge", "pending", 222)]], timeout_seconds=90)
         assert rc != 0 and n > 1
 
     def test_polls_until_pending_clears(self):
@@ -154,7 +152,6 @@ class TestWait:
     def test_fetch_error_is_retried_then_fails_closed(self):
         rc, _ = self._wait([None], timeout_seconds=90)
         assert rc != 0, "an unreadable gh response must not fall through to merge"
-
 
     @pytest.mark.parametrize("bucket", ["pass", "skipping"])
     def test_success_report_limits_claim_to_observed_checks(self, capsys, bucket):

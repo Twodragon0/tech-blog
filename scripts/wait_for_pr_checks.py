@@ -112,7 +112,9 @@ def wait(
                 print(f"FAIL: {len(failed)} check(s) are not green: {_names(failed)}")
                 return 1
             if not pending:
-                print("OK: observed foreign checks are pass/skipping; required CI and merge readiness are not certified.")
+                print(
+                    "OK: observed foreign checks are pass/skipping; required CI and merge readiness are not certified."
+                )
                 return 0
             reason = f"{len(pending)} check(s) still running: {_names(pending)}"
 
