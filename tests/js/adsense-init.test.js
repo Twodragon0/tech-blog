@@ -29,6 +29,8 @@ describe('adsense-init.js', () => {
     document.body.innerHTML = '';
     delete window.__adsenseSlotInitializer;
     delete window.adsbygoogle;
+    delete window._adsenseLoaded;
+    delete window.__adsenseLoadInitiated;
   });
 
   afterEach(() => {
@@ -37,6 +39,8 @@ describe('adsense-init.js', () => {
     document.body.innerHTML = '';
     delete window.__adsenseSlotInitializer;
     delete window.adsbygoogle;
+    delete window._adsenseLoaded;
+    delete window.__adsenseLoadInitiated;
   });
 
   it('exposes window.__adsenseSlotInitializer as a callable function', () => {
@@ -94,6 +98,7 @@ describe('adsense-init.js', () => {
     document.body.innerHTML =
       '<ins class="adsbygoogle"></ins><ins class="adsbygoogle"></ins>';
     const push = vi.fn();
+    window._adsenseLoaded = true;
     window.adsbygoogle = { push };
     runScript();
 
@@ -110,6 +115,7 @@ describe('adsense-init.js', () => {
       '<ins class="adsbygoogle" data-ads-initialized="1"></ins>' +
       '<ins class="adsbygoogle"></ins>';
     const push = vi.fn();
+    window._adsenseLoaded = true;
     window.adsbygoogle = { push };
     runScript();
 
@@ -127,6 +133,7 @@ describe('adsense-init.js', () => {
         throw new Error('adsbygoogle push failed');
       })
       .mockImplementationOnce(() => {});
+    window._adsenseLoaded = true;
     window.adsbygoogle = { push };
     runScript();
 
@@ -142,6 +149,7 @@ describe('adsense-init.js', () => {
   it('dispatching "adsense:ready" triggers initializeAdsenseSlots', () => {
     document.body.innerHTML = '<ins class="adsbygoogle"></ins>';
     const push = vi.fn();
+    window._adsenseLoaded = true;
     window.adsbygoogle = { push };
     runScript();
 
@@ -156,6 +164,7 @@ describe('adsense-init.js', () => {
   it('on window load, calls initializeAdsenseSlots after a 300ms delay', () => {
     document.body.innerHTML = '<ins class="adsbygoogle"></ins>';
     const push = vi.fn();
+    window._adsenseLoaded = true;
     window.adsbygoogle = { push };
     runScript();
 
@@ -167,12 +176,12 @@ describe('adsense-init.js', () => {
     expect(push).toHaveBeenCalledTimes(1);
   });
 
-  it('fallback guard hides ad slots if adsbygoogle never becomes ready within the timeout', () => {
+  it('fallback guard hides ad slots if the requested SDK never becomes ready within the timeout', () => {
     document.body.innerHTML = '<ins class="adsbygoogle"></ins>';
     // window.adsbygoogle intentionally left undefined (never becomes ready).
     runScript();
 
-    window.dispatchEvent(new Event('load'));
+    window.dispatchEvent(new Event('adsense:loading'));
     vi.advanceTimersByTime(5000); // AD_LOAD_TIMEOUT
 
     const slot = document.querySelector('ins.adsbygoogle');
@@ -185,11 +194,12 @@ describe('adsense-init.js', () => {
     document.body.innerHTML = '<ins class="adsbygoogle"></ins>';
     runScript();
 
-    window.dispatchEvent(new Event('load'));
+    window.dispatchEvent(new Event('adsense:loading'));
     // First check-interval tick (200ms): still not ready.
     vi.advanceTimersByTime(200);
 
     // AdSense becomes ready before the 5000ms fallback fires.
+    window._adsenseLoaded = true;
     window.adsbygoogle = { push: vi.fn() };
 
     // Second check-interval tick (400ms total): detects ready, clears both timers.

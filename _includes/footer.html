@@ -58,7 +58,10 @@
 
 <!-- Core JavaScript (모든 페이지에서 로드) -->
 <script src="{{ '/assets/js/main-core.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
+{% if post_ads_enabled %}
 <script src="{{ '/assets/js/adsense-init.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/ad-optimizer.js' | relative_url }}" defer></script>
+{% endif %}
 
 <!-- Post-specific JavaScript (포스트 페이지에서만 로드) -->
 {% if page.layout == 'post' %}

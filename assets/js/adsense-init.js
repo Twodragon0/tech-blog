@@ -21,13 +21,14 @@
 
   function isAdsenseReady() {
     return (
+      window._adsenseLoaded === true &&
       typeof window.adsbygoogle !== 'undefined' &&
       typeof window.adsbygoogle.push === 'function'
     );
   }
 
   function startFallbackGuard() {
-    if (_fallbackTimer !== null) {
+    if (_fallbackTimer !== null || isAdsenseReady()) {
       return;
     }
 
@@ -56,6 +57,12 @@
 
     var slots = document.querySelectorAll('.adsbygoogle:not([data-ads-initialized])');
     for (var i = 0; i < slots.length; i += 1) {
+      // A slow SDK may arrive after our deadline; undo only our own failure state.
+      if (slots[i].getAttribute('data-ad-load-failed') === 'true') {
+        slots[i].style.removeProperty('display');
+        slots[i].style.removeProperty('min-height');
+        slots[i].removeAttribute('data-ad-load-failed');
+      }
       try {
         window.adsbygoogle.push({});
         slots[i].setAttribute('data-ads-initialized', '1');
@@ -65,8 +72,12 @@
 
   window.__adsenseSlotInitializer = initializeAdsenseSlots;
   window.addEventListener('adsense:ready', initializeAdsenseSlots);
-  window.addEventListener('load', function () {
+  // Deferred slots are not failures: start the deadline only when the SDK is requested.
+  window.addEventListener('adsense:loading', startFallbackGuard);
+  if (window.__adsenseLoadInitiated) {
     startFallbackGuard();
+  }
+  window.addEventListener('load', function () {
     setTimeout(initializeAdsenseSlots, 300);
   }, { once: true });
 })();

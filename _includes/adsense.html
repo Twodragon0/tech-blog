@@ -11,7 +11,7 @@
     type: 광고 유형 (in-article, sidebar, footer, multiplex, responsive)
 {% endcomment %}
 
-{% if site.google_adsense %}
+{% if page.layout == 'post' and site.google_adsense and site.google_adsense != '' %}
 {% assign ad_type = include.type | default: "responsive" %}
 
 {% case ad_type %}
