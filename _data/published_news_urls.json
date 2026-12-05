@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-04T01:12:43.510170+00:00",
+  "updated_at": "2026-12-05T07:58:27.292640+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html",
-      "title": "WhatsApp Patches 3 Security Flaws, Including Android Bug Suspected of Use in Sca",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/security/scope-down-permissions-of-existing-sessions-using-aws-sts-getscopedcredentials/",
-      "title": "Scope down permissions of existing sessions using AWS STS GetScopedCredentials",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/bazuka-android-malware-uses-fake-screen.html",
-      "title": "Bazuka Android Malware Uses Fake Screen Overlays to Hide Credential Theft and De",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/new-linux-kvm-flaw-cve-2026-99312-lets.html",
-      "title": "Linux KVM Flaw CVE-2026-99312 Lets Guest VMs Access Host Memory on AMD Hosts",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/",
-      "title": "Chinese-nexus actor’s Cairn AI agents found a zero-day on their own",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://openai.com/index/combatting-adversarial-distillation",
-      "title": "Combatting adversarial distillation",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/markets/blackrock-ibit-record-single-day-outflow?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "BlackRock’s IBIT loses record $541M amid Anthropic market debut",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/markets/anthropic-ipo-spacex-retail-buying-first-day-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Anthropic’s $81B IPO draws half the net retail buying of SpaceX’s",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/machine-learning/new-in-aws-quick-more-capable-flows-an-updated-web-experience-and-agents-that-work-together/",
-      "title": "New in AWS Quick: More capable flows, an updated web experience, and agents that",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/machine-learning/cut-self-hosted-llm-cost-and-latency-with-the-distributed-kv-caching-agent-skill/",
-      "title": "Cut self-hosted LLM cost and latency with the distributed KV caching agent skill",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/developers-practitioners/how-to-fix-your-teams-api-keys/",
-      "title": "Ultimate guide for fixing your team’s API keys",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/scaling-airflow-pipelines-with-ai-agents-on-managed-airflow/",
-      "title": "Drowning in clicks: Scaling Black Friday pipelines with Managed Airflow agents",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/a-data-simulator-to-test-agents/",
-      "title": "Frontier and Center: Why your data agents need a “wind tunnel”",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/databases/dynaport-modernizes-with-alloydb/",
-      "title": "DynaPORT modernization on Google Cloud with AlloyDB for PostgreSQL and GKE",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-in-managed-service-for-apache-spark-4-0/",
-      "title": "What’s new in Managed Service for Apache Spark 4.0",
-      "published_date": "2026-11-21",
-      "expires_at": "2026-11-28T04:53:03.891814+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/11/openrouter-drops-3-providers-after.html",
       "title": "OpenRouter Drops 3 Providers After Researchers Catch Months of Prompt Theft at A",
@@ -1170,6 +1080,96 @@
       "title": "Pull request Overview updates for comments and reviews",
       "published_date": "2026-12-04",
       "expires_at": "2026-12-11T01:12:43.509967+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+      "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six ",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exp",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/",
+      "title": "Introducing AWS Credential Daemon",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
+      "title": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Sp",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/",
+      "title": "AWS IAM now gives each AI agent and workload its own identity (preview)",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context f",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "title": "Expanding AI access for California’s public servants",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/markets/bitcoin-defends-50k-stocks-us-jobs-miss-nvidia-woes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Bitcoin defends $50K as stocks ignore US jobs miss over Nvidia woes",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
+      "title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "title": "Ash: a leading Physical AI model built for the edge",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/consulting/catch-ai-brand-safety-risks/",
+      "title": "A guide to improve your brand safety",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/containers-kubernetes/ai-training-and-kv-cache-inference-on-gke-with-managed-lustre/",
+      "title": "How GKE customers use Managed Lustre to keep accelerators busy during AI trainin",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/financial-services/modernizing-cross-border-payment-settlement-with-google-cloud-universal-ledger/",
+      "title": "Modernizing cross-border payment settlement with Google Cloud Universal Ledger",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/inside-google-cloud/whats-new-google-cloud/",
+      "title": "What’s new with Google Cloud",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/",
+      "title": "Add a knowledge and context layer to Gemini with the Neo4j Agent",
+      "published_date": "2026-12-05",
+      "expires_at": "2026-12-12T07:58:27.292395+00:00"
     }
   ]
 }
