@@ -1,38 +1,10 @@
 #!/usr/bin/env python3
-"""CI regression guard: dependabot auto-merge must stay gated on green CI.
+"""CI readiness must remain gated on green foreign checks and a stable head.
 
-Why this guard exists
----------------------
-main has NO required status checks configured (verified 2026-06-30), so
-``gh pr merge --auto`` in ``.github/workflows/dependabot-auto-merge.yml`` would
-merge a patch/minor dependency PR the instant it is mergeable -- even with red
-CI. The fix is the ``Wait for CI checks to pass`` step that blocks on the
-waiter BEFORE the merge step: a failing check fails that step, which skips
-the merge step (fail-closed). That protection
-disappears *silently* if someone:
-
-* deletes the wait step, or
-* stops invoking the blocking waiter (so it no longer blocks on red checks), or
-* moves the wait step to run AFTER the merge step (no longer a gate), or
-* neutralises it with ``continue-on-error`` / ``|| true``.
-
-This guard makes any such weakening fail loudly and reviewably.
-
-2026-09-10 -- the waiter changed shape, and the guard changed with it. The step
-used to run ``gh pr checks --watch --fail-fast``, which deadlocked: ``--watch``
-waits on every check attached to the PR head SHA, and the ``auto-merge`` job is
-itself one of those checks, so it waited on itself until ``timeout-minutes: 30``
-cancelled it. Measured on PRs #696-#701: all real checks green (slowest ``build``
-5m39s) yet ``auto-merge`` ran 30m16s and was cancelled -- so the merge step never
-ran and six dependency PRs, security patches among them, stayed open. The gate
-is now ``scripts/wait_for_pr_checks.py``, which polls the same data with this
-run's own check runs excluded. The guard therefore asserts on the *new* waiter
-AND bans the old deadlocking invocation from coming back.
-
-Maps to OWASP CICD-SEC-1 (Insufficient Flow Control). Direction: presence /
-ordering assertions -- any removal/reorder trips. If the gate moves to a real
-branch-protection required check instead, update this guard in the same PR and
-say why (the workflow gate then becomes belt-and-suspenders, not load-bearing).
+The historical workflow no longer merges PRs. A failing/pending/unreadable gate
+must still prevent a successful readiness summary, and its own check must not
+cause a deadlock. Runtime failure/head-change coverage is in
+``test_dependabot_readiness.py``.
 """
 
 from __future__ import annotations
@@ -46,7 +18,6 @@ WAITER_REL = "scripts/wait_for_pr_checks.py"
 WAITER = REPO_ROOT / WAITER_REL
 
 _WAIT_NAME_RE = re.compile(r"\s*-\s+name:\s*Wait for CI checks\b")
-_MERGE_NAME_RE = re.compile(r"\s*-\s+name:\s*Enable auto-merge\b")
 
 
 def _step_line_index(text: str, name_re: "re.Pattern[str]"):
@@ -101,8 +72,8 @@ class TestDependabotGateGuard:
     def test_wait_step_present(self):
         assert _step_block(self.text, _WAIT_NAME_RE), (
             "The 'Wait for CI checks' step disappeared from dependabot-auto-merge.yml. "
-            "That step is the fail-closed gate that stops a red dependency PR from "
-            "auto-merging (main has no required status checks). If intentional, "
+            "That fail-closed gate prevents a red dependency PR from being reported "
+            "ready for human approval. If intentional, "
             "update this guard."
         )
 
@@ -110,7 +81,7 @@ class TestDependabotGateGuard:
         cmd = _command_text(_step_block(self.text, _WAIT_NAME_RE))
         assert WAITER_REL in cmd, (
             f"the gate no longer invokes {WAITER_REL}; without a blocking waiter a "
-            "still-pending or red dependency PR falls straight through to auto-merge."
+            "still-pending or red dependency PR falls through to a ready summary."
         )
         assert "--pr" in cmd, (
             "the waiter is invoked without --pr, so it cannot gate anything"
@@ -137,16 +108,12 @@ class TestDependabotGateGuard:
             "$GITHUB_RUN_ID's own checks."
         )
 
-    def test_wait_precedes_merge(self):
-        wait_i = _step_line_index(self.text, _WAIT_NAME_RE)
-        merge_i = _step_line_index(self.text, _MERGE_NAME_RE)
-        assert wait_i is not None and merge_i is not None, (
-            "could not locate both the wait step and the auto-merge step"
-        )
-        assert wait_i < merge_i, (
-            "the 'Wait for CI checks' step no longer precedes 'Enable auto-merge'; "
-            "a gate that runs after the merge does not block anything. Keep the "
-            "wait step first."
+    def test_wait_precedes_readiness_summary(self):
+        cmd = _command_text(_step_block(self.text, _WAIT_NAME_RE))
+        assert WAITER_REL in cmd and "$GITHUB_STEP_SUMMARY" in cmd
+        assert cmd.index(WAITER_REL) < cmd.index("$GITHUB_STEP_SUMMARY")
+        assert cmd.index("PR head changed during checks") < cmd.index(
+            "$GITHUB_STEP_SUMMARY"
         )
 
     def test_gate_not_neutralized(self):
@@ -154,9 +121,9 @@ class TestDependabotGateGuard:
         cmd = _command_text(block)
         assert "continue-on-error: true" not in block, (
             "the wait step is marked continue-on-error; its failure would no longer "
-            "skip the merge step, reopening the red-merge hole."
+            "block a successful readiness summary."
         )
         assert "|| true" not in cmd, (
             "the wait gate is neutralised with '|| true'; a red check would be "
-            "swallowed and the PR would still auto-merge."
+            "swallowed and the PR could be incorrectly reported ready."
         )

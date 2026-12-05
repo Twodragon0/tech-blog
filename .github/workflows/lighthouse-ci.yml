@@ -79,7 +79,7 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: write
+  pull-requests: read
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -395,8 +395,15 @@ jobs:
             echo ""
             echo "- Wall clock: **$((ELAPSED / 60))m $((ELAPSED % 60))s**"
             echo "- URLs measured:"
+            # Literal Markdown backticks format URLs; they are not shell expressions.
+            # shellcheck disable=SC2016
             sed 's/^/  - `/; s/$/`/' lh-urls.txt 2>/dev/null || echo "  - (none resolved)"
           } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f lighthouse-comparison.md ]; then
+            cat lighthouse-comparison.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Lighthouse comparison report unavailable; see step results and artifacts." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload Lighthouse artifacts
         if: always()
@@ -410,12 +417,3 @@ jobs:
             lighthouse-comparison.md
           if-no-files-found: ignore
           retention-days: 7
-
-      - name: Comment on PR with results
-        if: always() && github.event.pull_request.head.repo.full_name == github.repository
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9  # v5.0.0
-        with:
-          issue-number: ${{ github.event.pull_request.number }}
-          body-path: lighthouse-comparison.md
-          edit-mode: replace
-          comment-id: lighthouse-perf-gate
