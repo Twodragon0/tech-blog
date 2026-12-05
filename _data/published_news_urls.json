@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T07:58:27.292640+00:00",
+  "updated_at": "2026-12-05T15:39:33.137616+00:00",
   "entries": [
     {
       "url": "https://thehackernews.com/2026/11/openrouter-drops-3-providers-after.html",
@@ -1170,6 +1170,96 @@
       "title": "Add a knowledge and context layer to Gemini with the Neo4j Agent",
       "published_date": "2026-12-05",
       "expires_at": "2026-12-12T07:58:27.292395+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography ",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "title": "The State of Cybersecurity in the Age of AI",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+      "title": "GL.iNet admits using reverse shells on routers during breach response",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
+      "title": "CTM360: Fake Google Play and App Store pages push casino scams",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://machinelearning.apple.com/research/core-contextual-representations",
+      "title": "CoRe: Jointly Learning Contextual Representations for Understanding and Generati",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/",
+      "title": "Billing contact email verification is now available",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+      "title": "New GitHub Apps and OAuth apps require expiring user tokens",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+      "title": "Copilot usage metrics API adds user pull request activity",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+      "title": "GitHub Copilot in VS Code, November 2026 releases",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://www.docker.com/blog/docker-and-the-move-to-post-quantum-cryptography/",
+      "title": "Docker and the move to post-quantum cryptography",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/news/twenty-one-capital-xxi-second-bitcoin",
+      "title": "Twenty One Capital (XXI) Passes Metaplanet as Second-Largest Public Bitcoin Hold",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/news/adam-back-bitcoin-quantum-under-control",
+      "title": "Adam Back Says Bitcoin’s Quantum Response Is ‘Under Control’ After Selloff",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/news/trump-media-margin-call-bitcoin-loan",
+      "title": "Trump Media Reportedly Pays $25 Million to Cover Bitcoin Loan Margin Call",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/videos/utxo-management-just-locked-bitcoin-in-a-post-quantum-vault",
+      "title": "UTXO Management Just Locked Bitcoin in a Post-Quantum Vault",
+      "published_date": "2026-12-06",
+      "expires_at": "2026-12-12T15:39:33.137236+00:00"
     }
   ]
 }
