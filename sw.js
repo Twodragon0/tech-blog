@@ -28,7 +28,6 @@ const STATIC_ASSETS = [
   '/assets/js/console-filter.js',
   '/assets/js/giscus-init.js',
   '/assets/js/sentry-init.js',
-  '/assets/js/adsense-init.js',
   '/assets/js/chat-widget-loader.js',
   '/assets/js/subscribe-float.js',
   '/assets/js/support-page.js',

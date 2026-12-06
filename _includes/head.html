@@ -16,7 +16,7 @@
 
   <!-- Console Filter Module (deferred to reduce FID impact) -->
   <script src="{{ '/assets/js/console-filter.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/head-runtime.js' | relative_url }}" id="head-runtime-script" data-ga-id="{{ site.google_analytics | default: '' }}" data-adsense-client="{% if page.layout == 'post' %}{{ site.google_adsense | default: '' }}{% endif %}" data-kakao-app-key="{{ site.kakao_app_key | default: '' }}" data-sentry-dsn="{{ site.sentry_dsn | default: '' }}" data-sentry-production-host="2twodragon.com" data-sentry-allowed-hosts="2twodragon.com,www.2twodragon.com,tech.2twodragon.com,twodragon0.github.io" defer></script>
+  <script src="{{ '/assets/js/head-runtime.js' | relative_url }}" id="head-runtime-script" data-ga-id="{{ site.google_analytics | default: '' }}"{% if post_ads_enabled %} data-adsense-client="{{ site.google_adsense }}"{% endif %} data-kakao-app-key="{{ site.kakao_app_key | default: '' }}" data-sentry-dsn="{{ site.sentry_dsn | default: '' }}" data-sentry-production-host="2twodragon.com" data-sentry-allowed-hosts="2twodragon.com,www.2twodragon.com,tech.2twodragon.com,twodragon0.github.io" defer></script>
 
   <!-- Security Headers -->
   <!--
@@ -320,15 +320,11 @@
   {% if site.kakao_app_key and site.kakao_app_key != "" %}
   <link rel="dns-prefetch" href="https://t1.kakaocdn.net">
   {% endif %}
-  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://va.vercel-scripts.com">
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   
   {% comment %}OG 이미지 preload 제거: SVG 이미지에 불필요, preload-not-used 경고 방지{% endcomment %}
-  
-  <!-- Ad Optimizer (CLS 방지, deferred for performance) -->
-  <script src="{{ '/assets/js/ad-optimizer.js' | relative_url }}" defer></script>
   
   <!-- Critical CSS inline (if needed for above-the-fold content) -->
   {% if page.layout == 'post' %}
@@ -527,11 +523,10 @@
   </script>
   {% endif %}
 
-  {% if site.google_adsense %}
+  {% if post_ads_enabled %}
   <style>
     /* Hide Google Ads "Related Topics" UI (advertisement block) while keeping actual ads visible */
     .goog-rtopics,
-    .google-anno-skip,
     .google-anno-sc,
     [aria-label="도움말과 관련된 주제 중 관심이 있을 만한 항목입니다."] {
       display: none !important;
