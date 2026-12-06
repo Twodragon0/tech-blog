@@ -66,3 +66,47 @@ it('restores its timeout-hidden slot when a slow SDK eventually loads', () => {
   expect(slot().hasAttribute('data-ad-load-failed')).toBe(false);
   expect(push).toHaveBeenCalledTimes(1);
 });
+it('keeps a timeout-hidden slot collapsed when late SDK initialization repeatedly throws, then recovers once', () => {
+  execute(runtime); execute(initializer); intersect();
+  vi.advanceTimersByTime(5000);
+  const measuredLayouts = [];
+  const push = vi.fn(() => {
+    measuredLayouts.push([slot().style.display, slot().style.minHeight]);
+    throw new Error('adsbygoogle push failed');
+  });
+  window.adsbygoogle = { push }; sdk().onload();
+  for (let attempt = 2; attempt <= 4; attempt += 1) {
+    expect(push).toHaveBeenCalledTimes(attempt);
+    expect(slot().style.display).toBe('none');
+    expect(slot().style.minHeight).toBe('0px');
+    expect(slot().getAttribute('data-ad-load-failed')).toBe('true');
+    expect(slot().hasAttribute('data-ads-initialized')).toBe(false);
+    if (attempt < 4) window.dispatchEvent(new Event('adsense:ready'));
+  }
+  expect(measuredLayouts).toEqual(Array(4).fill(['', '']));
+  push.mockImplementation(() => {
+    measuredLayouts.push([slot().style.display, slot().style.minHeight]);
+  });
+  window.dispatchEvent(new Event('adsense:ready'));
+  expect(push).toHaveBeenCalledTimes(5);
+  expect(slot().style.display).not.toBe('none');
+  expect(slot().style.minHeight).toBe('');
+  expect(slot().hasAttribute('data-ad-load-failed')).toBe(false);
+  expect(slot().getAttribute('data-ads-initialized')).toBe('1');
+  expect(measuredLayouts[4]).toEqual(['', '']);
+  window.dispatchEvent(new Event('adsense:ready'));
+  window.__adsenseSlotInitializer();
+  expect(push).toHaveBeenCalledTimes(5);
+});
+it('preserves an unmarked slot layout when SDK initialization throws', () => {
+  slot().style.minHeight = '250px';
+  execute(runtime); execute(initializer); intersect();
+  const push = vi.fn(() => { throw new Error('adsbygoogle push failed'); });
+  window.adsbygoogle = { push }; sdk().onload();
+  window.dispatchEvent(new Event('adsense:ready'));
+  expect(push).toHaveBeenCalledTimes(3);
+  expect(slot().style.display).toBe('block');
+  expect(slot().style.minHeight).toBe('250px');
+  expect(slot().hasAttribute('data-ad-load-failed')).toBe(false);
+  expect(slot().hasAttribute('data-ads-initialized')).toBe(false);
+});
