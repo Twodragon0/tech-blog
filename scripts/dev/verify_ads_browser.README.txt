@@ -1,0 +1,55 @@
+Reusable local AdSense browser contract
+======================================
+Run from the repository root against a prebuilt Jekyll site. No build or install
+is performed. Use an existing Playwright module and Chrome, or omit their flags
+to use the installed playwright package and its browser.
+
+node scripts/dev/verify_ads_browser.cjs \
+  --site-dir /absolute/path/to/built-site \
+  --post-path /posts/YYYY/MM/DD/slug/ \
+  --category-path /category/security/ \
+  --output-dir /absolute/path/to/results \
+  --playwright-module /absolute/path/to/node_modules/playwright/index.js \
+  --chrome-executable '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+
+All four site/path/output arguments are required. Paths are local URL paths;
+queries, fragments, hidden segments, traversal and backslashes are rejected.
+Optional --head VALUE labels the result for the operator; it does not establish
+that the supplied build belongs to that commit. Output files overwrite files of
+the same names: browser-result.json and category/post-{1280,390}.png. Use an
+output directory outside the served site. Runtime failures return exit 1 and
+preserve partial JSON results (the output directory must be writable). Invalid
+CLI arguments return exit 1 before starting a server and print a diagnostic.
+
+Checks use actual compiled main.css, post-page.css and all actual local scripts,
+at 1280px and 390px. Both pages must show a site header and fully opaque body;
+the post must show its post header. The category must contain zero ad slots and
+the post exactly two. The harness forces ad intersection and holds the SDK until
+the five-second timeout collapses both slots. A late synthetic SDK throws on initialization
+attempts; collapse must persist (attempt counts are recorded, since the actual
+onload callback also dispatches a ready event). A successful ready event must then initialize
+both slots with exactly two pushes, and a repeated event must add zero pushes.
+
+Requests can reach only the ephemeral 127.0.0.1 server's exact origin. The exact
+HTTPS pagead2.googlesyndication.com/pagead/js/adsbygoogle.js endpoint is replaced
+with local synthetic JavaScript; every other external request is aborted.
+Service workers are blocked. Before listening, the server indexes file paths
+from the trusted built site.
+Requests select only those entries; no filesystem path is constructed from a
+request. Hidden entries, traversal and all symlinks (including internal links)
+are excluded. Directory index aliases are preserved. Keep the supplied build
+unchanged during a run; files created after startup are not served. The index
+stores paths only, and file bodies are read on demand. Browser contexts, browser
+and server close on failures,
+including browser-launch failure. A JSON error and any cleanup errors remain
+visible. Expected third-party failures from blocked network are not pass/fail
+signals; this is a targeted ad/style contract, not a general console audit.
+
+This does not validate a real Google SDK, ad fill, production services, Sentry,
+network performance or the provenance/freshness of a supplied site build.
+
+Dependency-free contract tests (Node.js 22+; loopback binding permitted):
+  node --test scripts/dev/verify_ads_browser.test.cjs
+Syntax checks:
+  node --check scripts/dev/verify_ads_browser.cjs
+  node --check scripts/dev/verify_ads_browser.test.cjs
