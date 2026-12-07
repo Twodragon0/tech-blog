@@ -226,6 +226,12 @@
     });
 
     searchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        searchResults.style.display = 'none';
+        searchInput.blur();
+        return;
+      }
+
       const items = searchResults.querySelectorAll('.search-result-item:not(.no-results)');
       if (items.length === 0) return;
 
@@ -243,9 +249,6 @@
         e.preventDefault();
         const activeItem = items[activeResultIndex];
         if (activeItem && activeItem.tagName === 'A') activeItem.click();
-      } else if (e.key === 'Escape') {
-        searchResults.style.display = 'none';
-        searchInput.blur();
       }
     });
 

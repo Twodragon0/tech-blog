@@ -271,6 +271,22 @@ describe('main-search.js', () => {
     expect(search.results.style.display).toBe('none');
   });
 
+  it('Escape dismisses pending results without reopening them after the index arrives', async () => {
+    const search = buildPendingSearchFixture();
+    search.input.focus();
+    search.type('Kubernetes');
+    search.input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+
+    expect(search.results.style.display).toBe('none');
+    expect(document.activeElement).not.toBe(search.input);
+
+    await search.load();
+
+    expect(search.results.style.display).toBe('none');
+    expect(search.results.querySelector('a')).toBeNull();
+    expect(document.activeElement).not.toBe(search.input);
+  });
+
   it('does not reopen dismissed pending results when the search index arrives', async () => {
     const search = buildPendingSearchFixture();
     search.type('Kubernetes');
