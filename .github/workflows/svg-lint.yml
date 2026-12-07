@@ -565,13 +565,13 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Ruby (Jekyll build)
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f  # v1
+        uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38  # v1
         with:
           ruby-version: '3.3'
           bundler-cache: true
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v6
         with:
           node-version: '20'
           cache: 'npm'
