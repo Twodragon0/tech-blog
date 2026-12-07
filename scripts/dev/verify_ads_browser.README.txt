@@ -21,9 +21,14 @@ preserve partial JSON results (the output directory must be writable). Invalid
 CLI arguments return exit 1 before starting a server and print a diagnostic.
 
 Checks use actual compiled main.css, post-page.css and all actual local scripts,
-at 1280px and 390px. Both pages must show a site header and fully opaque body;
-the post must show its post header. The category must contain zero ad slots and
-the post exactly two. The harness forces ad intersection and holds the SDK until
+at 1280px and 390px. After the existing 600ms settle, both pages must show a
+fully opaque site header and body; the post must show a fully opaque post header.
+Both headers use the same visibility check and require effective opacity exactly
+1 (the product of the header's computed opacity and every ancestor's opacity).
+Rows record headerVisible/headerOpacity and, on posts,
+postHeaderVisible/postHeaderOpacity, including opacity failures. Opacity is null
+when the header is not visible and is therefore not evaluated. The category must
+contain zero ad slots and the post exactly two. The harness forces ad intersection and holds the SDK until
 the five-second timeout collapses both slots. A late synthetic SDK throws on initialization
 attempts; collapse must persist (attempt counts are recorded, since the actual
 onload callback also dispatches a ready event). A successful ready event must then initialize

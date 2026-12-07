@@ -106,6 +106,19 @@ function assertRecovery(recovery, expected) {
   assert(recovery.states.every(x => !x.failed && x.initialized === '1' && x.display !== 'none'), 'Slot recovery failed');
 }
 
+async function assertHeaderVisible(locator, row, prefix, label) {
+  row[prefix + 'Visible'] = await locator.isVisible();
+  row[prefix + 'Opacity'] = row[prefix + 'Visible'] ? await locator.evaluate(element => {
+    let opacity = 1;
+    for (let node = element; node; node = node.parentElement) {
+      opacity *= Number(getComputedStyle(node).opacity);
+    }
+    return opacity;
+  }) : null;
+  assert(row[prefix + 'Visible'], `${label} hidden`);
+  assert.equal(row[prefix + 'Opacity'], 1, `${label} is not fully opaque`);
+}
+
 async function checkPage(browser, origin, options, width, type, out) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
   try {
@@ -139,14 +152,12 @@ async function checkPage(browser, origin, options, width, type, out) {
     await page.waitForTimeout(600);
     const row = { width, type, css, slots: await page.locator('ins.adsbygoogle').count() };
     out.results.push(row);
-    row.headerVisible = await page.locator('.site-header').isVisible();
+    await assertHeaderVisible(page.locator('.site-header'), row, 'header', 'Site header');
     row.bodyOpacity = await page.locator('body').evaluate(el => getComputedStyle(el).opacity);
-    assert(row.headerVisible, 'Site header hidden');
     assert.equal(row.bodyOpacity, '1', 'Body is not fully visible');
     assert.equal(row.slots, type === 'post' ? 2 : 0, 'Unexpected ad slot count');
     if (type === 'post') {
-      row.postHeaderVisible = await page.locator('.post-header').isVisible();
-      assert(row.postHeaderVisible, 'Post header hidden');
+      await assertHeaderVisible(page.locator('.post-header'), row, 'postHeader', 'Post header');
       await page.waitForFunction(() => window.__adsenseLoadInitiated === true);
       await page.waitForTimeout(5400);
       const states = () => page.locator('ins.adsbygoogle').evaluateAll(elements => elements.map(el => ({ display: getComputedStyle(el).display, failed: el.dataset.adLoadFailed })));

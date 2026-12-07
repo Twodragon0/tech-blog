@@ -6,6 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { test } = require('node:test');
+const vm = require('node:vm');
 const harness = require('./verify_ads_browser.cjs');
 
 const args = ['--site-dir', '.', '--post-path', '/posts/test/', '--category-path', '/category/test/', '--output-dir', '/tmp/ads-test'];
@@ -197,5 +198,106 @@ test('browser-time mutation is rejected by final provenance recheck', async () =
     assert.equal(out.status, 'fail');
     assert.match(out.error, /Artifact/);
     assert.deepEqual(out.provenance, { state: 'unverified' });
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
+
+function headerLocator(opacities = ['1'], visible = true) {
+  let element = null;
+  for (const opacity of [...opacities].reverse()) element = { opacity, parentElement: element };
+  return {
+    isVisible: async () => visible,
+    evaluate: async callback => vm.runInNewContext(`(${callback.toString()})(element)`, {
+      element, getComputedStyle: node => ({ opacity: node.opacity }),
+    }),
+  };
+}
+
+// Exercise the production run/checkPage path without Playwright or a DOM package.
+function headerBrowser(headers = {}) {
+  return {
+    version: () => 'header-contract-mock',
+    close: async () => {},
+    newContext: async () => {
+      let routeHandler;
+      let responseHandler;
+      let post;
+      const page = {
+        setDefaultTimeout() {},
+        on: (event, callback) => { if (event === 'response') responseHandler = callback; },
+        addInitScript: async () => {},
+        goto: async url => {
+          post = new URL(url).pathname.startsWith('/posts/');
+          for (const css of ['main.css', ...(post ? ['post-page.css'] : [])]) {
+            responseHandler({ url: () => new URL('/assets/css/' + css, url).href, status: () => 200 });
+          }
+          if (post) await routeHandler({
+            request: () => ({ url: () => 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js' }),
+            fulfill: async () => {},
+          });
+          return { status: () => 200 };
+        },
+        waitForFunction: async () => {},
+        waitForTimeout: async () => {},
+        locator: selector => {
+          if (selector === '.site-header' || selector === '.post-header') return headers[selector] || headerLocator();
+          if (selector === 'body') return { evaluate: async () => '1' };
+          assert.equal(selector, 'ins.adsbygoogle');
+          return {
+            count: async () => post ? 2 : 0,
+            evaluateAll: async () => Array(2).fill({ display: 'none', failed: 'true' }),
+          };
+        },
+        evaluate: async callback => callback.toString().includes('successPushes')
+          ? { successPushes: 2, duplicatePushes: 0, states: Array(2).fill({ display: 'block', initialized: '1', failed: false }) }
+          : 2,
+        screenshot: async () => {},
+      };
+      return { newPage: async () => page, route: async (pattern, callback) => { routeHandler = callback; }, close: async () => {} };
+    },
+  };
+}
+
+for (const selector of ['.site-header', '.post-header']) {
+  for (const [name, opacities, visible] of [
+    ['zero opacity', ['0'], true],
+    ['partial opacity', ['0.5'], true],
+    ['transparent ancestor', ['1', '0'], true],
+    ['partial ancestor', ['1', '0.5'], true],
+    ['invisible layout', ['1'], false],
+  ]) {
+    test(`${selector} rejects ${name} in the production page check`, async () => {
+      const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ads-header-'));
+      try {
+        const out = await harness.run({ siteDir: root, outputDir: root, postPath: '/posts/test/', categoryPath: '/category/test/' }, {
+          chromium: { launch: async () => headerBrowser({ [selector]: headerLocator(opacities, visible) }) },
+        });
+        assert.equal(out.status, 'fail');
+        assert.match(out.error, visible ? /header is not fully opaque/ : /header hidden/);
+        const row = out.results.at(-1);
+        const prefix = selector === '.site-header' ? 'header' : 'postHeader';
+        assert.equal(row[prefix + 'Visible'], visible);
+        assert.equal(row[prefix + 'Opacity'], visible ? opacities.reduce((product, opacity) => product * Number(opacity), 1) : null);
+      } finally { await fs.rm(root, { recursive: true, force: true }); }
+    });
+  }
+}
+
+test('fully opaque headers pass both production page checks and record effective opacity', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ads-header-'));
+  try {
+    const out = await harness.run({ siteDir: root, outputDir: root, postPath: '/posts/test/', categoryPath: '/category/test/' }, {
+      chromium: { launch: async () => headerBrowser({ '.site-header': headerLocator(['1', '1', '1']), '.post-header': headerLocator(['1', '1']) }) },
+    });
+    assert.equal(out.status, 'pass', out.error);
+    assert.equal(out.results.length, 4);
+    for (const row of out.results) {
+      assert.equal(row.headerVisible, true);
+      assert.equal(row.headerOpacity, 1);
+      if (row.type === 'post') {
+        assert.equal(row.postHeaderVisible, true);
+        assert.equal(row.postHeaderOpacity, 1);
+      }
+    }
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });
