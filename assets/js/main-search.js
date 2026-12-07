@@ -53,6 +53,10 @@
         searchData = data;
         searchDataLoaded = true;
         initFuse();
+        const query = searchInput.value.trim();
+        if (query.length >= 2 && searchResults.style.display === 'block') {
+          renderResults(clientSearch(query), query);
+        }
       })
       .catch(err => {
         if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {

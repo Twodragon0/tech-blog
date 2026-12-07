@@ -210,6 +210,78 @@ describe('main-search.js', () => {
     expect(urls).not.toContain('/e');
   });
 
+  function buildPendingSearchFixture() {
+    let resolveIndex;
+    window.fetch = vi.fn(() => new Promise((resolve) => { resolveIndex = resolve; }));
+    buildSearchFixture();
+    runScript();
+    const input = document.getElementById('search-input');
+    const results = document.getElementById('search-results');
+    return {
+      input,
+      results,
+      type(query) {
+        input.value = query;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      },
+      async load() {
+        resolveIndex({
+          ok: true,
+          json: () => Promise.resolve([
+            { title: 'Kubernetes Security', url: '/kubernetes' },
+            { title: 'Cloud Security', url: '/cloud' },
+          ]),
+        });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      },
+    };
+  }
+
+  it('refreshes a pending query when the search index arrives without moving focus', async () => {
+    const search = buildPendingSearchFixture();
+    search.input.focus();
+    search.type('Kubernetes');
+    expect(search.results.textContent).toContain('검색 결과가 없습니다.');
+
+    await search.load();
+
+    expect(search.results.querySelector('a')?.getAttribute('href')).toBe('/kubernetes');
+    expect(document.activeElement).toBe(search.input);
+  });
+
+  it('uses the latest query when the search index arrives', async () => {
+    const search = buildPendingSearchFixture();
+    search.type('Kubernetes');
+    search.type('Cloud');
+
+    await search.load();
+
+    expect(search.results.querySelectorAll('a')).toHaveLength(1);
+    expect(search.results.querySelector('a')?.getAttribute('href')).toBe('/cloud');
+  });
+
+  it('keeps a cleared pending query hidden when the search index arrives', async () => {
+    const search = buildPendingSearchFixture();
+    search.type('Kubernetes');
+    search.type('');
+
+    await search.load();
+
+    expect(search.results.textContent).toBe('');
+    expect(search.results.style.display).toBe('none');
+  });
+
+  it('does not reopen dismissed pending results when the search index arrives', async () => {
+    const search = buildPendingSearchFixture();
+    search.type('Kubernetes');
+    document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+    await search.load();
+
+    expect(search.results.style.display).toBe('none');
+    expect(document.activeElement).not.toBe(search.input);
+  });
+
   it('renders the no-results message when nothing matches', async () => {
     buildSearchDataFixture([{ title: 'Alpha', content: 'x', url: '/a' }]);
     buildSearchFixture();
