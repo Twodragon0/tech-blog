@@ -33,8 +33,14 @@ both slots with exactly two pushes, and a repeated event must add zero pushes.
 Requests can reach only the ephemeral 127.0.0.1 server's exact origin. The exact
 HTTPS pagead2.googlesyndication.com/pagead/js/adsbygoogle.js endpoint is replaced
 with local synthetic JavaScript; every other external request is aborted.
-Service workers are blocked. The server rejects hidden files, traversal and
-symlink escapes. Browser contexts, browser and server close on failures,
+Service workers are blocked. Before listening, the server indexes file paths
+from the trusted built site.
+Requests select only those entries; no filesystem path is constructed from a
+request. Hidden entries, traversal and all symlinks (including internal links)
+are excluded. Directory index aliases are preserved. Keep the supplied build
+unchanged during a run; files created after startup are not served. The index
+stores paths only, and file bodies are read on demand. Browser contexts, browser
+and server close on failures,
 including browser-launch failure. A JSON error and any cleanup errors remain
 visible. Expected third-party failures from blocked network are not pass/fail
 signals; this is a targeted ad/style contract, not a general console audit.

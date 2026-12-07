@@ -113,3 +113,35 @@ test('page failure closes its context, browser and server', async () => {
     await fs.rm(root, { recursive: true, force: true });
   }
 });
+
+
+test('server serves only its startup file index, including assets and index aliases', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ads-index-'));
+  for (const directory of ['assets/css', 'category/security', 'posts/test', '.hidden']) {
+    await fs.mkdir(path.join(root, directory), { recursive: true });
+  }
+  for (const [file, body] of Object.entries({
+    'assets/css/main.css': 'body{}',
+    'category/security/index.html': 'category',
+    'posts/test/index.html': 'post',
+    '.hidden/file': 'hidden',
+  })) await fs.writeFile(path.join(root, file), body);
+  await fs.symlink(path.join(root, 'posts/test/index.html'), path.join(root, 'internal-link'));
+  const { server, origin } = await harness.startServer(root);
+  try {
+    for (const [url, body] of Object.entries({
+      '/assets/css/main.css': 'body{}',
+      '/category/security/': 'category',
+      '/category/security': 'category',
+      '/posts/test/index.html': 'post',
+      '/posts/test/': 'post',
+    })) assert.deepEqual(await request(origin, url), { status: 200, body });
+    await fs.writeFile(path.join(root, 'after-start.html'), 'not indexed');
+    for (const url of ['/after-start.html', '/internal-link', '/.hidden/file', '/unknown']) {
+      assert.notEqual((await request(origin, url)).status, 200, url);
+    }
+  } finally {
+    await harness.closeServer(server);
+    await fs.rm(root, { recursive: true, force: true });
+  }
+});

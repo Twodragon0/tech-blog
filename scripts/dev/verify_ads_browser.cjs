@@ -44,17 +44,31 @@ function requestKind(value, origin) {
 async function startServer(siteDir) {
   const root = fs.realpathSync(siteDir);
   assert(fs.statSync(root).isDirectory(), 'Site directory required');
+  // Build trusted filesystem paths before accepting any request. Requests only
+  // select existing entries; their URL text never becomes a filesystem path.
+  const files = new Map();
+  function indexDirectory(directory, urlPrefix) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || entry.isSymbolicLink()) continue;
+      const file = path.join(directory, entry.name);
+      const url = urlPrefix + entry.name;
+      if (entry.isDirectory()) indexDirectory(file, url + '/');
+      else if (entry.isFile()) {
+        files.set(url, file);
+        if (entry.name === 'index.html') {
+          files.set(urlPrefix, file);
+          if (urlPrefix !== '/') files.set(urlPrefix.slice(0, -1), file);
+        }
+      }
+    }
+  }
+  indexDirectory(root, '/');
   const server = http.createServer((req, res) => {
     try {
       if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
       const pathname = localPath((req.url || '/').split('?')[0]);
-      let file = path.resolve(root, '.' + decodeURIComponent(pathname));
-      if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-      file = fs.realpathSync(file);
-      const relative = path.relative(root, file);
-      assert(relative && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative), 'Outside site');
-      assert(!relative.split(path.sep).some(p => p.startsWith('.')), 'Hidden file');
-      assert(fs.statSync(file).isFile(), 'Regular file required');
+      const file = files.get(decodeURIComponent(pathname));
+      if (!file) { res.writeHead(404).end(); return; }
       const types = { '.css': 'text/css', '.js': 'application/javascript', '.html': 'text/html', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
       // Read before sending headers so filesystem failures remain HTTP errors.
       const body = fs.readFileSync(file);
