@@ -111,3 +111,8 @@ producer and artifact/hash transport remain prerequisites.
 
 Synthetic provenance/tamper tests (no Jekyll build or network):
   node --test scripts/dev/build_provenance.test.cjs scripts/dev/verify_ads_browser.test.cjs
+
+New manifests use schema 2 and include a unique local build run ID and the
+observed Node, Git, Ruby, Bundler and Jekyll versions. The consumer preserves
+these fields in verified results. Existing schema 1 manifests remain readable
+without run metadata. The run ID identifies the local producer invocation.

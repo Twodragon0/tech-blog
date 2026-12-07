@@ -77,7 +77,8 @@ async function verifyManifest(options) {
   const manifestSha256 = crypto.createHash('sha256').update(bytes).digest('hex');
   assert.equal(manifestSha256, options.expectedManifestSha256, 'Manifest digest mismatch');
   const manifest = JSON.parse(bytes.toString('utf8'));
-  assert.equal(manifest.schemaVersion, 1, 'Invalid manifest schema');
+  assert([1, 2].includes(manifest.schemaVersion), 'Invalid manifest schema');
+  if (manifest.schemaVersion === 2) validateRunMetadata(manifest.run);
   assert(OBJECT_ID.test(manifest.sourceCommit) && OBJECT_ID.test(manifest.sourceTree), 'Invalid source identity');
   assert.equal(manifest.sourceCommit, options.expectedCommit, 'Source commit mismatch');
   assert(manifest.build && manifest.build.exitCode === 0 && Array.isArray(manifest.build.command), 'Invalid successful build record');
@@ -86,7 +87,7 @@ async function verifyManifest(options) {
   validateTable(manifest.inputs, true);
   validateTable(manifest.artifacts, false);
   assert.deepEqual(await fileTable(options.siteDir), manifest.artifacts, 'Artifact file set or digest mismatch');
-  return { state: 'verified-local-manifest', sourceCommit: manifest.sourceCommit, sourceTree: manifest.sourceTree, manifestSha256 };
+  return { state: 'verified-local-manifest', sourceCommit: manifest.sourceCommit, sourceTree: manifest.sourceTree, manifestSha256, ...(manifest.schemaVersion === 2 && { run: manifest.run }) };
 }
 
 function git(repoDir, args) {
@@ -103,6 +104,27 @@ function buildEnvironment(environment = process.env) {
   return { ...safe, JEKYLL_ENV: 'production', BUNDLE_FROZEN: 'true' };
 }
 const buildCommand = siteDir => ['bundle', '_2.5.22_', 'exec', 'jekyll', 'build', '--destination', siteDir, '--disable-disk-cache'];
+function validateRunMetadata(run) {
+  assert(typeof run?.id === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(run.id), 'Invalid build run ID');
+  assert.deepEqual(Object.keys(run).sort(), ['id', 'tools'], 'Invalid build run fields');
+  assert.deepEqual(Object.keys(run.tools ?? {}).sort(), ['bundler', 'git', 'jekyll', 'node', 'ruby'], 'Invalid build tool set');
+  for (const version of Object.values(run.tools)) {
+    assert(typeof version === 'string' && /^\d+\.\d+\.\d+[a-zA-Z0-9.-]{0,40}$/.test(version), 'Invalid tool version');
+  }
+}
+
+function buildToolVersions({ sourceDir, env }) {
+  const ruby = spawnSync('bundle', ['_2.5.22_', 'exec', 'ruby', '-rjson', '-rjekyll', '-e',
+    'puts JSON.generate(ruby: RUBY_VERSION, bundler: Bundler::VERSION, jekyll: Jekyll::VERSION)'],
+  { cwd: sourceDir, env, encoding: 'utf8', timeout: 30000, maxBuffer: 64 * 1024 });
+  assert(!ruby.error && ruby.status === 0, 'Build tool version probe failed');
+  return {
+    ...JSON.parse(ruby.stdout),
+    node: process.versions.node,
+    git: git(sourceDir, ['--version']).match(/^git version (\d+\.\d+\.\d+[a-zA-Z0-9.-]*)/)?.[1],
+  };
+}
+
 async function fixedBuild({ sourceDir, siteDir, env }) {
   const [command, ...args] = buildCommand(siteDir);
   // Do not echo build output, which can include plugin or credential diagnostics.
@@ -143,14 +165,17 @@ async function produce(options, dependencies = {}) {
   await fsp.unlink(archive);
   const inputs = await fileTable(sourceDir, true);
   validateTable(inputs, true);
-  const exitCode = await (dependencies.build || fixedBuild)({ sourceDir, siteDir, env: { ...buildEnvironment(), BUNDLE_GEMFILE: path.join(sourceDir, 'Gemfile') } });
+  const context = { sourceDir, siteDir, env: { ...buildEnvironment(), BUNDLE_GEMFILE: path.join(sourceDir, 'Gemfile') } };
+  const run = { id: crypto.randomUUID(), tools: (dependencies.toolVersions || buildToolVersions)(context) };
+  validateRunMetadata(run);
+  const exitCode = await (dependencies.build || fixedBuild)(context);
   assert.equal(exitCode, 0, 'Build failed');
   assert.deepEqual(await fileTable(sourceDir, true), inputs, 'Source inputs changed during build');
   const artifacts = await fileTable(siteDir);
   validateTable(artifacts, false);
   const manifest = path.join(workDir, 'build-manifest.json');
-  await fsp.writeFile(manifest, JSON.stringify({ schemaVersion: 1, sourceCommit, sourceTree, build: { command: buildCommand('<site>'), exitCode }, inputs, artifacts, generatedAt: new Date().toISOString() }, null, 2) + '\n', { flag: 'wx' });
-  return { manifest, manifestSha256: await hashFile(manifest), siteDir, sourceCommit };
+  await fsp.writeFile(manifest, JSON.stringify({ schemaVersion: 2, sourceCommit, sourceTree, run, build: { command: buildCommand('<site>'), exitCode }, inputs, artifacts, generatedAt: new Date().toISOString() }, null, 2) + '\n', { flag: 'wx' });
+  return { manifest, manifestSha256: await hashFile(manifest), siteDir, sourceCommit, runId: run.id };
 }
 
 function parseArgs(argv) {

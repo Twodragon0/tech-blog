@@ -7,6 +7,8 @@ const { execFileSync } = require('node:child_process');
 const { test } = require('node:test');
 const provenance = require('./build_provenance.cjs');
 const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8' }).trim();
+const tools = { node: '22.1.0', git: '2.48.0', ruby: '3.3.10', bundler: '2.5.22', jekyll: '4.4.1' };
+const produce = (options, dependencies) => provenance.produce(options, { toolVersions: () => tools, ...dependencies });
 async function fixture(t) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'build-provenance-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
@@ -29,7 +31,7 @@ async function build({ siteDir, sourceDir, env }) {
 }
 async function produced(t) {
   const fixtureOptions = await fixture(t);
-  const result = await provenance.produce(fixtureOptions, { build });
+  const result = await produce(fixtureOptions, { build });
   return { ...fixtureOptions, ...result, expectedCommit: fixtureOptions.commit, expectedManifestSha256: result.manifestSha256 };
 }
 
@@ -77,12 +79,12 @@ for (const action of ['tamper', 'invalid', 'missing', 'symlink', 'traversal', 's
 test('producer rejects existing directory, wrong commit, source mutation and failed build', async t => {
   const options = await fixture(t);
   await fs.mkdir(options.workDir);
-  await assert.rejects(provenance.produce(options, { build }), /fresh/);
+  await assert.rejects(produce(options, { build }), /fresh/);
   await fs.rmdir(options.workDir);
-  await assert.rejects(provenance.produce({ ...options, commit: 'f'.repeat(40) }, { build }), /Git/);
+  await assert.rejects(produce({ ...options, commit: 'f'.repeat(40) }, { build }), /Git/);
   for (const kind of ['changed', 'added', 'failed']) {
     const workDir = path.join(options.root, kind);
-    await assert.rejects(provenance.produce({ ...options, workDir }, { build: async context => {
+    await assert.rejects(produce({ ...options, workDir }, { build: async context => {
       if (kind === 'failed') return 1;
       await build(context);
       await fs.writeFile(path.join(context.sourceDir, kind === 'added' ? 'added' : '_config.yml'), 'changed');
@@ -104,13 +106,13 @@ test('producer rejects archived symlinks before builder and strips credential en
   git(options.repoDir, 'add', 'link');
   git(options.repoDir, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'link');
   let started = false;
-  await assert.rejects(provenance.produce({ ...options, commit: git(options.repoDir, 'rev-parse', 'HEAD') }, { build: async () => { started = true; } }), /symlink/);
+  await assert.rejects(produce({ ...options, commit: git(options.repoDir, 'rev-parse', 'HEAD') }, { build: async () => { started = true; } }), /symlink/);
   assert.equal(started, false);
 });
 
 test('legitimate public well-known artifacts are included while secret dot paths fail', async t => {
   const options = await fixture(t);
-  const result = await provenance.produce(options, { build: async context => {
+  const result = await produce(options, { build: async context => {
     await build(context);
     await fs.mkdir(path.join(context.siteDir, '.well-known'));
     await fs.writeFile(path.join(context.siteDir, '.well-known/security.txt'), 'public security contact');
@@ -123,4 +125,22 @@ test('legitimate public well-known artifacts are included while secret dot paths
   await fs.unlink(path.join(result.siteDir, '.env'));
   await fs.writeFile(path.join(result.siteDir, '.well-known/private.txt'), 'not allowed');
   await assert.rejects(provenance.verifyManifest(verification), /Unsafe relative path/);
+});
+
+
+test('run metadata survives verification, distinguishes builds and supports schema 1', async t => {
+  const options = await produced(t);
+  const verified = await provenance.verifyManifest(options);
+  assert.equal(verified.run.id, options.runId);
+  assert.deepEqual(verified.run.tools, tools);
+  const second = await produce({ ...options, workDir: path.join(options.root, 'second') }, { build });
+  assert.notEqual(second.runId, options.runId);
+  const manifest = JSON.parse(await fs.readFile(options.manifest, 'utf8'));
+  manifest.run.tools.ruby = 'unexpected output';
+  await fs.writeFile(options.manifest, JSON.stringify(manifest));
+  await assert.rejects(provenance.verifyManifest({ ...options, expectedManifestSha256: await provenance.hashFile(options.manifest) }), /Invalid tool version/);
+  manifest.schemaVersion = 1;
+  delete manifest.run;
+  await fs.writeFile(options.manifest, JSON.stringify(manifest));
+  assert.equal((await provenance.verifyManifest({ ...options, expectedManifestSha256: await provenance.hashFile(options.manifest) })).run, undefined);
 });
