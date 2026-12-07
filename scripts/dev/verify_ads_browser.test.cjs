@@ -145,3 +145,57 @@ test('server serves only its startup file index, including assets and index alia
     await fs.rm(root, { recursive: true, force: true });
   }
 });
+
+test('verified CLI requires complete trust inputs and rejects head conflicts', () => {
+  for (const flags of [['--manifest', '/tmp/m'], ['--expected-commit', 'a'.repeat(40)], ['--expected-manifest-sha256', 'b'.repeat(64)]]) {
+    assert.throws(() => harness.parseArgs([...args, ...flags]), /Verified mode requires/);
+  }
+  const verified = ['--manifest', '/tmp/m', '--expected-commit', 'a'.repeat(40), '--expected-manifest-sha256', 'b'.repeat(64)];
+  assert.equal(harness.parseArgs([...args, ...verified]).expectedCommit, 'a'.repeat(40));
+  assert.throws(() => harness.parseArgs([...args, ...verified, '--head', 'old']), /conflicts/);
+});
+
+test('invalid provenance fails before browser startup without label fallback', async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ads-provenance-'));
+  let launched = false;
+  try {
+    const out = await harness.run({ siteDir: path.join(root, 'site'), outputDir: root, manifest: path.join(root, 'missing'), expectedCommit: 'a'.repeat(40), expectedManifestSha256: 'b'.repeat(64), head: 'a'.repeat(40) }, {
+      chromium: { launch: async () => { launched = true; } },
+    });
+    assert.equal(launched, false);
+    assert.equal(out.status, 'fail');
+    assert.deepEqual(out.provenance, { state: 'unverified' });
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
+test('browser-time mutation is rejected by final provenance recheck', async () => {
+  const provenance = require('./build_provenance.cjs');
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ads-mutation-'));
+  const siteDir = path.join(root, 'site');
+  const manifest = path.join(root, 'manifest.json');
+  await fs.mkdir(siteDir);
+  await fs.writeFile(path.join(siteDir, 'index.html'), 'original');
+  const commit = 'a'.repeat(40);
+  await fs.writeFile(manifest, JSON.stringify({ schemaVersion: 1, sourceCommit: commit, sourceTree: 'b'.repeat(40), generatedAt: new Date().toISOString(), build: { exitCode: 0, command: ['bundle', '_2.5.22_', 'exec', 'jekyll', 'build', '--destination', '<site>', '--disable-disk-cache'] }, inputs: [{ path: '_config.yml', sha256: 'c'.repeat(64) }], artifacts: await provenance.fileTable(siteDir) }));
+  try {
+    const options = { siteDir, outputDir: path.join(root, 'result'), manifest, expectedCommit: commit, expectedManifestSha256: await provenance.hashFile(manifest) };
+    let launched = false;
+    const mislabeled = await harness.run({ ...options, expectedCommit: 'd'.repeat(40), head: 'd'.repeat(40) }, { chromium: { launch: async () => { launched = true; } } });
+    assert.equal(launched, false);
+    assert.equal(mislabeled.status, 'fail');
+    assert.equal(mislabeled.provenance.state, 'unverified');
+    assert.match(mislabeled.error, /commit mismatch/);
+    const valid = await harness.run(options, { chromium: { launch: async () => { throw new Error('synthetic launch failure'); } } });
+    assert.equal(valid.provenance.state, 'verified-local-manifest');
+    assert.equal(valid.provenance.sourceCommit, commit);
+    const out = await harness.run(options, {
+      chromium: { launch: async () => {
+        await fs.writeFile(path.join(siteDir, 'index.html'), 'mutated');
+        throw new Error('synthetic browser failure');
+      } },
+    });
+    assert.equal(out.status, 'fail');
+    assert.match(out.error, /Artifact/);
+    assert.deepEqual(out.provenance, { state: 'unverified' });
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});

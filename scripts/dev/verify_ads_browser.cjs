@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
+const provenance = require('./build_provenance.cjs');
 
 function localPath(value) {
   assert(value.startsWith('/') && !value.startsWith('//'), 'Expected a local absolute URL path');
@@ -15,7 +16,7 @@ function localPath(value) {
 }
 
 function parseArgs(argv) {
-  const names = { 'site-dir': 'siteDir', 'post-path': 'postPath', 'category-path': 'categoryPath', 'output-dir': 'outputDir', 'playwright-module': 'playwrightModule', 'chrome-executable': 'chromeExecutable', head: 'head' };
+  const names = { 'site-dir': 'siteDir', 'post-path': 'postPath', 'category-path': 'categoryPath', 'output-dir': 'outputDir', 'playwright-module': 'playwrightModule', 'chrome-executable': 'chromeExecutable', head: 'head', manifest: 'manifest', 'expected-commit': 'expectedCommit', 'expected-manifest-sha256': 'expectedManifestSha256' };
   const options = {};
   for (let i = 0; i < argv.length; i += 2) {
     const rawName = argv[i]?.slice(2);
@@ -30,6 +31,7 @@ function parseArgs(argv) {
   localPath(options.categoryPath);
   options.siteDir = path.resolve(options.siteDir);
   options.outputDir = path.resolve(options.outputDir);
+  provenance.validateVerificationOptions(options);
   return options;
 }
 
@@ -176,12 +178,15 @@ async function checkPage(browser, origin, options, width, type, out) {
 }
 
 async function run(options, dependencies = {}) {
-  const out = { status: 'fail', results: [], limits: 'Built local scripts and compiled styles. Synthetic Google SDK; all other external network blocked. No live service or real SDK validation.' };
+  const out = { status: 'fail', provenance: { state: 'unverified' }, results: [], limits: 'Built local scripts and compiled styles. Synthetic Google SDK; all other external network blocked. No live service or real SDK validation.' };
   if (options.head) out.head = options.head;
   let server;
   let browser;
+  let verifiedMode = false;
   try {
+    verifiedMode = provenance.validateVerificationOptions(options);
     fs.mkdirSync(options.outputDir, { recursive: true });
+    if (verifiedMode) await provenance.verifyManifest(options);
     const local = await startServer(options.siteDir);
     server = local.server;
     dependencies.serverStarted?.(local.origin);
@@ -200,6 +205,13 @@ async function run(options, dependencies = {}) {
         out.status = 'fail';
         out.cleanupErrors ??= [];
         out.cleanupErrors.push(error.stack || String(error));
+      }
+    }
+    if (verifiedMode) {
+      try { out.provenance = await provenance.verifyManifest(options); } catch (error) {
+        out.status = 'fail';
+        out.provenance = { state: 'unverified' };
+        out.error = error.stack || String(error);
       }
     }
     fs.writeFileSync(path.join(options.outputDir, 'browser-result.json'), JSON.stringify(out, null, 2) + '\n');

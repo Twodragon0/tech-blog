@@ -17,6 +17,11 @@ on:
       - "tests/js/**"
       - "assets/js/**"
       - "api/**"
+      - "scripts/dev/verify_ads_browser.cjs"
+      - "scripts/dev/verify_ads_browser.test.cjs"
+      - "scripts/dev/build_provenance.cjs"
+      - "scripts/dev/build_provenance.test.cjs"
+      - "scripts/dev/ci_ads_wiring.test.cjs"
       - "package.json"
       - "package-lock.json"
       - "vitest.config.js"
@@ -28,6 +33,11 @@ on:
       - "tests/js/**"
       - "assets/js/**"
       - "api/**"
+      - "scripts/dev/verify_ads_browser.cjs"
+      - "scripts/dev/verify_ads_browser.test.cjs"
+      - "scripts/dev/build_provenance.cjs"
+      - "scripts/dev/build_provenance.test.cjs"
+      - "scripts/dev/ci_ads_wiring.test.cjs"
       - "package.json"
       - "package-lock.json"
       - "vitest.config.js"
@@ -60,6 +70,19 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Run local browser contract suites
+        run: |
+          set -euo pipefail
+          for suite in scripts/dev/verify_ads_browser.test.cjs scripts/dev/build_provenance.test.cjs scripts/dev/ci_ads_wiring.test.cjs; do
+            log="$RUNNER_TEMP/$(basename "$suite").tap"
+            node --test --test-reporter=tap "$suite" | tee "$log"
+            COLLECTED=$(awk '/^# tests / { count=$3 } END { print count }' "$log")
+            if [[ ! "$COLLECTED" =~ ^[0-9]+$ ]] || [ "$COLLECTED" -lt 1 ]; then
+              echo "::error::Contract suite collected no parseable tests: $suite"
+              exit 1
+            fi
+          done
 
       - name: Run Vitest with coverage gate
         run: npm run test:coverage

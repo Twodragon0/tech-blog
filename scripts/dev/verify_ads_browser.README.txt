@@ -1,7 +1,6 @@
 Reusable local AdSense browser contract
 ======================================
-Run from the repository root against a prebuilt Jekyll site. No build or install
-is performed. Use an existing Playwright module and Chrome, or omit their flags
+Run from the repository root against a prebuilt Jekyll site. The browser harness performs no build or install. Use an existing Playwright module and Chrome, or omit their flags
 to use the installed playwright package and its browser.
 
 node scripts/dev/verify_ads_browser.cjs \
@@ -46,10 +45,64 @@ visible. Expected third-party failures from blocked network are not pass/fail
 signals; this is a targeted ad/style contract, not a general console audit.
 
 This does not validate a real Google SDK, ad fill, production services, Sentry,
-network performance or the provenance/freshness of a supplied site build.
+network performance or deployed production content. Without verified mode, a
+supplied build has provenance.state=unverified even if --head is set.
 
 Dependency-free contract tests (Node.js 22+; loopback binding permitted):
   node --test scripts/dev/verify_ads_browser.test.cjs
 Syntax checks:
   node --check scripts/dev/verify_ads_browser.cjs
   node --check scripts/dev/verify_ads_browser.test.cjs
+
+Verified local build mode
+=========================
+The dependency-free producer builds a fresh source snapshot of an exact, locally
+available full commit object ID. It does not fetch, install gems, or reuse an old
+site. --work-dir must not exist (its parent must exist). Run from a trusted
+checkout with Bundler 2.5.22 and the repository's locked gems already available:
+
+  node scripts/dev/build_provenance.cjs --repo-dir /absolute/path/to/repo \
+    --commit FULL_RESOLVED_COMMIT --work-dir /absolute/path/to/fresh-work
+
+The producer checks git archive/extraction, rejects symlinks/submodules, hashes
+all extracted source files including config/lock/dot files, and runs exactly:
+  bundle _2.5.22_ exec jekyll build --destination WORK/site --disable-disk-cache
+It sets JEKYLL_ENV=production, BUNDLE_FROZEN=true and BUNDLE_GEMFILE to the fresh
+snapshot's Gemfile. Only explicit tool/home/locale/gem-path environment values
+are inherited; credential environment variables are not replayed or recorded.
+Build output is suppressed to avoid leaking plugin diagnostics. A failed build
+or any source file-set/digest change produces no manifest. The output manifest
+is WORK/build-manifest.json, outside WORK/site. JSON stdout provides manifest,
+manifestSha256, siteDir and sourceCommit. The command record uses <site> for the
+fresh destination; it contains no host paths, environment dump or credentials.
+
+Pass all three verification flags to the browser command shown above:
+  --manifest /absolute/path/to/fresh-work/build-manifest.json \
+  --expected-commit FULL_RESOLVED_COMMIT \
+  --expected-manifest-sha256 SEPARATELY_PRESERVED_SHA256
+
+The controller must preserve the producer's manifest hash separately through a
+trusted same-job channel or artifact transport, and supply its own resolved
+expected commit. Reading an untrusted manifest's own hash/commit and supplying
+those values does not authenticate it. All three flags are required together;
+invalid/missing manifests and mismatches fail before browser startup. --head is
+still only informational, and conflicts with --expected-commit are rejected.
+The manifest schema, successful fixed build, full source commit/tree, sorted
+input table, and exact output file set/digests are checked. Missing/extra files,
+symlinks, traversal and hidden artifact paths fail; the only public hidden path
+exception is .well-known/security.txt. The browser server still excludes hidden
+paths. Results must be outside the site. Output and manifest are rechecked after
+browser cleanup to detect mutations. A successful chain records
+provenance.state=verified-local-manifest plus sourceCommit, sourceTree and
+manifestSha256. A verification failure remains unverified and exits 1.
+
+Pull requests may resolve to a synthetic merge commit rather than the PR head.
+Use an explicit policy: for merge builds pass the actual resolved merge commit;
+for head builds resolve and build the PR head. Preserve event PR head/base as
+separate controller metadata. Never label a merge build as a head-only build.
+This local trust chain is unsigned; it is not external supply-chain attestation,
+proof of deployment, or a deterministic/reproducible-build claim. A trusted
+producer and artifact/hash transport remain prerequisites.
+
+Synthetic provenance/tamper tests (no Jekyll build or network):
+  node --test scripts/dev/build_provenance.test.cjs scripts/dev/verify_ads_browser.test.cjs
