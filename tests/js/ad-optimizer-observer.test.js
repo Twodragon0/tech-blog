@@ -60,6 +60,31 @@ describe('ad-optimizer.js MutationObserver', () => {
     expect(document.querySelector('table')).not.toBeNull();
   });
 
+  it('preserves the collapse of failed slots observed directly or in a subtree', async () => {
+    runScript();
+    vi.runAllTimers();
+    const slot = () => {
+      const ad = document.createElement('ins');
+      ad.className = 'adsbygoogle';
+      ad.dataset.adLoadFailed = 'true';
+      ad.style.display = 'none';
+      return ad;
+    };
+    const direct = slot();
+    const nested = slot();
+    const wrapper = document.createElement('div');
+    wrapper.appendChild(nested);
+    document.body.append(direct, wrapper);
+
+    await Promise.resolve();
+    await Promise.resolve();
+
+    for (const ad of [direct, nested]) {
+      expect(ad.closest('.ad-container')).not.toBeNull();
+      expect(ad.style.display).toBe('none');
+    }
+  });
+
   it('still wraps a non-table auto-placed ad injected after every sweep', async () => {
     document.body.innerHTML = '<div id="host"></div>';
     runScript();

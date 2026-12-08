@@ -54,6 +54,16 @@ describe('ad-optimizer.js', () => {
     expect(container.style.minHeight).toBe('');
   });
 
+  it('preserves a collapsed slot after SDK initialization failed', () => {
+    document.body.innerHTML =
+      '<ins class="adsbygoogle" data-ad-load-failed="true" style="display:none"></ins>';
+    runScript();
+
+    const ad = document.querySelector('ins.adsbygoogle');
+    expect(ad.closest('.ad-container')).not.toBeNull();
+    expect(ad.style.display).toBe('none');
+  });
+
   it('reserves no height for horizontal/banner ad formats', () => {
     document.body.innerHTML =
       '<ins class="adsbygoogle" data-ad-format="horizontal"></ins>';
