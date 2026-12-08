@@ -69,7 +69,7 @@ function validateVerificationOptions(options) {
   return true;
 }
 
-async function verifyManifest(options) {
+async function verifyManifestArtifacts(options) {
   assert(validateVerificationOptions(options), 'Verified mode required');
   const stat = await fsp.lstat(options.manifest);
   assert(stat.isFile() && !stat.isSymbolicLink(), 'Manifest must be a regular file, not symlink');
@@ -87,7 +87,11 @@ async function verifyManifest(options) {
   validateTable(manifest.inputs, true);
   validateTable(manifest.artifacts, false);
   assert.deepEqual(await fileTable(options.siteDir), manifest.artifacts, 'Artifact file set or digest mismatch');
-  return { state: 'verified-local-manifest', sourceCommit: manifest.sourceCommit, sourceTree: manifest.sourceTree, manifestSha256, ...(manifest.schemaVersion === 2 && { run: manifest.run }) };
+  return { verification: { state: 'verified-local-manifest', sourceCommit: manifest.sourceCommit, sourceTree: manifest.sourceTree, manifestSha256, ...(manifest.schemaVersion === 2 && { run: manifest.run }) }, artifacts: manifest.artifacts };
+}
+
+async function verifyManifest(options) {
+  return (await verifyManifestArtifacts(options)).verification;
 }
 
 function git(repoDir, args) {
@@ -190,7 +194,7 @@ function parseArgs(argv) {
   for (const name of Object.values(names)) assert(options[name], 'Missing producer option: ' + name);
   return options;
 }
-module.exports = { hashFile, fileTable, validateVerificationOptions, verifyManifest, buildEnvironment, produce, parseArgs };
+module.exports = { hashFile, fileTable, validateVerificationOptions, verifyManifest, verifyManifestArtifacts, buildEnvironment, produce, parseArgs };
 if (require.main === module) produce(parseArgs(process.argv.slice(2))).then(result => console.log(JSON.stringify(result))).catch(() => {
   console.error('Build provenance failed; no verified manifest produced. Check local commit, fresh work directory and fixed build prerequisites.');
   process.exitCode = 1;

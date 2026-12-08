@@ -116,3 +116,13 @@ New manifests use schema 2 and include a unique local build run ID and the
 observed Node, Git, Ruby, Bundler and Jekyll versions. The consumer preserves
 these fields in verified results. Existing schema 1 manifests remain readable
 without run metadata. The run ID identifies the local producer invocation.
+
+In verified mode, the initial authenticated manifest also fixes the expected
+artifact digest for every indexed canonical path. Directory aliases use that
+same canonical entry. Each GET or HEAD reads once into a Buffer and hashes it
+before sending headers; GET sends that exact Buffer only on a match. A mismatch
+or mapped-file read failure returns an HTTP error and remains a sticky run
+failure, even if the browser ignores the error and the original file is restored
+before the final full-site check. An unmapped URL remains an ordinary 404.
+The postflight manifest and complete artifact checks remain enabled. This checks
+served bytes; it does not record transient changes to files never requested.

@@ -4,6 +4,7 @@
 // Exercise the built site's actual scripts and styles without external network.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const crypto = require('node:crypto');
 const http = require('node:http');
 const path = require('node:path');
 const provenance = require('./build_provenance.cjs');
@@ -43,12 +44,17 @@ function requestKind(value, origin) {
   return 'blocked';
 }
 
-async function startServer(siteDir) {
+async function startServer(siteDir, verifiedArtifacts) {
   const root = fs.realpathSync(siteDir);
   assert(fs.statSync(root).isDirectory(), 'Site directory required');
   // Build trusted filesystem paths before accepting any request. Requests only
   // select existing entries; their URL text never becomes a filesystem path.
   const files = new Map();
+  const expected = verifiedArtifacts && new Map(verifiedArtifacts.map(row => [row.path, row.sha256]));
+  const integrityFailures = new Map();
+  function assertIntegrity() {
+    assert.equal(integrityFailures.size, 0, 'Response integrity failure: ' + [...integrityFailures.values()].join('; '));
+  }
   function indexDirectory(directory, urlPrefix) {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
       if (entry.name.startsWith('.') || entry.isSymbolicLink()) continue;
@@ -56,27 +62,41 @@ async function startServer(siteDir) {
       const url = urlPrefix + entry.name;
       if (entry.isDirectory()) indexDirectory(file, url + '/');
       else if (entry.isFile()) {
-        files.set(url, file);
+        const indexed = { file, canonical: path.relative(root, file).split(path.sep).join('/') };
+        files.set(url, indexed);
         if (entry.name === 'index.html') {
-          files.set(urlPrefix, file);
-          if (urlPrefix !== '/') files.set(urlPrefix.slice(0, -1), file);
+          files.set(urlPrefix, indexed);
+          if (urlPrefix !== '/') files.set(urlPrefix.slice(0, -1), indexed);
         }
       }
     }
   }
   indexDirectory(root, '/');
   const server = http.createServer((req, res) => {
+    let indexed;
     try {
       if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
       const pathname = localPath((req.url || '/').split('?')[0]);
-      const file = files.get(decodeURIComponent(pathname));
-      if (!file) { res.writeHead(404).end(); return; }
+      indexed = files.get(decodeURIComponent(pathname));
+      if (!indexed) { res.writeHead(404).end(); return; }
+      const { file, canonical } = indexed;
       const types = { '.css': 'text/css', '.js': 'application/javascript', '.html': 'text/html', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
       // Read before sending headers so filesystem failures remain HTTP errors.
       const body = fs.readFileSync(file);
+      if (expected) {
+        const digest = crypto.createHash('sha256').update(body).digest('hex');
+        if (digest !== expected.get(canonical)) {
+          integrityFailures.set(canonical, `${canonical}: digest mismatch`);
+          res.writeHead(403).end();
+          return;
+        }
+      }
       res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
       res.end(req.method === 'HEAD' ? undefined : body);
     } catch (error) {
+      if (expected && indexed && !integrityFailures.has(indexed.canonical)) {
+        integrityFailures.set(indexed.canonical, `${indexed.canonical}: ${error.code || 'read failure'}`);
+      }
       res.writeHead(error.code === 'ENOENT' || error.code === 'ENOTDIR' ? 404 : 403).end();
     }
   });
@@ -84,7 +104,7 @@ async function startServer(siteDir) {
     server.once('error', reject);
     server.listen(0, '127.0.0.1', () => { server.removeListener('error', reject); resolve(); });
   });
-  return { server, origin: `http://127.0.0.1:${server.address().port}` };
+  return { server, origin: `http://127.0.0.1:${server.address().port}`, assertIntegrity };
 }
 
 async function closeServer(server) {
@@ -193,12 +213,13 @@ async function run(options, dependencies = {}) {
   if (options.head) out.head = options.head;
   let server;
   let browser;
+  let local;
   let verifiedMode = false;
   try {
     verifiedMode = provenance.validateVerificationOptions(options);
     fs.mkdirSync(options.outputDir, { recursive: true });
-    if (verifiedMode) await provenance.verifyManifest(options);
-    const local = await startServer(options.siteDir);
+    const verified = verifiedMode && await provenance.verifyManifestArtifacts(options);
+    local = await startServer(options.siteDir, verified ? verified.artifacts : undefined);
     server = local.server;
     dependencies.serverStarted?.(local.origin);
     const { chromium } = dependencies.chromium ? dependencies : require(options.playwrightModule || 'playwright');
@@ -224,6 +245,10 @@ async function run(options, dependencies = {}) {
         out.provenance = { state: 'unverified' };
         out.error = error.stack || String(error);
       }
+    }
+    try { local?.assertIntegrity(); } catch (error) {
+      out.status = 'fail';
+      out.error = [out.error, error.stack || String(error)].filter(Boolean).join('\n');
     }
     fs.writeFileSync(path.join(options.outputDir, 'browser-result.json'), JSON.stringify(out, null, 2) + '\n');
   }

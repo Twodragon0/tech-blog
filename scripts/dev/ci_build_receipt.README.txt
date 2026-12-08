@@ -1,0 +1,29 @@
+Same-job ads browser CI evidence
+===============================
+
+ads-browser-provenance.yml uses Node 22, Ruby 3.3.10, Bundler 2.5.22,
+locked npm dependencies and their matching Playwright Chromium. Its path
+filters cover the browser/build contracts and directly relevant rendering
+inputs. It makes one fresh producer build, rather than re-labeling another
+job's _site output. BUNDLE_PATH is absolute and shared by dependency install
+and the archived-source producer, which cannot inherit checkout .bundle/config.
+
+The default actions/checkout policy tests pull_request merge commits and
+the main push commit. The controller freezes actual HEAD, checks GITHUB_SHA,
+and stores the PR head separately. It independently hashes producer manifest
+bytes and requires schema 2, matching source commit and build UUID. The
+receipt preserves repository, run ID, attempt, job, checkout SHA, PR head,
+build UUID and manifest SHA-256 before starting the verified browser.
+Successful browser output must return that same commit, UUID and digest.
+
+Only receipt.json, build-manifest.json and browser-result.json are uploaded.
+Failures retain the completed evidence and a fixed failure-stage diagnostic;
+child stderr and environment are not copied. Browser-result may include its
+own offline failure diagnostics. Artifact names include run ID and attempt.
+The uploaded archive digest is distinct from the manifest's raw-byte digest.
+
+These are unsigned same-job receipts whose trust depends on the controller,
+checked-out code and runner. They do not independently authenticate PR code
+or artifacts downloaded elsewhere. No secrets, deployment or schedule are
+configured by this workflow. Contract tests use synthetic producer/browser
+commands and do not run a Jekyll build or install dependencies locally.
