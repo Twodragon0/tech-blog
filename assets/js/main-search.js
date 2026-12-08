@@ -39,6 +39,39 @@
     // Fuse.js search remains.
     let activeResultIndex = -1;
 
+    searchInput.setAttribute('role', 'combobox');
+    searchInput.setAttribute('aria-autocomplete', 'list');
+    searchInput.setAttribute('aria-controls', searchResults.id);
+    searchInput.setAttribute('aria-expanded', 'false');
+    searchResults.setAttribute('role', 'listbox');
+    searchResults.setAttribute('aria-label', '검색 결과');
+
+    function resetSelection() {
+      activeResultIndex = -1;
+      searchInput.removeAttribute('aria-activedescendant');
+      searchResults.querySelectorAll('[role="option"]').forEach((option) => {
+        option.classList.remove('active');
+        option.setAttribute('aria-selected', 'false');
+      });
+    }
+
+    function hideResults() {
+      searchResults.style.display = 'none';
+      searchInput.setAttribute('aria-expanded', 'false');
+      resetSelection();
+    }
+
+    function selectResult(items) {
+      items.forEach((option, index) => {
+        const selected = index === activeResultIndex;
+        option.classList.toggle('active', selected);
+        option.setAttribute('aria-selected', String(selected));
+      });
+      const activeOption = items[activeResultIndex];
+      searchInput.setAttribute('aria-activedescendant', activeOption.id);
+      activeOption.scrollIntoView({ block: 'nearest' });
+    }
+
     function getBaseUrl() {
       const pathname = window.location.pathname;
       if (pathname.startsWith('/tech-blog')) return '/tech-blog';
@@ -160,20 +193,28 @@
     }
 
     function renderResults(results, query) {
-      activeResultIndex = -1;
+      resetSelection();
       searchResults.textContent = '';
       if (!results || results.length === 0) {
         const noResults = document.createElement('div');
         noResults.className = 'search-result-item no-results';
         noResults.textContent = '검색 결과가 없습니다.';
         searchResults.appendChild(noResults);
+        searchResults.setAttribute('role', 'status');
+        searchInput.setAttribute('aria-expanded', 'false');
         searchResults.style.display = 'block';
         return;
       }
-      results.slice(0, 10).forEach(item => {
+      searchResults.setAttribute('role', 'listbox');
+      results.slice(0, 10).forEach((item, index) => {
         const link = document.createElement('a');
         link.href = safeUrl(item.url);
         link.className = 'search-result-item';
+        link.id = `${searchResults.id}-option-${index}`;
+        link.setAttribute('role', 'option');
+        link.setAttribute('aria-selected', 'false');
+        link.tabIndex = -1;
+        link.addEventListener('click', hideResults);
         link.dataset.url = item.url || '';
 
         const titleDiv = document.createElement('div');
@@ -211,13 +252,14 @@
         searchResults.appendChild(link);
       });
       searchResults.style.display = 'block';
+      searchInput.setAttribute('aria-expanded', 'true');
     }
 
     searchInput.addEventListener('input', function(e) {
       const query = e.target.value.trim();
       if (query.length < 2) {
         searchResults.textContent = '';
-        searchResults.style.display = 'none';
+        hideResults();
         return;
       }
 
@@ -226,25 +268,23 @@
     });
 
     searchInput.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        searchResults.style.display = 'none';
-        searchInput.blur();
+      if (e.key === 'Escape' || e.key === 'Tab') {
+        if (e.key === 'Escape') e.preventDefault();
+        hideResults();
         return;
       }
 
       const items = searchResults.querySelectorAll('.search-result-item:not(.no-results)');
-      if (items.length === 0) return;
+      if (items.length === 0 || searchResults.style.display !== 'block') return;
 
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         activeResultIndex = Math.min(activeResultIndex + 1, items.length - 1);
-        items.forEach((el, i) => el.classList.toggle('active', i === activeResultIndex));
-        items[activeResultIndex]?.scrollIntoView({ block: 'nearest' });
+        selectResult(items);
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         activeResultIndex = Math.max(activeResultIndex - 1, 0);
-        items.forEach((el, i) => el.classList.toggle('active', i === activeResultIndex));
-        items[activeResultIndex]?.scrollIntoView({ block: 'nearest' });
+        selectResult(items);
       } else if (e.key === 'Enter' && activeResultIndex >= 0) {
         e.preventDefault();
         const activeItem = items[activeResultIndex];
@@ -252,10 +292,20 @@
       }
     });
 
+    searchInput.addEventListener('blur', function(event) {
+      if (!searchContainer || !searchContainer.contains(event.relatedTarget)) hideResults();
+    });
+
+    const initialQuery = searchInput.value.trim();
+    if (document.activeElement === searchInput && initialQuery.length >= 2 &&
+        !searchInput.hasAttribute('data-search-pending-dismissed')) {
+      renderResults(clientSearch(initialQuery), initialQuery);
+    }
+
     if (searchContainer) {
       document.addEventListener('click', function(event) {
         if (!searchContainer.contains(event.target)) {
-          searchResults.style.display = 'none';
+          hideResults();
         }
       });
     }

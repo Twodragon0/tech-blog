@@ -12,6 +12,17 @@
   var searchInput = document.getElementById('search-input');
   if (searchInput) {
     var searchScriptLoaded = false;
+    var rememberPendingDismissal = function (event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        searchInput.setAttribute('data-search-pending-dismissed', 'true');
+      }
+    };
+    var clearPendingDismissal = function () {
+      searchInput.removeAttribute('data-search-pending-dismissed');
+    };
+    searchInput.addEventListener('keydown', rememberPendingDismissal);
+    searchInput.addEventListener('input', clearPendingDismissal);
     var loadSearchScript = function () {
       if (searchScriptLoaded) {
         return;
@@ -21,6 +32,11 @@
       var script = document.createElement('script');
       script.src = searchScriptSrc;
       script.defer = true;
+      script.onload = function () {
+        searchInput.removeEventListener('keydown', rememberPendingDismissal);
+        searchInput.removeEventListener('input', clearPendingDismissal);
+        clearPendingDismissal();
+      };
       script.onerror = function () {
         searchScriptLoaded = false;
       };
