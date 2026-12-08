@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-08T11:01:46.179756+00:00",
+  "updated_at": "2026-12-08T18:26:55.675016+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/11/iran-aligned-volant-manticore-uses-ipfs.html",
-      "title": "Iran-Aligned Volant Manticore Uses IPFS-Based KuboShell Backdoor in Espionage Ca",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html",
-      "title": "VMware vCenter Hit by Another Critical 9.8-Rated Auth Bypass Flaw After Zero-Day",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html",
-      "title": "Okta Links ShinyHunters-Associated Vishing Group to New INCEPTION Data Leak Site",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/hackers-found-way-around-github-sha.html",
-      "title": "Hackers Found a Way Around GitHub SHA Pinning. This Webinar Explains How to Clos",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/security/aws-achieves-spains-national-limited-distribution-difusion-limitada-and-nato-restricted-accreditation-in-the-aws-europe-spain-region/",
-      "title": "AWS achieves Spain’s national Limited Distribution (Difusión Limitada) and NATO ",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/",
-      "title": "How Gemini is changing the game for Golden State's organization and fans.",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://openai.com/index/introducing-shirudo",
-      "title": "OpenAI and Cisco introduce Shirudo",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/",
-      "title": "Introducing the Amazon Bedrock Trusted Access API with Anthropic’s Enterprise Fr",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance",
-      "title": "Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/chrome-enterprise/enabling-zero-trust-allens-move-to-chrome-enterprise-premium/",
-      "title": "Enabling zero trust: ALLEN’s move to Chrome Enterprise Premium",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-local-zone-in-bogota-30-minute-lambda-timeout-and-more-november-24-2026/",
-      "title": "AWS Weekly Roundup: Local Zone in Bogotá, 30-minute Lambda timeout, and more (No",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/connecting-operational-queries-to-amazon-bedrock-agentcore-1/",
-      "title": "AI 에이전트로 AWS 운영 질문에 답하기 – 1부: Amazon Bedrock AgentCore로 조회 도구 연결하기",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/smileshark-aws-transform-sql-server-aurora-postgresql/",
-      "title": "스마일샤크, AWS Transform 으로 Microsoft SQL Server를 Amazon Aurora PostgreSQL로 현대화한 사례",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/agentcore-managed-agents-openai/",
-      "title": "AgentCore와 함께 쓰는 Amazon Bedrock Managed Agents, powered by OpenAI",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
-    {
-      "url": "https://github.blog/changelog/2026-11-24-more-predictable-notifications-on-github-com",
-      "title": "More predictable notifications on GitHub.com",
-      "published_date": "2026-11-25",
-      "expires_at": "2026-12-01T17:47:21.378527+00:00"
-    },
     {
       "url": "https://aws.amazon.com/blogs/security/make-post-quantum-cryptography-updates-routine-with-aws-lc/",
       "title": "Make post-quantum cryptography updates routine with AWS-LC",
@@ -1170,6 +1080,96 @@
       "title": "Add semantic search to Jellyfin with the .NET AI stack",
       "published_date": "2026-12-08",
       "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/security/2026-iso-and-csa-star-certificates-now-available-with-two-additional-services/",
+      "title": "2026 ISO and CSA STAR certificates now available with two additional services",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
+      "title": "5 AI Attacks of 2026: What to Test on Your Website Now",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
+      "title": "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijack",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html",
+      "title": "Google Releases Android 18 Beta 1 With NFC Relay Attack Protections and Rust PNG",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/",
+      "title": "Nestlé investigates cyberattack claimed by two hacking groups",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+      "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analyti",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+      "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity ",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "title": "Millennium expands access to OpenAI models and expertise",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/",
+      "title": "Introducing training, model deployment, and observability capabilities for SageM",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/media-entertainment/building-twist-multi-modal-video-understanding-at-scale/",
+      "title": "Building Twist, a multimodal content understanding platform",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/",
+      "title": "Building a bug-fixing agent that proves its patches and gets better as it learns",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3/",
+      "title": "Developer's guide to Nano Banana 3",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3/",
+      "title": "Introducing Nano Banana 3: Precision and control over every image, at enterprise",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/databases/how-airwallex-ships-real-time-ai-with-zipline-and-bigtable/",
+      "title": "How Airwallex ships real-time AI with Zipline and Bigtable",
+      "published_date": "2026-12-09",
+      "expires_at": "2026-12-15T18:26:55.674753+00:00"
     }
   ]
 }
