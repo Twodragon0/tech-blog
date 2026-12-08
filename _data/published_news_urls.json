@@ -1,186 +1,6 @@
 {
-  "updated_at": "2026-12-06T15:41:50.290367+00:00",
+  "updated_at": "2026-12-08T11:01:46.179756+00:00",
   "entries": [
-    {
-      "url": "https://asec.ahnlab.com/ko/96707/",
-      "title": "BYOVD를 통한 국내 보안 제품 무력화 시도: 정상 AI 도구로 위장한 악성코드 유포 주의",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/cisa-flags-critical-cisco-expressway-rce-flaw-as-actively-exploited/",
-      "title": "CISA flags critical Cisco RCE flaw as actively exploited in attacks",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-glinet-cloud-flaw-to-infect-routers-kvm-devices/",
-      "title": "Hackers exploit GL.iNet cloud flaw to infect routers, KVM devices",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/cleverbridge-warns-hackers-stole-credit-card-numbers-cvvs-in-data-breach/",
-      "title": "Cleverbridge warns hackers stole credit card numbers, CVVs in data breach",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/signal-to-block-siri-gemini-ai-from-capturing-chats-on-ios-android/",
-      "title": "Signal to block Siri, Gemini AI from capturing chats on iOS, Android",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/hankookilbo-journal-ontology-nci/",
-      "title": "Amazon Neptune과 Amazon Bedrock AgentCore로 만든 뉴스룸 이슈 그래프: 한국일보 N.C.I 구축 사례",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/ingest-ga4-data-in-regulated-environments-using-aws-glue/",
-      "title": "금융 규제 환경에서 AWS Glue로 Google Analytics 4 데이터를 API 직접 호출로 수집하기",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/trump-renews-call-for-nvidia-to-rehire-jensen-huang-as-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Trump renews call for Nvidia to rehire Jensen Huang as CEO",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/markets/billionaire-bill-ackman-warns-fed-rate-hikes-could-trigger-recession?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Billionaire Bill Ackman warns Fed will make a rate ‘mistake’ in December",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/half-wallets-trumps-dinner-list-got-tokens-from-non-us-exchanges?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Half of wallets on Trump’s dinner list got tokens from non-US exchanges",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/magazine/will-bitcoins-big-rebound-hold-more-tampered-ledgers-found-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Will Bitcoin’s big rebound hold? More tampered Ledgers found: Hodler’s Digest",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/opinion/future-onchain-fx-could-start-with-users-not-institutional-liquidity?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "The future of onchain FX could start with users, not institutional liquidity",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://d2.naver.com/helloworld/1126768",
-      "title": "새벽 3시 54분, Agent가 먼저 분석하고 처리했습니다",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://d2.naver.com/helloworld/5087915",
-      "title": "뇌를 닮은 세컨드 브레인: 토큰 낭비 없는 RAG",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://d2.naver.com/helloworld/7131556",
-      "title": "GPU 노드 검증 자동화: 상시 점검부터 부하 검증까지",
-      "published_date": "2026-11-23",
-      "expires_at": "2026-11-30T07:50:28.323230+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/webworm-suspected-of-modifying.html",
-      "title": "Webworm Suspected of Modifying SoftEther VPN to Evade Detection and Hide Remote ",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/weekly-recap-vmware-0-day-java4shell.html",
-      "title": "⚡ Weekly Recap: VMware 0-Day, Java4Shell, NGINX2Root, Ruby2Shell, and a Whole Lo",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html",
-      "title": "Critical binary-parser Flaw Enables JavaScript Injection via Malicious Parser De",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/hackers-exploit-critical-screenconnect.html",
-      "title": "Hackers Exploit Critical ScreenConnect Flaw to Hijack MSP Technician PCs Without",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/n-able-discloses-critical-mail-assure.html",
-      "title": "N-able Discloses Critical Mail Assure Vulnerability Found During Breach Investig",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/nvidia-technologies-holidays-2026/",
-      "title": "Merry Making: Play, Build and Create With NVIDIA Technologies This Holiday Seaso",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
-      "title": "A more tailored Google Search that’s uniquely yours",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
-      "title": "Finding faster quantum algorithms with agents and formal verification",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://huggingface.co/blog/allenai/robotrack",
-      "title": "RoboTrack: Point tracking for real-world robotic manipulation",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://huggingface.co/blog/agentic-evals",
-      "title": "How to build and maintain an agentic evaluation",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/databases/alloydb-omni-integration-with-local-models/",
-      "title": "Data + AI Anywhere: AlloyDB Omni integration with local models",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/how-sinch-migrated-from-snowflake-to-bigquery-to-power-ai/",
-      "title": "How Sinch modernized its enterprise data warehouse from Snowflake to BigQuery to",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://github.blog/changelog/2026-11-23-code-coverage-uploads-now-flag-invalid-report-formats",
-      "title": "Code coverage uploads now flag invalid report formats",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://devblogs.microsoft.com/dotnet/local-models-dotnet-llama-windows/",
-      "title": "Run local models in your .NET apps with Llama on Windows",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
-    {
-      "url": "https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/",
-      "title": "Kubernetes v1.38 Sneak Peek",
-      "published_date": "2026-11-24",
-      "expires_at": "2026-11-30T18:10:15.131053+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/11/iran-aligned-volant-manticore-uses-ipfs.html",
       "title": "Iran-Aligned Volant Manticore Uses IPFS-Based KuboShell Backdoor in Espionage Ca",
@@ -1260,6 +1080,96 @@
       "title": "Tech Monitor - Real-Time AI & Tech Industry Dashboard",
       "published_date": "2026-12-07",
       "expires_at": "2026-12-13T15:41:50.290286+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html",
+      "title": "HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI A",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html",
+      "title": "WhatsApp Rolls Out On-Device Scam Detection With End-to-End Encryption Preserved",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
+      "title": "CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target ",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
+      "title": "Australia Post discloses data breach affecting 5 million customers",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/",
+      "title": "Woolworths shuts down website, online shopping after new breach",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+      "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+      "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/",
+      "title": "Meta Is Contributing Velox to the Linux Foundation",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+      "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at ",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud/",
+      "title": "How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Goog",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/",
+      "title": "Automating CI/CD and AgentOps for BigQuery data agents",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://www.docker.com/blog/docker-sandboxes-claude-code-in-zed/",
+      "title": "How to use Docker Sandboxes with Zed and Claude Code",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
+    },
+    {
+      "url": "https://devblogs.microsoft.com/dotnet/jellyfin-semantic-search-dotnet-ai-stack/",
+      "title": "Add semantic search to Jellyfin with the .NET AI stack",
+      "published_date": "2026-12-08",
+      "expires_at": "2026-12-15T11:01:46.179548+00:00"
     }
   ]
 }
