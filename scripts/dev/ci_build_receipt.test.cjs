@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { identity, verifyProducer, verifyBrowser, run } = require('./ci_build_receipt.cjs');
+const { identity, verifyProducer, verifyBrowser, command, run } = require('./ci_build_receipt.cjs');
 const sha = 'a'.repeat(40);
 const uuid = '12345678-1234-1234-1234-123456789abc';
 const environment = { GITHUB_REPOSITORY: 'owner/repo', GITHUB_RUN_ID: '123', GITHUB_RUN_ATTEMPT: '2', GITHUB_JOB: 'verify', PR_HEAD_SHA: 'b'.repeat(40) };
@@ -106,6 +106,8 @@ test('producer failure preserves fixed failure stage without child diagnostics',
   });
   assert.equal(result.receipt.status, 'fail');
   assert.equal(result.receipt.failure, 'Verification failed at producer');
+  assert.deepEqual(result.receipt.diagnostic, { code: 'UNEXPECTED_CONTROLLER_ERROR' });
+  assert.doesNotMatch(JSON.stringify(result.receipt), /private child diagnostics/);
   assert.deepEqual(fs.readdirSync(result.evidenceDir), ['receipt.json']);
 });
 test('workflow pins established actions, runtime, build controller and exact artifact allowlist', () => {
@@ -125,4 +127,74 @@ test('workflow pins established actions, runtime, build controller and exact art
   const upload = workflow.slice(workflow.indexOf('name: Preserve only provenance evidence'));
   assert.deepEqual([...upload.matchAll(/evidence-dir }}\/([^\s]+)/g)].map(match => match[1]), ['receipt.json', 'build-manifest.json', 'browser-result.json']);
   assert(!/pull_request_target|secrets\.|schedule:|contents: write/.test(workflow));
+});
+
+test('PR and main push share filters for isolated footer and ad optimizer edits', () => {
+  const workflow = fs.readFileSync(path.join(__dirname, '../../.github/workflows/ads-browser-provenance.yml'), 'utf8');
+  const triggers = workflow.match(/^on:\n  pull_request:\n    paths: &(\S+)\n((?:      - .+\n)+)  push:\n    branches: \[main\]\n    paths: \*(\S+)$/m);
+  assert(triggers, 'PR and main push must use the same path filters');
+  assert.equal(triggers[1], triggers[3]);
+  const paths = [...triggers[2].matchAll(/^      - '([^']+)'$/gm)].map(match => match[1]);
+  for (const file of ['_includes/footer.html', 'assets/js/ad-optimizer.js']) {
+    assert(paths.includes(file), `Missing trigger for ${file}`);
+  }
+});
+
+test('receipt and job summary distinguish digest mismatch from source mismatch', async t => {
+  const root = fixture(t);
+  for (const code of ['MANIFEST_DIGEST_MISMATCH', 'MANIFEST_SOURCE_MISMATCH']) {
+    const summary = path.join(root, code + '.md');
+    const result = await run({ repoDir: root, environment: { ...environment, RUNNER_TEMP: root, GITHUB_STEP_SUMMARY: summary } }, {
+      command(executable, args) {
+        if (executable === 'git') return sha;
+        const workDir = args[args.indexOf('--work-dir') + 1];
+        const output = code === 'MANIFEST_DIGEST_MISMATCH'
+          ? { ...producer(workDir), manifestSha256: 'c'.repeat(64) }
+          : producer(workDir, { sourceCommit: 'private-source-canary' });
+        return JSON.stringify(output);
+      },
+    });
+    assert.equal(result.receipt.stage, 'manifest');
+    assert.deepEqual(result.receipt.diagnostic, { code });
+    for (const file of [summary, path.join(result.evidenceDir, 'receipt.json')]) {
+      const evidence = fs.readFileSync(file, 'utf8');
+      assert(evidence.includes(code));
+      assert.doesNotMatch(evidence, /private-source-canary/);
+    }
+  }
+});
+
+test('receipt records process exit, signal and timeout without child output', async t => {
+  const root = fixture(t);
+  const scenarios = [
+    {
+      script: 'console.log("child-stdout-canary"); console.error("child-stderr-canary"); process.exit(7)',
+      expected: { code: 'CHILD_EXIT_NONZERO', exitCode: 7 },
+    },
+    {
+      script: 'process.kill(process.pid, "SIGTERM")',
+      expected: { code: 'CHILD_SIGNAL', signal: 'SIGTERM' },
+    },
+    {
+      script: 'setInterval(() => {}, 1000)',
+      timeout: 500,
+      expected: { code: 'CHILD_TIMEOUT', signal: 'SIGTERM' },
+    },
+  ];
+  for (const { script, timeout, expected } of scenarios) {
+    const summary = path.join(root, expected.code + '.md');
+    const result = await run({ repoDir: root, environment: { ...environment, RUNNER_TEMP: root, GITHUB_STEP_SUMMARY: summary } }, {
+      command(executable) {
+        if (executable === 'git') return sha;
+        return command(process.execPath, ['-e', script], root, timeout);
+      },
+    });
+    assert.equal(result.receipt.stage, 'producer');
+    assert.deepEqual(result.receipt.diagnostic, expected);
+    for (const file of [summary, path.join(result.evidenceDir, 'receipt.json')]) {
+      const evidence = fs.readFileSync(file, 'utf8');
+      assert(evidence.includes(expected.code));
+      assert.doesNotMatch(evidence, /child-(stdout|stderr)-canary/);
+    }
+  }
 });
