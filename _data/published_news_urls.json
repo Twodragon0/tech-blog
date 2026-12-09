@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T18:26:55.675016+00:00",
+  "updated_at": "2026-12-09T20:59:49.087620+00:00",
   "entries": [
     {
       "url": "https://aws.amazon.com/blogs/security/make-post-quantum-cryptography-updates-routine-with-aws-lc/",
@@ -1170,6 +1170,96 @@
       "title": "How Airwallex ships real-time AI with Zipline and Bigtable",
       "published_date": "2026-12-09",
       "expires_at": "2026-12-15T18:26:55.674753+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
+      "title": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campai",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
+      "title": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu a",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html",
+      "title": "New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwel",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html",
+      "title": "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Ro",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html",
+      "title": "The Top 5 Predictions for AI Penetration Testing in 2027",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/",
+      "title": "Battery Life Engineering for AI Glasses",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent v",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+      "title": "We’re co-designing an AI research assistant for policymakers.",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/claudes-frontier-ai-models-now-restricted-from-code-breaking-research?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Anthropic restricts frontier AI models from code-breaking research",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/databases/understanding-your-bigtable-traffic-with-bigtable-access-patterns/",
+      "title": "Deep dive Into Bigtable traffic: Troubleshoot latency and optimize queries",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/data-analytics/using-okf-with-apache-ossie-to-model-business-metrics/",
+      "title": "Accurate, trustworthy agents via OKF concepts and Apache Ossie models",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/data-analytics/continuous-change-data-synchronization-for-delta-lake/",
+      "title": "Synchronizing Data between Delta Lake and Borderless Lakehouse using Cloud Dataf",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/public-sector/one-year-of-gemini-on-genaimil/",
+      "title": "One year of Gemini on GenAI.mil",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month/",
+      "title": "The latest governance, cost efficiency, and platform updates in Gemini",
+      "published_date": "2026-12-10",
+      "expires_at": "2026-12-16T20:59:49.087419+00:00"
     }
   ]
 }
