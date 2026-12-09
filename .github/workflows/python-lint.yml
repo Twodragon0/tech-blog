@@ -21,6 +21,11 @@ name: Python Lint
 # cheaper than reasoning about when it should have run.
 
 on:
+  workflow_call:
+    inputs:
+      source_sha:
+        required: true
+        type: string
   pull_request:
     branches: ["main"]
   push:
@@ -30,7 +35,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: python-lint-${{ github.ref }}
+  group: python-lint-${{ inputs.source_sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,8 +45,22 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Validate source SHA
+        # A present-but-empty reusable input must not fall back to main.
+        if: contains(toJSON(inputs), '"source_sha":')
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          if [[ ! "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::source_sha must be a full lowercase commit SHA"
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
+        with:
+          ref: ${{ inputs.source_sha }}
 
       - name: Setup Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v6

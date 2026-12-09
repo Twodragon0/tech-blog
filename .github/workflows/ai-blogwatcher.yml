@@ -909,6 +909,26 @@ jobs:
             echo "- Skip reason: ${{ steps.check_post.outputs.skip_reason }}"
           } >> "$summary_file"
 
+  # GITHUB_TOKEN pushes do not trigger push CI. Reuse the existing checks
+  # against the produced SHA, independently of notification and deployment.
+  verify-published-jekyll:
+    needs: auto-publish
+    if: needs.auto-publish.outputs.published_to_main == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/jekyll.yml
+    with:
+      source_sha: ${{ needs.auto-publish.outputs.published_sha }}
+
+  verify-published-python:
+    needs: auto-publish
+    if: needs.auto-publish.outputs.published_to_main == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/python-lint.yml
+    with:
+      source_sha: ${{ needs.auto-publish.outputs.published_sha }}
+
   # Announce the digest that auto-publish just pushed.
   #
   # slack-post-notify.yml has always been the right workflow for this and has

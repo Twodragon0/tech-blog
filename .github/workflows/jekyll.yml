@@ -7,6 +7,11 @@ name: Jekyll site CI
 # Free 티어 최적화: 캐싱, 조건부 실행, 병렬화
 
 on:
+  workflow_call:
+    inputs:
+      source_sha:
+        required: true
+        type: string
   push:
     branches:
       - main
@@ -30,14 +35,27 @@ jobs:
     outputs:
       should-build: ${{ steps.set-output.outputs.should-build }}
     steps:
+      - name: Validate source SHA
+        # A present-but-empty reusable input must not fall back to main.
+        if: contains(toJSON(inputs), '"source_sha":')
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          if [[ ! "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::source_sha must be a full lowercase commit SHA"
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
         with:
+          ref: ${{ inputs.source_sha }}
           fetch-depth: 2
 
       - name: Check changed files
         id: filter
-        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        if: ${{ !contains(toJSON(inputs), '"source_sha":') && (github.event_name == 'push' || github.event_name == 'pull_request') }}
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d  # v4
         with:
           filters: |
@@ -59,8 +77,10 @@ jobs:
       
       - name: Set output
         id: set-output
+        env:
+          HAS_SOURCE_SHA: ${{ contains(toJSON(inputs), '"source_sha":') }}
         run: |
-          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+          if [ "$HAS_SOURCE_SHA" == "true" ] || [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
             echo "should-build=true" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event_name }}" == "push" ] || [ "${{ github.event_name }}" == "pull_request" ]; then
             # dorny/paths-filter는 'true' 또는 'false'를 반환
@@ -85,6 +105,7 @@ jobs:
     timeout-minutes: 10
     # CI 최적화: 관련 파일 변경 시에만 빌드 (workflow_dispatch는 항상 실행)
     if: |
+      contains(toJSON(inputs), '"source_sha":') ||
       github.event_name == 'workflow_dispatch' ||
       github.event_name == 'pull_request' ||
       (github.event_name == 'push' && needs.check-changes.outputs.should-build == 'true')
@@ -96,6 +117,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
         with:
+          ref: ${{ inputs.source_sha }}
           fetch-depth: 0
 
       - name: Setup Ruby
