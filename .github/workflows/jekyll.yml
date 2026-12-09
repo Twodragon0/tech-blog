@@ -48,10 +48,30 @@ jobs:
           fi
 
       - name: Checkout
+        if: ${{ !contains(toJSON(inputs), '"source_sha":') }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
         with:
-          ref: ${{ inputs.source_sha }}
           fetch-depth: 2
+
+      # Only trusted main may execute in the caller's default-branch cache scope.
+      - name: Checkout published main
+        if: contains(toJSON(inputs), '"source_sha":')
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
+        with:
+          ref: refs/heads/main
+          fetch-depth: 2
+
+      - name: Verify published SHA
+        if: contains(toJSON(inputs), '"source_sha":')
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          actual_sha=$(git rev-parse HEAD)
+          if [ "$actual_sha" != "$SOURCE_SHA" ]; then
+            echo "::error::Published SHA no longer matches main; verification superseded"
+            exit 1
+          fi
 
       - name: Check changed files
         id: filter
@@ -115,10 +135,30 @@ jobs:
 
     steps:
       - name: Checkout
+        if: ${{ !contains(toJSON(inputs), '"source_sha":') }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
         with:
-          ref: ${{ inputs.source_sha }}
           fetch-depth: 0
+
+      # Only trusted main may execute in the caller's default-branch cache scope.
+      - name: Checkout published main
+        if: contains(toJSON(inputs), '"source_sha":')
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+
+      - name: Verify published SHA
+        if: contains(toJSON(inputs), '"source_sha":')
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          actual_sha=$(git rev-parse HEAD)
+          if [ "$actual_sha" != "$SOURCE_SHA" ]; then
+            echo "::error::Published SHA no longer matches main; verification superseded"
+            exit 1
+          fi
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f  # v1

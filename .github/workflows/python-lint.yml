@@ -58,9 +58,27 @@ jobs:
           fi
 
       - name: Checkout
+        if: ${{ !contains(toJSON(inputs), '"source_sha":') }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
+
+      # Only trusted main may execute in the caller's default-branch cache scope.
+      - name: Checkout published main
+        if: contains(toJSON(inputs), '"source_sha":')
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
         with:
-          ref: ${{ inputs.source_sha }}
+          ref: refs/heads/main
+
+      - name: Verify published SHA
+        if: contains(toJSON(inputs), '"source_sha":')
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          actual_sha=$(git rev-parse HEAD)
+          if [ "$actual_sha" != "$SOURCE_SHA" ]; then
+            echo "::error::Published SHA no longer matches main; verification superseded"
+            exit 1
+          fi
 
       - name: Setup Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v6

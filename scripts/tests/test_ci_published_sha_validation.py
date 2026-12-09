@@ -112,23 +112,105 @@ def test_actual_guard_accepts_full_object_id(name: str) -> None:
     assert result.returncode == 0, result.stderr
 
 
-@pytest.mark.parametrize("name", ["jekyll.yml", "python-lint.yml"])
-def test_all_checkouts_pin_input_and_preserve_pr_merge_ref(name: str) -> None:
+CHECKOUT_JOBS = [
+    ("jekyll.yml", "check-changes"),
+    ("jekyll.yml", "build"),
+    ("python-lint.yml", "ruff"),
+]
+
+
+@pytest.mark.parametrize(("name", "job_name"), CHECKOUT_JOBS)
+def test_reusable_checkout_uses_literal_main_and_regular_checkout_keeps_defaults(
+    name: str, job_name: str
+) -> None:
+    steps = workflow(name)["jobs"][job_name]["steps"]
     checkouts = [
-        step
-        for job in workflow(name)["jobs"].values()
-        for step in job.get("steps", [])
-        if step.get("uses", "").startswith("actions/checkout@")
+        step for step in steps if step.get("uses", "").startswith("actions/checkout@")
     ]
-    assert len(checkouts) == (2 if name == "jekyll.yml" else 1)
-    for step in checkouts:
-        assert step["with"]["ref"] == "${{ inputs.source_sha }}"
+    assert len(checkouts) == 2
+    ordinary, reusable = checkouts
+    assert ordinary["if"] == "${{ !" + SHA_INPUT + " }}"
+    assert "ref" not in ordinary.get("with", {})
+    assert reusable["if"] == SHA_INPUT
+    assert reusable["with"]["ref"] == "refs/heads/main"
+    # Input is a veto after a trusted checkout, never the code source.
+    assert "inputs.source_sha" not in str([step.get("with", {}) for step in checkouts])
+    verify = next(step for step in steps if step.get("name") == "Verify published SHA")
+    assert steps.index(verify) == steps.index(reusable) + 1
+    assert verify["if"] == SHA_INPUT
+    assert "continue-on-error" not in verify
+    assert verify["env"] == {"SOURCE_SHA": "${{ inputs.source_sha }}"}
+    assert "${{" not in verify["run"]
+    assert "git rev-parse HEAD" in verify["run"]
+    assert "git checkout" not in verify["run"] and "git fetch" not in verify["run"]
+    assert not any("cache-mode" in step.get("with", {}) for step in steps)
+
+
+def fixture_git(repo: Path, *args: str) -> str:
+    result = subprocess.run(
+        [
+            "git",
+            "-c",
+            "core.hooksPath=/dev/null",
+            "-c",
+            "commit.gpgsign=false",
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "-C",
+            str(repo),
+            *args,
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip()
+
+
+@pytest.mark.parametrize(("name", "job_name"), CHECKOUT_JOBS)
+@pytest.mark.parametrize("requested", ["matching", "different", "", "malformed"])
+def test_actual_published_sha_veto_prevents_code_execution_on_mismatch(
+    name: str, job_name: str, requested: str, tmp_path: Path
+) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    fixture_git(repo, "init", "-q", "-b", "main")
+    fixture_git(repo, "commit", "-q", "--allow-empty", "-m", "trusted main")
+    expected = fixture_git(repo, "rev-parse", "HEAD")
+    if requested == "matching":
+        source_sha = expected
+    elif requested == "different":
+        fixture_git(repo, "commit", "-q", "--allow-empty", "-m", "advanced main")
+        source_sha = expected
+    else:
+        source_sha = requested
+    verify = next(
+        step
+        for step in workflow(name)["jobs"][job_name]["steps"]
+        if step.get("name") == "Verify published SHA"
+    )
+    marker = tmp_path / "executed"
+    result = subprocess.run(
+        ["bash", "-e", "-c", verify["run"] + '\nprintf ran > "$MARKER"'],
+        cwd=repo,
+        env={**os.environ, "SOURCE_SHA": source_sha, "MARKER": str(marker)},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert (result.returncode == 0) == (requested == "matching")
+    assert marker.exists() == (requested == "matching")
+    if requested != "matching":
+        assert "superseded" in result.stdout
 
 
 def test_reusable_schedule_reaches_jekyll_build_without_event_path_filter(
     tmp_path: Path,
 ) -> None:
     jobs = workflow("jekyll.yml")["jobs"]
+    assert jobs["build"]["needs"] == ["check-changes"]
     condition = jobs["build"]["if"]
     assert SHA_INPUT in condition
     assert "github.event_name == 'pull_request'" in condition
