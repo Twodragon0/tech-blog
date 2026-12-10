@@ -77,9 +77,18 @@ def test_sha_guard_precedes_checkout_even_for_empty_reusable_input(
 
 @pytest.mark.parametrize("name", ["jekyll.yml", "python-lint.yml"])
 @pytest.mark.parametrize(
-    "sha", ["", "a" * 39, "A" * 40, "main", "a" * 40 + "\n", "$(exit 0)"]
+    "sha",
+    [
+        "",
+        "a" * 39,
+        "A" * 40,
+        "main",
+        "a" * 40 + "\n",
+        "$(exit 0)",
+        "$(touch injected)\nSECRET_INPUT",
+    ],
 )
-def test_actual_guard_rejects_invalid_sha(name: str, sha: str) -> None:
+def test_actual_guard_rejects_invalid_sha(name: str, sha: str, tmp_path: Path) -> None:
     doc = workflow(name)
     job = "check-changes" if name == "jekyll.yml" else "ruff"
     guard = next(
@@ -87,16 +96,25 @@ def test_actual_guard_rejects_invalid_sha(name: str, sha: str) -> None:
     )
     result = subprocess.run(
         ["bash", "-e", "-c", guard["run"]],
-        env={**os.environ, "SOURCE_SHA": sha},
+        cwd=tmp_path,
+        env={
+            **os.environ,
+            "SOURCE_SHA": sha,
+            "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"),
+        },
         capture_output=True,
         text=True,
         check=False,
     )
     assert result.returncode != 0
+    summary = (tmp_path / "summary").read_text()
+    assert "Identity: invalid_input" in summary
+    assert not sha or sha not in summary + result.stdout + result.stderr
+    assert not (tmp_path / "injected").exists()
 
 
 @pytest.mark.parametrize("name", ["jekyll.yml", "python-lint.yml"])
-def test_actual_guard_accepts_full_object_id(name: str) -> None:
+def test_actual_guard_accepts_full_object_id(name: str, tmp_path: Path) -> None:
     doc = workflow(name)
     job = "check-changes" if name == "jekyll.yml" else "ruff"
     guard = next(
@@ -104,7 +122,12 @@ def test_actual_guard_accepts_full_object_id(name: str) -> None:
     )
     result = subprocess.run(
         ["bash", "-e", "-c", guard["run"]],
-        env={**os.environ, "SOURCE_SHA": "0123456789abcdef0123456789abcdef01234567"},
+        cwd=tmp_path,
+        env={
+            **os.environ,
+            "SOURCE_SHA": "0123456789abcdef0123456789abcdef01234567",
+            "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"),
+        },
         capture_output=True,
         text=True,
         check=False,
@@ -195,15 +218,36 @@ def test_actual_published_sha_veto_prevents_code_execution_on_mismatch(
     result = subprocess.run(
         ["bash", "-e", "-c", verify["run"] + '\nprintf ran > "$MARKER"'],
         cwd=repo,
-        env={**os.environ, "SOURCE_SHA": source_sha, "MARKER": str(marker)},
+        env={
+            **os.environ,
+            "SOURCE_SHA": source_sha,
+            "MARKER": str(marker),
+            "GITHUB_SHA": "b" * 40,
+            "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"),
+        },
         capture_output=True,
         text=True,
         check=False,
     )
     assert (result.returncode == 0) == (requested == "matching")
     assert marker.exists() == (requested == "matching")
-    if requested != "matching":
+    summary = (tmp_path / "summary").read_text()
+    state = "matched" if requested == "matching" else "superseded"
+    if requested in {"", "malformed"}:
+        state = "invalid_input"
+        if source_sha:
+            assert source_sha not in summary
+    else:
+        assert f"Expected published SHA: {expected}" in summary
+        assert f"Actual HEAD: {fixture_git(repo, 'rev-parse', 'HEAD')}" in summary
+        assert f"Caller SHA: {'b' * 40}" in summary
+    assert f"Identity: {state}" in summary
+    assert "Identity match does not imply validation success" in summary
+    if requested == "different":
         assert "superseded" in result.stdout
+    elif requested in {"", "malformed"}:
+        assert "superseded" not in result.stdout
+        assert "verification rejected" in result.stdout
 
 
 def test_reusable_schedule_reaches_jekyll_build_without_event_path_filter(
@@ -280,3 +324,136 @@ def test_reusable_python_concurrency_is_separate_from_regular_ref() -> None:
         doc["concurrency"]["group"]
         == "python-lint-${{ inputs.source_sha || github.ref }}"
     )
+
+
+def test_publication_summary_is_read_only_and_runs_after_both_validations() -> None:
+    job = workflow("ai-blogwatcher.yml")["jobs"]["published-validation-summary"]
+    assert job["needs"] == [
+        "auto-publish",
+        "verify-published-jekyll",
+        "verify-published-python",
+    ]
+    assert (
+        job["if"]
+        == "always() && needs.auto-publish.outputs.published_to_main == 'true'"
+    )
+    assert job["permissions"] == {}
+    assert len(job["steps"]) == 1
+    assert "continue-on-error" not in job
+    step = job["steps"][0]
+    assert step["shell"] == "bash"
+    assert "uses" not in step and "secrets" not in str(job)
+    assert "${{" not in step["run"]
+    assert (
+        step["env"]["EXPECTED_SHA"] == "${{ needs.auto-publish.outputs.published_sha }}"
+    )
+    assert step["env"]["JEKYLL_RESULT"] == "${{ needs.verify-published-jekyll.result }}"
+    assert step["env"]["PYTHON_RESULT"] == "${{ needs.verify-published-python.result }}"
+    assert ".outputs." not in str(
+        {k: v for k, v in step["env"].items() if k != "EXPECTED_SHA"}
+    )
+
+
+@pytest.mark.parametrize(
+    "status",
+    ["success", "failure", "cancelled", "skipped", "", "unknown", "$(touch injected)"],
+)
+def test_actual_publication_summary_preserves_status_without_guessing_reason(
+    status: str, tmp_path: Path
+) -> None:
+    step = workflow("ai-blogwatcher.yml")["jobs"]["published-validation-summary"][
+        "steps"
+    ][0]
+    summary = tmp_path / "summary"
+    result = subprocess.run(
+        ["bash", "-e", "-c", step["run"]],
+        cwd=tmp_path,
+        env={
+            **os.environ,
+            "EXPECTED_SHA": "a" * 40,
+            "GITHUB_SHA": "b" * 40,
+            "JEKYLL_RESULT": status,
+            "PYTHON_RESULT": status,
+            "RUN_URL": "https://github.com/example/repo/actions/runs/1",
+            "GITHUB_STEP_SUMMARY": str(summary),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    body = summary.read_text()
+    expected = (
+        status
+        if status in {"success", "failure", "cancelled", "skipped"}
+        else "unavailable"
+    )
+    assert f"Jekyll validation: {expected}" in body
+    assert f"Python validation: {expected}" in body
+    assert f"Caller SHA: {'b' * 40}" in body
+    assert f"Expected published SHA: {'a' * 40}" in body
+    assert "Identity detail: unavailable" in body
+    assert "superseded" not in body and "Identity: matched" not in body
+    assert "https://github.com/example/repo/actions/runs/1" in body
+    assert not (tmp_path / "injected").exists()
+    if expected == "unavailable" and status:
+        assert status not in body
+
+
+@pytest.mark.parametrize(("name", "job_name"), CHECKOUT_JOBS)
+def test_missing_checkout_identity_is_unavailable(
+    name: str, job_name: str, tmp_path: Path
+) -> None:
+    verify = next(
+        step
+        for step in workflow(name)["jobs"][job_name]["steps"]
+        if step.get("name") == "Verify published SHA"
+    )
+    summary = tmp_path / "summary"
+    result = subprocess.run(
+        ["bash", "-e", "-c", verify["run"]],
+        cwd=tmp_path,
+        env={
+            **os.environ,
+            "SOURCE_SHA": "a" * 40,
+            "GITHUB_SHA": "b" * 40,
+            "GITHUB_STEP_SUMMARY": str(summary),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert "Identity: unavailable" in summary.read_text()
+
+
+@pytest.mark.parametrize("value", ["", "$(touch injected)\nSECRET_INPUT"])
+def test_publication_summary_redacts_invalid_sha_environment(
+    value: str, tmp_path: Path
+) -> None:
+    step = workflow("ai-blogwatcher.yml")["jobs"]["published-validation-summary"][
+        "steps"
+    ][0]
+    summary = tmp_path / "summary"
+    result = subprocess.run(
+        ["bash", "-e", "-c", step["run"]],
+        cwd=tmp_path,
+        env={
+            **os.environ,
+            "EXPECTED_SHA": value,
+            "GITHUB_SHA": value,
+            "JEKYLL_RESULT": "",
+            "PYTHON_RESULT": "",
+            "RUN_URL": "https://github.com/example/repo/actions/runs/1",
+            "GITHUB_STEP_SUMMARY": str(summary),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    body = summary.read_text()
+    assert "Caller SHA: unavailable" in body
+    assert "Expected published SHA: unavailable" in body
+    assert "SECRET_INPUT" not in body
+    assert not (tmp_path / "injected").exists()

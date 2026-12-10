@@ -929,6 +929,49 @@ jobs:
     with:
       source_sha: ${{ needs.auto-publish.outputs.published_sha }}
 
+  published-validation-summary:
+    needs: [auto-publish, verify-published-jekyll, verify-published-python]
+    if: always() && needs.auto-publish.outputs.published_to_main == 'true'
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Summarize published validation
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ needs.auto-publish.outputs.published_sha }}
+          JEKYLL_RESULT: ${{ needs.verify-published-jekyll.result }}
+          PYTHON_RESULT: ${{ needs.verify-published-python.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          caller_sha=${GITHUB_SHA:-unavailable}
+          if [[ ! "$caller_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            caller_sha=unavailable
+          fi
+          expected_sha=$EXPECTED_SHA
+          if [[ ! "$expected_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            expected_sha=unavailable
+          fi
+          {
+            printf '%s\n' '## Published validation' 'Publication: published'
+            printf 'Caller SHA: %s\n' "$caller_sha"
+            printf 'Expected published SHA: %s\n' "$expected_sha"
+            for job in Jekyll Python; do
+              if [ "$job" = Jekyll ]; then
+                result=$JEKYLL_RESULT
+              else
+                result=$PYTHON_RESULT
+              fi
+              case "$result" in
+                success|failure|cancelled|skipped) ;;
+                *) result=unavailable ;;
+              esac
+              printf '%s validation: %s\n' "$job" "$result"
+            done
+            printf '%s\n' 'Identity detail: unavailable in this summary; see each child job summary for actual HEAD and identity reason.'
+            printf '[Run and child job summaries](%s)\n' "$RUN_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
+
   # Announce the digest that auto-publish just pushed.
   #
   # slack-post-notify.yml has always been the right workflow for this and has
