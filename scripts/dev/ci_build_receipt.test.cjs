@@ -129,13 +129,13 @@ test('workflow pins established actions, runtime, build controller and exact art
   assert(!/pull_request_target|secrets\.|schedule:|contents: write/.test(workflow));
 });
 
-test('PR and main push share filters for isolated footer and ad optimizer edits', () => {
+test('PR and main push share filters for isolated config, footer and ad optimizer edits', () => {
   const workflow = fs.readFileSync(path.join(__dirname, '../../.github/workflows/ads-browser-provenance.yml'), 'utf8');
   const triggers = workflow.match(/^on:\n  pull_request:\n    paths: &(\S+)\n((?:      - .+\n)+)  push:\n    branches: \[main\]\n    paths: \*(\S+)$/m);
   assert(triggers, 'PR and main push must use the same path filters');
   assert.equal(triggers[1], triggers[3]);
   const paths = [...triggers[2].matchAll(/^      - '([^']+)'$/gm)].map(match => match[1]);
-  for (const file of ['_includes/footer.html', 'assets/js/ad-optimizer.js']) {
+  for (const file of ['_config.yml', '_includes/footer.html', 'assets/js/ad-optimizer.js']) {
     assert(paths.includes(file), `Missing trigger for ${file}`);
   }
 });

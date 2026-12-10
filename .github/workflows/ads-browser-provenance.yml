@@ -3,6 +3,7 @@ name: Ads browser build provenance
 on:
   pull_request:
     paths: &contract-paths
+      - '_config.yml'
       - '.github/workflows/ads-browser-provenance.yml'
       - 'scripts/dev/ci_build_receipt*'
       - 'scripts/dev/build_provenance*'
