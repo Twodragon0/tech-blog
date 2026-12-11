@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T22:44:10.112340+00:00",
+  "updated_at": "2026-12-11T15:19:27.523801+00:00",
   "entries": [
     {
       "url": "https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html",
@@ -1170,6 +1170,96 @@
       "title": "What’s new with Google Data Cloud",
       "published_date": "2026-12-11",
       "expires_at": "2026-12-17T22:44:10.111960+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+      "title": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,20",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
+      "title": "Inside Pentera Apps: How an AI Agent Reasons Through an Attack",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+      "title": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Inter",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resis",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+      "title": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a Fil",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "title": "Easing power grid congestion",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
+      "title": "Our work with the Farm Bureau to support U.S. farmers",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/videos/bitgo-ceo-mike-belshe-dares-anthropic-to-steal-100-bitcoin-bounty",
+      "title": "BitGo CEO Mike Belshe Dares Anthropic to Steal 100 Bitcoin Bounty",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/anthropic-warns-it-may-be-unable-to-stop-ai-from-deploying-itself?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Anthropic warns it may be unable to stop AI from deploying itself",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
+      "title": "How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents/",
+      "title": "How to choose the right architecture for your AI agents",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/data-analytics/bigquery-fluid-scaling/",
+      "title": "How to make your agentic workloads in BigQuery cost-effective with fluid scaling",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/ko/blogs/tech/aws-vllm-platform/",
+      "title": "AWS에서 vLLM을 실행하는 플랫폼 여섯 가지와 선택 기준",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/ko/blogs/tech/awsops-chapter2/",
+      "title": "AI 에이전트로 AWS 운영 질문에 답하기 – 2부:Amazon Bedrock AgentCore로 운영 가시성 높이기",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/ko/blogs/tech/herald-ai-newsroom-transformation-with-amazon-bedrock/",
+      "title": "헤럴드경제의 AI 뉴스룸 혁신: AWS, SmileShark와 함께 한 73년 언론사의 AX 도전기",
+      "published_date": "2026-12-12",
+      "expires_at": "2026-12-18T15:19:27.523546+00:00"
     }
   ]
 }
