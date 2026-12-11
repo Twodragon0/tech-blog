@@ -22,6 +22,12 @@ function runScript() {
   new Function('window', 'document', SCRIPT_SOURCE)(window, document);
 }
 
+const MAIN_SOURCE = readFileSync(resolve(__dirname, '../../assets/js/main-search.js'), 'utf8');
+
+function runMainScript() {
+  new Function('window', 'document', MAIN_SOURCE)(window, document);
+}
+
 function searchScripts() {
   return Array.from(document.querySelectorAll('script[src*="main-search.js"]'));
 }
@@ -100,6 +106,48 @@ describe('footer-runtime.js', () => {
     expect(injected).toHaveLength(1);
     expect(injected[0].defer).toBe(true);
     expect(injected[0].src).toContain('/assets/js/main-search.js');
+  });
+
+  async function startDelayedSearch({ changeAfterEscape = false } = {}) {
+    document.body.innerHTML = '<div class="search-container"><input id="search-input" type="text" /><div id="search-results" style="display:none"></div></div>';
+    const input = document.getElementById('search-input');
+    const originalFetch = window.fetch;
+    window.fetch = vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve([{ title: 'Kubernetes Security', url: '/kubernetes' }]) }));
+    runScript();
+    input.focus();
+    input.value = 'Kubernetes';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    if (changeAfterEscape) {
+      input.value = 'Kubernetes Security';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    runMainScript();
+    searchScripts()[0].dispatchEvent(new Event('load'));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    window.fetch = originalFetch;
+    return { input, results: document.getElementById('search-results') };
+  }
+
+  it('keeps pre-module Escape dismissal after the lazy module and index arrive', async () => {
+    const { input, results } = await startDelayedSearch();
+    expect(results.style.display).toBe('none');
+    expect(results.querySelector('a')).toBeNull();
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('allows new input after pre-module Escape to show the current query', async () => {
+    const { input, results } = await startDelayedSearch({ changeAfterEscape: true });
+    expect(results.style.display).toBe('block');
+    expect(results.querySelector('a')?.getAttribute('href')).toBe('/kubernetes');
+    expect(input.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('removes pending-intent tracking after the search script loads', async () => {
+    const { input } = await startDelayedSearch({ changeAfterEscape: true });
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(input.hasAttribute('data-search-pending-dismissed')).toBe(false);
   });
 
   it('does not double-load main-search.js when focused twice (listener is { once: true })', () => {

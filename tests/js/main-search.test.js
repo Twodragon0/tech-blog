@@ -210,6 +210,240 @@ describe('main-search.js', () => {
     expect(urls).not.toContain('/e');
   });
 
+  function buildPendingSearchFixture() {
+    let resolveIndex;
+    window.fetch = vi.fn(() => new Promise((resolve) => { resolveIndex = resolve; }));
+    buildSearchFixture();
+    runScript();
+    const input = document.getElementById('search-input');
+    const results = document.getElementById('search-results');
+    return {
+      input,
+      results,
+      type(query) {
+        input.value = query;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      },
+      async load() {
+        resolveIndex({
+          ok: true,
+          json: () => Promise.resolve([
+            { title: 'Kubernetes Security', url: '/kubernetes' },
+            { title: 'Cloud Security', url: '/cloud' },
+          ]),
+        });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      },
+    };
+  }
+
+  it('refreshes a pending query when the search index arrives without moving focus', async () => {
+    const search = buildPendingSearchFixture();
+    search.input.focus();
+    search.type('Kubernetes');
+    expect(search.results.textContent).toContain('검색 결과가 없습니다.');
+
+    await search.load();
+
+    expect(search.results.querySelector('a')?.getAttribute('href')).toBe('/kubernetes');
+    expect(document.activeElement).toBe(search.input);
+  });
+
+  it('uses the latest query when the search index arrives', async () => {
+    const search = buildPendingSearchFixture();
+    search.type('Kubernetes');
+    search.type('Cloud');
+
+    await search.load();
+
+    expect(search.results.querySelectorAll('a')).toHaveLength(1);
+    expect(search.results.querySelector('a')?.getAttribute('href')).toBe('/cloud');
+  });
+
+  it('keeps a cleared pending query hidden when the search index arrives', async () => {
+    const search = buildPendingSearchFixture();
+    search.type('Kubernetes');
+    search.type('');
+
+    await search.load();
+
+    expect(search.results.textContent).toBe('');
+    expect(search.results.style.display).toBe('none');
+  });
+
+  it('Escape dismisses pending results and preserves input focus after the index arrives', async () => {
+    const search = buildPendingSearchFixture();
+    search.input.focus();
+    search.type('Kubernetes');
+    search.input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+
+    expect(search.results.style.display).toBe('none');
+    expect(document.activeElement).toBe(search.input);
+
+    await search.load();
+
+    expect(search.results.style.display).toBe('none');
+    expect(search.results.querySelector('a')).toBeNull();
+    expect(document.activeElement).toBe(search.input);
+  });
+
+  it('does not reopen dismissed pending results when the search index arrives', async () => {
+    const search = buildPendingSearchFixture();
+    search.type('Kubernetes');
+    document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+    await search.load();
+
+    expect(search.results.style.display).toBe('none');
+    expect(document.activeElement).not.toBe(search.input);
+  });
+
+  it('searches a focused value entered before the lazy module arrived', async () => {
+    let resolveIndex;
+    window.fetch = vi.fn(() => new Promise((resolve) => { resolveIndex = resolve; }));
+    buildSearchFixture();
+    const input = document.getElementById('search-input');
+    input.focus();
+    input.value = 'Kubernetes';
+
+    runScript();
+    const results = document.getElementById('search-results');
+    expect(results.style.display).toBe('block');
+    resolveIndex({ ok: true, json: () => Promise.resolve([{ title: 'Kubernetes Security', url: '/kubernetes' }]) });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(results.querySelector('a')?.getAttribute('href')).toBe('/kubernetes');
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('does not open an unfocused value entered before module loading', async () => {
+    buildSearchDataFixture([{ title: 'Kubernetes Security', url: '/kubernetes' }]);
+    buildSearchFixture();
+    const input = document.getElementById('search-input');
+    input.value = 'Kubernetes';
+    runScript();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.getElementById('search-results').style.display).toBe('none');
+  });
+
+  it('does not reopen an early query after focus leaves during index loading', async () => {
+    let resolveIndex;
+    window.fetch = vi.fn(() => new Promise((resolve) => { resolveIndex = resolve; }));
+    buildSearchFixture();
+    const input = document.getElementById('search-input');
+    input.focus();
+    input.value = 'Kubernetes';
+    runScript();
+    expect(document.getElementById('search-results').style.display).toBe('block');
+    input.blur();
+    resolveIndex({ ok: true, json: () => Promise.resolve([{ title: 'Kubernetes Security', url: '/kubernetes' }]) });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.getElementById('search-results').style.display).toBe('none');
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).not.toBe(input);
+  });
+
+  it('connects the editable combobox to its listbox and resets virtual selection', async () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    try {
+      const input = await seedThreeResults();
+      const results = document.getElementById('search-results');
+      const options = [...results.querySelectorAll('a')];
+      input.focus();
+      expect(input.getAttribute('role')).toBe('combobox');
+      expect(input.getAttribute('aria-autocomplete')).toBe('list');
+      expect(input.getAttribute('aria-controls')).toBe(results.id);
+      expect(input.getAttribute('aria-expanded')).toBe('true');
+      expect(results.getAttribute('role')).toBe('listbox');
+      expect(options.every((option) => option.getAttribute('role') === 'option' && option.tabIndex === -1)).toBe(true);
+      expect(options.every((option) => option.getAttribute('aria-selected') === 'false')).toBe(true);
+
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      expect(input.getAttribute('aria-activedescendant')).toBe(options[0].id);
+      expect(options[0].getAttribute('aria-selected')).toBe('true');
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      expect(input.getAttribute('aria-activedescendant')).toBe(options[1].id);
+      expect(options[0].getAttribute('aria-selected')).toBe('false');
+      expect(options[1].getAttribute('aria-selected')).toBe('true');
+      expect(document.activeElement).toBe(input);
+      input.value = 'nav';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      expect(input.hasAttribute('aria-activedescendant')).toBe(false);
+      expect([...results.querySelectorAll('a')].every((option) => option.getAttribute('aria-selected') === 'false')).toBe(true);
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      expect(input.getAttribute('aria-expanded')).toBe('false');
+      expect(input.hasAttribute('aria-activedescendant')).toBe(false);
+    } finally {
+      delete Element.prototype.scrollIntoView;
+    }
+  });
+
+  it('clears ARIA selection when input is cleared or the popup is dismissed', async () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    try {
+      const input = await seedThreeResults();
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      expect(input.getAttribute('aria-expanded')).toBe('false');
+      expect(input.hasAttribute('aria-activedescendant')).toBe(false);
+      input.value = 'navkw';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      expect(input.getAttribute('aria-expanded')).toBe('false');
+      expect(input.hasAttribute('aria-activedescendant')).toBe(false);
+      expect([...document.querySelectorAll('#search-results a')].every((option) => option.getAttribute('aria-selected') === 'false')).toBe(true);
+    } finally {
+      delete Element.prototype.scrollIntoView;
+    }
+  });
+
+  it('dismisses the popup on Tab without consuming normal focus navigation', async () => {
+    const input = await seedThreeResults();
+    const event = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+    input.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(document.getElementById('search-results').style.display).toBe('none');
+  });
+
+  it('announces empty results as status without a stale listbox selection', async () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    try {
+      const input = await seedThreeResults();
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      input.value = 'no-match-here';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      expect(document.getElementById('search-results').getAttribute('role')).toBe('status');
+      expect(input.getAttribute('aria-expanded')).toBe('false');
+      expect(input.hasAttribute('aria-activedescendant')).toBe(false);
+      expect(document.querySelectorAll('#search-results [role="option"]')).toHaveLength(0);
+    } finally {
+      delete Element.prototype.scrollIntoView;
+    }
+  });
+
+  it('activates the selected option and collapses its ARIA state on Enter', async () => {
+    Element.prototype.scrollIntoView = vi.fn();
+    try {
+      const input = await seedThreeResults();
+      input.focus();
+      const option = document.querySelector('#search-results a');
+      const clicked = vi.fn((event) => event.preventDefault());
+      option.addEventListener('click', clicked);
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      expect(clicked).toHaveBeenCalledOnce();
+      expect(input.getAttribute('aria-expanded')).toBe('false');
+      expect(input.hasAttribute('aria-activedescendant')).toBe(false);
+      expect(option.getAttribute('aria-selected')).toBe('false');
+      expect(document.activeElement).toBe(input);
+    } finally {
+      delete Element.prototype.scrollIntoView;
+    }
+  });
+
   it('renders the no-results message when nothing matches', async () => {
     buildSearchDataFixture([{ title: 'Alpha', content: 'x', url: '/a' }]);
     buildSearchFixture();
@@ -488,7 +722,7 @@ describe('main-search.js', () => {
     const input = await seedThreeResults();
     const results = document.getElementById('search-results');
     expect(() =>
-      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'F2', bubbles: true }))
     ).not.toThrow();
     expect(results.style.display).toBe('block');
   });
