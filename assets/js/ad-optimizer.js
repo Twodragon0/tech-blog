@@ -77,6 +77,13 @@
     return true;
   }
 
+  function showSlotUnlessFailed(ad) {
+    // The initializer owns recovery and removes this marker only after a successful push.
+    if (ad.getAttribute('data-ad-load-failed') !== 'true') {
+      ad.style.display = 'block';
+    }
+  }
+
   // 모든 광고 요소 찾기 및 래핑
   function optimizeAds() {
     // Google AdSense 광고 요소 찾기 (adsbygoogle-noablate 포함)
@@ -89,7 +96,7 @@
       // minHeight 예약 없음 — 접힐 높이를 잡아두지 않는다. contain 은 시프트가
       // 생기더라도 전파 범위를 제한하므로 유지.
       if (!ad.style.contain) {
-        ad.style.display = 'block';
+        showSlotUnlessFailed(ad);
         ad.style.contain = 'layout style';
         ad.style.width = '100%';
       }
@@ -104,7 +111,7 @@
         // aspect-ratio 설정으로 CLS 방지
         if (!ad.style.aspectRatio) {
           ad.style.aspectRatio = 'auto';
-          ad.style.display = 'block';
+          showSlotUnlessFailed(ad);
           ad.style.contain = 'layout style';
         }
       }
@@ -131,7 +138,7 @@
                 )) {
                 if (!wrapAdInContainer(node)) return;
                 // 즉시 스타일 적용
-                node.style.display = 'block';
+                showSlotUnlessFailed(node);
                 node.style.contain = 'layout style';
                 node.style.width = '100%';
               }
@@ -147,7 +154,7 @@
               if (ads) {
                 ads.forEach(function(ad) {
                   if (!wrapAdInContainer(ad)) return;
-                  ad.style.display = 'block';
+                  showSlotUnlessFailed(ad);
                   ad.style.contain = 'layout style';
                   ad.style.width = '100%';
                 });

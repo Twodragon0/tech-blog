@@ -38,9 +38,9 @@ test('routing permits only exact origin and exact SDK endpoint', () => {
   assert.equal(harness.requestKind('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=test', origin), 'sdk');
 });
 
-function request(origin, url) {
+function request(origin, url, method = 'GET') {
   return new Promise((resolve, reject) => {
-    http.get(new URL(origin), { path: url }, response => {
+    http.get(new URL(origin), { path: url, method }, response => {
       let body = '';
       response.on('data', data => { body += data; });
       response.on('end', () => resolve({ status: response.statusCode, body }));
@@ -301,3 +301,76 @@ test('fully opaque headers pass both production page checks and record effective
     }
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });
+
+async function responseFixture(root) {
+  const provenance = require('./build_provenance.cjs');
+  const siteDir = path.join(root, 'site');
+  await fs.mkdir(path.join(siteDir, 'assets/css'), { recursive: true });
+  await fs.mkdir(path.join(siteDir, 'category/test'), { recursive: true });
+  await fs.writeFile(path.join(siteDir, 'index.html'), 'root page');
+  await fs.writeFile(path.join(siteDir, 'category/test/index.html'), 'category page');
+  await fs.writeFile(path.join(siteDir, 'assets/css/main.css'), 'body { color: black; }');
+  const manifest = path.join(root, 'manifest.json');
+  const expectedCommit = 'a'.repeat(40);
+  await fs.writeFile(manifest, JSON.stringify({ schemaVersion: 1, sourceCommit: expectedCommit, sourceTree: 'b'.repeat(40), generatedAt: new Date().toISOString(), build: { exitCode: 0, command: ['bundle', '_2.5.22_', 'exec', 'jekyll', 'build', '--destination', '<site>', '--disable-disk-cache'] }, inputs: [{ path: '_config.yml', sha256: 'c'.repeat(64) }], artifacts: await provenance.fileTable(siteDir) }));
+  return { siteDir, manifest, expectedCommit, expectedManifestSha256: await provenance.hashFile(manifest), outputDir: path.join(root, 'result'), postPath: '/posts/test/', categoryPath: '/category/test/' };
+}
+
+test('verified responses use authenticated canonical digests for normal files and aliases', async () => {
+  const provenance = require('./build_provenance.cjs');
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ads-response-'));
+  let local;
+  try {
+    const options = await responseFixture(root);
+    const verified = await provenance.verifyManifestArtifacts(options);
+    assert.deepEqual(verified.verification, await provenance.verifyManifest(options));
+    local = await harness.startServer(options.siteDir, verified.artifacts);
+    for (const url of ['/', '/index.html']) assert.deepEqual(await request(local.origin, url), { status: 200, body: 'root page' });
+    for (const url of ['/category/test', '/category/test/', '/category/test/index.html']) assert.deepEqual(await request(local.origin, url), { status: 200, body: 'category page' });
+    assert.deepEqual(await request(local.origin, '/assets/css/main.css'), { status: 200, body: 'body { color: black; }' });
+    assert.deepEqual(await request(local.origin, '/assets/css/main.css', 'HEAD'), { status: 200, body: '' });
+    assert.equal((await request(local.origin, '/missing')).status, 404);
+    local.assertIntegrity();
+    const out = await harness.run(options, { chromium: { launch: async () => headerBrowser() } });
+    assert.equal(out.status, 'pass', out.error);
+    assert.equal(out.provenance.state, 'verified-local-manifest');
+  } finally {
+    if (local) await harness.closeServer(local.server);
+    await fs.rm(root, { recursive: true, force: true });
+  }
+});
+
+for (const failure of ['changed bytes', 'missing mapped file']) {
+  test(`verified browser run retains ${failure} failure after CSS restoration`, async () => {
+    const provenance = require('./build_provenance.cjs');
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'ads-response-'));
+    try {
+      const options = await responseFixture(root);
+      const css = path.join(options.siteDir, 'assets/css/main.css');
+      const original = await fs.readFile(css);
+      let origin;
+      const out = await harness.run(options, {
+        serverStarted: value => { origin = value; },
+        chromium: { launch: async () => {
+          if (failure === 'changed bytes') await fs.writeFile(css, 'body { color: red; }');
+          else await fs.unlink(css);
+          const rejected = await request(origin, '/assets/css/main.css');
+          assert.equal(rejected.status, failure === 'changed bytes' ? 403 : 404);
+          assert.equal(rejected.body, '');
+          assert.deepEqual(await request(origin, '/assets/css/main.css', 'HEAD'), { status: rejected.status, body: '' });
+          await fs.writeFile(css, original);
+          assert.deepEqual(await request(origin, '/assets/css/main.css'), { status: 200, body: original.toString() });
+          // The synthetic browser deliberately ignores the failed CSS response.
+          return headerBrowser();
+        } },
+      });
+      assert.equal(out.results.length, 4, 'All page checks complete despite the ignored HTTP error');
+      assert.equal(out.status, 'fail');
+      assert.match(out.error, /Response integrity failure.*assets\/css\/main.css/);
+      assert.match(out.error, failure === 'changed bytes' ? /digest mismatch/ : /ENOENT/);
+      assert.equal(out.provenance.state, 'verified-local-manifest', 'Restored final artifacts pass postflight');
+      assert.deepEqual(out.provenance, await provenance.verifyManifest(options));
+      assert.deepEqual(JSON.parse(await fs.readFile(path.join(options.outputDir, 'browser-result.json'), 'utf8')), out);
+    } finally { await fs.rm(root, { recursive: true, force: true }); }
+  });
+}

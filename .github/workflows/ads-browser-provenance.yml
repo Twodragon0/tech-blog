@@ -1,0 +1,92 @@
+name: Ads browser build provenance
+
+on:
+  pull_request:
+    paths: &contract-paths
+      - '_config.yml'
+      - '.github/workflows/ads-browser-provenance.yml'
+      - 'scripts/dev/ci_build_receipt*'
+      - 'scripts/dev/build_provenance*'
+      - 'scripts/dev/verify_ads_browser*'
+      - 'scripts/dev/ci_ads_wiring.test.cjs'
+      - '_includes/adsense.html'
+      - '_includes/footer.html'
+      - '_includes/header.html'
+      - '_includes/head.html'
+      - '_layouts/category.html'
+      - '_layouts/post.html'
+      - '_layouts/default.html'
+      - 'assets/js/ads*.js'
+      - 'assets/js/ad-optimizer.js'
+      - 'assets/js/head-runtime.js'
+      - '_sass/**'
+      - 'assets/css/**'
+      - 'Gemfile'
+      - 'Gemfile.lock'
+      - '.ruby-version'
+      - 'package.json'
+      - 'package-lock.json'
+  push:
+    branches: [main]
+    paths: *contract-paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ads-browser-provenance-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BUNDLE_FROZEN: 'true'
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      # Default checkout intentionally tests the PR merge commit; PR head is
+      # recorded separately. Pushes test their exact checkout commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1
+        with:
+          ruby-version: '3.3.10'
+          bundler: '2.5.22'
+          bundler-cache: false
+      - name: Install locked dependencies
+        env:
+          BUNDLE_PATH: ${{ runner.temp }}/ads-provenance-gems
+        run: |
+          npm ci
+          bundle _2.5.22_ install
+          npx --no-install playwright install --with-deps chromium
+      - name: Controller contracts
+        run: node --test scripts/dev/ci_build_receipt.test.cjs
+      - name: Build once and verify browser identity
+        id: provenance
+        env:
+          BUNDLE_PATH: ${{ runner.temp }}/ads-provenance-gems
+        run: >-
+          node scripts/dev/ci_build_receipt.cjs "$GITHUB_WORKSPACE"
+          /posts/2026/12/04/Tech_Security_Weekly_Digest_AI_Threat_Malware/
+          /category/security/
+      - name: Preserve only provenance evidence
+        if: ${{ always() && steps.provenance.outputs.evidence-dir != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ads-provenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.provenance.outputs.evidence-dir }}/receipt.json
+            ${{ steps.provenance.outputs.evidence-dir }}/build-manifest.json
+            ${{ steps.provenance.outputs.evidence-dir }}/browser-result.json
+          if-no-files-found: error
+          retention-days: 7
