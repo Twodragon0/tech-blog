@@ -21,6 +21,11 @@ name: Python Lint
 # cheaper than reasoning about when it should have run.
 
 on:
+  workflow_call:
+    inputs:
+      source_sha:
+        required: true
+        type: string
   pull_request:
     branches: ["main"]
   push:
@@ -30,7 +35,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: python-lint-${{ github.ref }}
+  group: python-lint-${{ inputs.source_sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,8 +45,59 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Validate source SHA
+        # A present-but-empty reusable input must not fall back to main.
+        if: contains(toJSON(inputs), '"source_sha":')
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          if [[ ! "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            printf '%s\n' '### Published identity' 'Identity: invalid_input' >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::source_sha must be a full lowercase commit SHA"
+            exit 1
+          fi
+
       - name: Checkout
+        if: ${{ !contains(toJSON(inputs), '"source_sha":') }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
+
+      # Only trusted main may execute in the caller's default-branch cache scope.
+      - name: Checkout published main
+        if: contains(toJSON(inputs), '"source_sha":')
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
+        with:
+          ref: refs/heads/main
+
+      - name: Verify published SHA
+        if: contains(toJSON(inputs), '"source_sha":')
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          caller_sha=${GITHUB_SHA:-unavailable}
+          if [[ ! "$caller_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            caller_sha=unavailable
+          fi
+          printf '%s\n' '### Published identity' 'Identity match does not imply validation success' >> "$GITHUB_STEP_SUMMARY"
+          printf 'Caller SHA: %s\n' "$caller_sha" >> "$GITHUB_STEP_SUMMARY"
+          if [[ ! "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            printf '%s\n' 'Identity: invalid_input' >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Published SHA invalid; verification rejected"
+            exit 1
+          fi
+          printf 'Expected published SHA: %s\n' "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+          if ! actual_sha=$(git rev-parse HEAD); then
+            printf '%s\n' 'Actual HEAD: unavailable' 'Identity: unavailable' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          printf 'Actual HEAD: %s\n' "$actual_sha" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$actual_sha" != "$SOURCE_SHA" ]; then
+            printf '%s\n' 'Identity: superseded' >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Published SHA no longer matches main; verification superseded"
+            exit 1
+          fi
+          printf '%s\n' 'Identity: matched' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Setup Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v6
