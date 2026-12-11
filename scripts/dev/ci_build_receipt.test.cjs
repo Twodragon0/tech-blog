@@ -115,8 +115,8 @@ test('workflow pins established actions, runtime, build controller and exact art
   const uses = [...workflow.matchAll(/uses: (\S+)/g)].map(match => match[1]);
   assert.deepEqual(uses, [
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
-    'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1',
-    'ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f',
+    'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce',
+    'ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38',
     'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9',
   ]);
   assert.match(workflow, /node-version: '22'/);
