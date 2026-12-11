@@ -223,37 +223,42 @@ class TestBuildCleanDescription:
 
 
 class TestBuildCleanImageAlt:
-    """Image alt text generation - English only, no truncation artifacts."""
+    """Image alt text generation quality checks."""
 
     def test_basic_security_alt(self):
-        result = _build_clean_image_alt("VS Code exploit, IAM policy", "security")
-        assert "VS Code" in result
-        assert "security digest" in result
-
-    def test_korean_stripped(self):
-        result = _build_clean_image_alt("북한 해커, VS Code 악용, IAM 정책", "security")
-        assert "VS Code" in result
-        # No Korean characters in output
-        import re
-
-        assert not re.search(r"[가-힣]", result)
+        result = _build_clean_image_alt(
+            "IIS 서버 공격, Pentera 취약점, 300",
+            "security",
+            "2026년 12월 12일",
+            "2026년 12월 12일 주간 보안 다이제스트: 제로데이·패치 (30건)",
+        )
+        assert result.startswith("보안 다이제스트 표지 (2026년 12월 12일):")
+        assert "IIS 서버 공격" in result
+        assert "300" not in result
+        assert "관련 주요 소식 요약 이미지" in result
 
     def test_tech_mode_suffix(self):
         result = _build_clean_image_alt("Kubernetes, Docker", "tech")
         assert "tech digest" in result
 
-    def test_fallback_on_empty(self):
-        result = _build_clean_image_alt("한국어만 있는 제목", "security")
-        assert "Weekly security digest" in result or "security" in result.lower()
+    def test_security_fallback_without_topics(self):
+        result = _build_clean_image_alt("100, 200", "security", "2026년 12월 12일", "")
+        assert "핵심 보안 이슈" in result
 
-    def test_no_double_spaces(self):
-        result = _build_clean_image_alt("A,  , B,  , C", "security")
+    def test_no_double_spaces_for_security(self):
+        result = _build_clean_image_alt(
+            "A,  , B,  , C", "security", "2026년 12월 12일", ""
+        )
         assert "  " not in result
 
-    def test_no_leading_trailing_punctuation(self):
-        result = _build_clean_image_alt(", test, ", "security")
-        assert not result.startswith(",")
-        assert not result.startswith(" ")
+    def test_security_alt_length_limit(self):
+        result = _build_clean_image_alt(
+            "아주 긴 보안 주제 이름 하나, 또 다른 매우 긴 보안 주제 이름 둘, 999",
+            "security",
+            "2026년 12월 12일",
+            "2026년 12월 12일 주간 보안 다이제스트: 제로데이·BYOVD EDR·패치 (30건)",
+        )
+        assert len(result) <= 125
 
 
 class TestTitleQualityScore:

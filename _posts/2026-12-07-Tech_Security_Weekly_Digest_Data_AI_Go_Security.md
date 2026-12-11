@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Data
 author: Twodragon
 comments: true
 image: /assets/images/2026-12-07-Tech_Security_Weekly_Digest_Data_AI_Go_Security.svg
-image_alt: "Monash IVF, OpenAI Anthropic, FBI, AI - security digest overview"
+image_alt: "보안 다이제스트 표지 (2026년 12월 7일): AI 에이전트와 클라우드 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 12월 07일 주간 보안 다이제스트: AI 에이전트·클라우드·BYOVD EDR (19건)"

@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Rust
 author: Twodragon
 comments: true
 image: /assets/images/2026-12-06-Tech_Security_Weekly_Digest_Rust_Go_AI_Security.svg
-image_alt: "Google Chrome, AI - security digest overview"
+image_alt: "보안 다이제스트 표지 (2026년 12월 6일): 클라우드와 제로데이 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 12월 06일 주간 보안 다이제스트: 클라우드·제로데이·패치 (21건)"

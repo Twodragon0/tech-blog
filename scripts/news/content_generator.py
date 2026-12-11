@@ -783,8 +783,53 @@ def _build_clean_description(
     return desc[:300]
 
 
-def _build_clean_image_alt(title_keywords: str, mode: str) -> str:
-    """품질 검증된 image_alt 생성 - 공백/조각 방지, 영문만"""
+def _build_clean_image_alt(
+    title_keywords: str,
+    mode: str,
+    date_str: str = "",
+    title_context: str = "",
+) -> str:
+    """품질 검증된 image_alt 생성."""
+    if mode == "security":
+        raw_topics = [part.strip() for part in title_keywords.split(",")]
+        cleaned_topics: List[str] = []
+        seen: set[str] = set()
+
+        for topic in raw_topics:
+            topic = re.sub(r"\(\s*\d+\s*건\s*\)$", "", topic).strip(" ,;:-()[]{}")
+            if not topic:
+                continue
+            # 숫자만 있는 조각(예: "2026", "15건")은 제외하되, CVE-2026-1234 같은 고유명사는 유지.
+            if re.fullmatch(r"(?:#?\d+|#?\d+\s*건)", topic):
+                continue
+            if topic not in seen:
+                cleaned_topics.append(topic)
+                seen.add(topic)
+            if len(cleaned_topics) >= 2:
+                break
+
+        if not cleaned_topics and title_context:
+            context_topic = re.sub(
+                r"^\s*\d{4}-\d{2}-\d{2}\s+.*?:\s*", "", title_context
+            ).strip()
+            context_topic = re.sub(r"\(\s*\d+\s*건\s*\)$", "", context_topic).strip(
+                " ,;:-()[]{}"
+            )
+            if context_topic and not re.fullmatch(r"(?:#?\d+|#?\d+\s*건)", context_topic):
+                cleaned_topics.append(context_topic)
+
+        topics_text = "와 ".join(cleaned_topics) if cleaned_topics else "핵심 보안 이슈"
+        date_text = date_str.strip() or "이번 주"
+        date_match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", date_text)
+        if date_match:
+            y, m, d = date_match.groups()
+            display_date = f"{int(y)}년 {int(m)}월 {int(d)}일"
+        else:
+            display_date = date_text
+        alt_text = f"보안 다이제스트 표지 ({display_date}): {topics_text} 관련 주요 소식 요약 이미지"
+        alt_text = re.sub(r"\s{2,}", " ", alt_text).strip()
+        return alt_text[:125]
+
     alt_text = _to_english_svg_text(title_keywords)
     # 연속 공백, 고아 쉼표 정리
     alt_text = re.sub(r"\s*,\s*,\s*", ", ", alt_text)
@@ -1673,7 +1718,7 @@ def generate_post_content(
         )
     )
     yaml_image_alt = sanitize_quotes_for_yaml(
-        _build_clean_image_alt(title_keywords, "security")
+        _build_clean_image_alt(title_keywords, "security", date_str, post_title)
     )
 
     content = f'''---
