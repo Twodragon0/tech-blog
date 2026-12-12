@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, 
 author: Twodragon
 comments: true
 image: /assets/images/2026-12-08-Tech_Security_Weekly_Digest_AI_Data.svg
-image_alt: "보안 다이제스트 표지 (2026년 12월 8일): 제로데이와 AI 에이전트 관련 주요 소식 요약 이미지"
+image_alt: "보안 다이제스트 표지 (2026년 12월 8일): 제로데이와 AI 에이전트 주요 소식"
 toc: true
 summary_card:
   title: "2026년 12월 08일 주간 보안 다이제스트: 제로데이·AI 에이전트·클라우드 (26건)"

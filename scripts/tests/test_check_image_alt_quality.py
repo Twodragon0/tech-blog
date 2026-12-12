@@ -53,7 +53,9 @@ def test_image_alt_issues_detects_quality_problems() -> None:
 
 
 def test_image_alt_issues_passes_good_korean_sentence() -> None:
-    issues = image_alt_issues("보안 다이제스트 표지 (2026년 12월 12일): IIS 서버 공격, Pentera 취약점 등 주요 소식 요약")
+    issues = image_alt_issues(
+        "보안 다이제스트 표지 (2026년 12월 12일): IIS 서버 공격, Pentera 취약점 등 주요 소식 요약"
+    )
     assert issues == []
 
 

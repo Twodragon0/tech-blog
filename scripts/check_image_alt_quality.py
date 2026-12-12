@@ -121,7 +121,10 @@ def main(argv: list[str] | None = None) -> int:
         try:
             since_date = date.fromisoformat(args.since)
         except ValueError:
-            print(f"Invalid --since date: {args.since} (expected YYYY-MM-DD)", file=sys.stderr)
+            print(
+                f"Invalid --since date: {args.since} (expected YYYY-MM-DD)",
+                file=sys.stderr,
+            )
             return 2
 
     targets = _collect_posts(since_date)

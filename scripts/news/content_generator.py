@@ -815,7 +815,9 @@ def _build_clean_image_alt(
             context_topic = re.sub(r"\(\s*\d+\s*건\s*\)$", "", context_topic).strip(
                 " ,;:-()[]{}"
             )
-            if context_topic and not re.fullmatch(r"(?:#?\d+|#?\d+\s*건)", context_topic):
+            if context_topic and not re.fullmatch(
+                r"(?:#?\d+|#?\d+\s*건)", context_topic
+            ):
                 cleaned_topics.append(context_topic)
 
         topics_text = "와 ".join(cleaned_topics) if cleaned_topics else "핵심 보안 이슈"
