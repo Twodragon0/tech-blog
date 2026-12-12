@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, ML, 
 author: Twodragon
 comments: true
 image: /assets/images/2026-12-11-Tech_Security_Weekly_Digest_ML_Threat_Patch_AWS.svg
-image_alt: "Fortinet, Palo Alto Networks, ThreatsDay - security digest overview"
+image_alt: "보안 다이제스트 표지 (2026년 12월 11일): 제로데이와 악성코드 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 12월 11일 주간 보안 다이제스트: 제로데이·악성코드·BYOVD EDR (30건)"

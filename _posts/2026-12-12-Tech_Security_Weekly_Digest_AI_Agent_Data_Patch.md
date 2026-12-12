@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, 
 author: Twodragon
 comments: true
 image: /assets/images/2026-12-12-Tech_Security_Weekly_Digest_AI_Agent_Data_Patch.svg
-image_alt: "NemesIIS 3, Pentera Apps, GitHub, 4, 300 - security digest overview"
+image_alt: "보안 다이제스트 표지 (2026년 12월 12일): 제로데이와 BYOVD EDR 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 12월 12일 주간 보안 다이제스트: 제로데이·BYOVD EDR·패치 (30건)"

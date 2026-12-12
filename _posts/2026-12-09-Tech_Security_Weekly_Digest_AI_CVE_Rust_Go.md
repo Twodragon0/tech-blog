@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, 
 author: Twodragon
 comments: true
 image: /assets/images/2026-12-09-Tech_Security_Weekly_Digest_AI_CVE_Rust_Go.svg
-image_alt: "2026 ISO CSA STAR, 2026 5 AI, Linux, 2 2 - security digest overview"
+image_alt: "보안 다이제스트 표지 (2026년 12월 9일): 클라우드와 제로데이 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 12월 09일 주간 보안 다이제스트: 클라우드·제로데이·AI 에이전트 (27건)"

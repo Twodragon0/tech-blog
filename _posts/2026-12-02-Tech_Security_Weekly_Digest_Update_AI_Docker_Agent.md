@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Upda
 author: Twodragon
 comments: true
 image: /assets/images/2026-12-02-Tech_Security_Weekly_Digest_Update_AI_Docker_Agent.svg
-image_alt: "Docker Sandboxes, Hugging, MSSP SOC - security digest overview"
+image_alt: "보안 다이제스트 표지 (2026년 12월 2일): AI 에이전트와 패치 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 12월 02일 주간 보안 다이제스트: AI 에이전트·패치·악성코드 (30건)"
