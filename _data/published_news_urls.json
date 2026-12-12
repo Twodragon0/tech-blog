@@ -1,186 +1,6 @@
 {
-  "updated_at": "2026-12-11T15:19:27.523801+00:00",
+  "updated_at": "2026-12-12T22:12:03.972364+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html",
-      "title": "Microsoft Store App Found Delivering Vinci RAT Capable of Remote System Control",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/how-to-keep-your-security-picture.html",
-      "title": "How to Keep Your Security Picture Current When Attackers Move at AI Speed",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
-      "title": "Hackers Trojanize Official Q-Dir and DesktopOK Downloads to Deliver Remote Acces",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
-      "title": "Switzerland Confirms AI-Assisted Cyberattacks Breached Critical Infrastructure O",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html",
-      "title": "Unpatched Cacti Zero-Day Enables RCE in Just Four HTTP Requests via Guest Access",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://huggingface.co/blog/video-trainium3",
-      "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/visualize-multi-account-multi-region-network-topology-aws/",
-      "title": "AWS 멀티 계정·리전 네트워크 토폴로지 시각화하기",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/linegames-ax-game-publishing-agent-for-developer/",
-      "title": "LINE Games의 AX 여정: 개발자를 위한 게임 퍼블리싱 에이전트",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/lotte-grs-cambot-campaign-ai-agent-bedrock-strands-agents/",
-      "title": "롯데GRS의 캠페인 AI 에이전트 CamBot: Amazon Bedrock과 Strands Agents로 설계부터 운영, 모델 전환까지",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/agentcore-runtime-v2/",
-      "title": "새로운 Amazon Bedrock AgentCore Runtime(플랫폼 버전 V2) 소개 – 스냅샷 기반 cold start와 탄력 메모리",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/automating-natural-language-test-cases-amazon-bedrock-aws-device-farm/",
-      "title": "Amazon Bedrock과 AWS Device Farm을 활용한 자연어 테스트케이스 자동 실행 시스템 구축 과정",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://bitcoinmagazine.com/news/new-york-novatech-judgment-1-37-billion",
-      "title": "New York Wins $1.37 Billion Judgment Against NovaTech Crypto Ponzi Founders",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://bitcoinmagazine.com/news/spain-sepblac-freeze-crypto-accounts",
-      "title": "Spain Lets Anti-Money Laundering Unit Freeze Crypto Accounts Without a Judge",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://bitcoinmagazine.com/videos/peter-st-onge-massively-bullish-for-bitcoin-if-fed-abandons-2-inflation-target",
-      "title": "Peter St. Onge: “Massively Bullish” for Bitcoin if Fed Abandons 2% Inflation Tar",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://bitcoinmagazine.com/markets/galaxy-withdraws-bitcoin-bear",
-      "title": "Galaxy Withdraws Call That Bitcoin’s Bear Market Ended in June",
-      "published_date": "2026-11-28",
-      "expires_at": "2026-12-04T16:41:18.562843+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
-      "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html",
-      "title": "Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espion",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
-      "title": "pCloud confirms password manager hack after suspicious login alerts",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
-      "title": "New Boston Scientific data breach exposes personal, medical info",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
-      "title": "Unpatched Cacti zero-day with public PoC gives remote code execution",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/markets/bitcoin-price-below-59k-anthropic-tech-stock-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Bitcoin price drops below $59K as Anthropic joins tech stock rebound",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://bitcoinmagazine.com/news/binance-lifts-withdrawal-suspension-hack",
-      "title": "Binance Fully Lifts Withdrawal Suspension a Month After $6.3 Billion Hack",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://bitcoinmagazine.com/news/russia-vtb-bitcoin-trading-crypto-test",
-      "title": "Russia’s VTB Opens Bitcoin Trading as Central Bank Finalizes Crypto Test",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/justin-sun-calls-for-trump-family-linked-wlfi-token-to-be-delisted?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Justin Sun calls for Trump family-linked WLFI token to be delisted",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/asean3-agrees-on-initiative-to-explore-crypto-payments-cooperation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "ASEAN+3 agrees on initiative to explore crypto payments cooperation",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/binance-receives-in-principle-approval-plans-asia-hub-in-bhutan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Binance plans Asia hub in Bhutan, receives preliminary approval",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38005&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "Claude Code의 사보타주: 예비 벤치마킹",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38003&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "작별 인사: Heretic 개발 활동 종료와 저장소 아카이브",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38002&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "Rayshader 1.0: 행렬을 벗어나 공간 데이터를 바로 3D로",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38001&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "Show GN: 눈떠보니 건물주 – Expo로 1인 개발한 건물 운영 시뮬레이션 게임 (유료, iOS·Android)",
-      "published_date": "2026-11-29",
-      "expires_at": "2026-12-05T15:33:12.014837+00:00"
-    },
     {
       "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
       "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
@@ -1260,6 +1080,96 @@
       "title": "헤럴드경제의 AI 뉴스룸 혁신: AWS, SmileShark와 함께 한 73년 언론사의 AX 도전기",
       "published_date": "2026-12-12",
       "expires_at": "2026-12-18T15:19:27.523546+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+      "title": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in ",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Of",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+      "title": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Mem",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+      "title": "EVE Online data breach exposes players' real-world identities",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "title": "Decision models in GitHub Copilot",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
+      "title": "GPT-6.3 Astra in GitHub Copilot",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
+      "title": "Improvements to GitHub Copilot usage reporting",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/videos/shinobi-bitcoins-post-quantum-tripwire-design-coercive-users-must-be-free-to-choose",
+      "title": "Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free ",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "ECB considering adaptable digital euro protected by ‘cryptoagility,’ report says",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://www.coindesk.com/business/2026/12/12/a-bitcoin-miner-scoops-up-usd1-1-million-in-misplaced-btc-after-apparent-transfer-error",
+      "title": "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer ",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38869&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "수백 편의 논문이 난수로 생성한 숫자를 데이터로 보고함",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38868&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "전류가 흐르는 전력선에 착륙해 자기장으로 충전하는 드론",
+      "published_date": "2026-12-13",
+      "expires_at": "2026-12-19T22:12:03.972151+00:00"
     }
   ]
 }
