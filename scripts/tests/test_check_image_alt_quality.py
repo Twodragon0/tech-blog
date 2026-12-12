@@ -8,7 +8,11 @@ import frontmatter
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts import check_image_alt_quality as gate
-from scripts.check_image_alt_quality import _filename_date, check_posts, image_alt_issues
+from scripts.check_image_alt_quality import (
+    _filename_date,
+    check_posts,
+    image_alt_issues,
+)
 
 
 def _write_post(tmp_path: Path, filename: str, image_alt: str | None) -> Path:
