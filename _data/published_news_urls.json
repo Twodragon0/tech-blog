@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-12T22:12:03.972364+00:00",
+  "updated_at": "2026-12-13T21:36:56.160297+00:00",
   "entries": [
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
-      "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/webzio-launches-self-service-dark-web-apis-with-free-monthly-credits/",
-      "title": "Webz.io launches self-service dark web APIs with free monthly credits",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
-      "title": "College Board confirms data breach after unauthorized password changes",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
-      "title": "Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Imp",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/pots-money-ibs-exploit-drains-571m-in-usdt-on-bnb-chain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Pots Money IBS exploit drains $5.71M in USDT on BNB Chain",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/crypto-atm-kiosks-face-potential-january-deadline-in-massachusetts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Crypto ATM kiosks face potential January deadline in Massachusetts: Report",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/opinion/ai-agents-can-already-move-money-who-is-accountable-when-they-get-it-wrong?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "AI agents can already move money — who is accountable when they get it wrong?",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/musk-says-google-is-interested-in-renting-more-computing-capacity-from-spacex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Musk says Google is interested in renting more computing capacity from SpaceX",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Here’s what happened in crypto today",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://www.coindesk.com/business/2026/11/29/former-binance-boss-cz-blasts-outrageously-false-netflix-ftx-show-the-altruists",
-      "title": "Binance founder CZ blasts ‘outrageously false’ Netflix FTX show ‘The Altruists’",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38062&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "Show GN: 긴 프롬프트 대신 12개 독립 슬롯·레이어로 장면을 제어하는 AI 이미지 웹 스튜디오 SAIR",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38061&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "Google Antigravity ACP, 커스텀 에이전트 사용 시 토큰당 할당량 4배 소모",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38059&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "원하는 것은 FP64, 필요한 것은 INT8, 가진 것은 FP4/6/8",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38058&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "“엄청난 공포”: 흠잡을 데 없는 서류 기록에도 ICE에 체포된 과학자의 경험",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38056&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "Show GN: AI Manga Translator - 만화·웹툰 페이지를 말풍선 모양 그대로 번역해 주는 서비스",
-      "published_date": "2026-11-30",
-      "expires_at": "2026-12-06T15:34:47.957884+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
       "title": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API ",
@@ -1170,6 +1080,90 @@
       "title": "전류가 흐르는 전력선에 착륙해 자기장으로 충전하는 드론",
       "published_date": "2026-12-13",
       "expires_at": "2026-12-19T22:12:03.972151+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+      "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Tar",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+      "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/sports-betting-reportedly-linked-to-increases-in-us-bankruptcy-suicide?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Sports betting reportedly linked to increases in US bankruptcy, suicide",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/australian-pm-to-discuss-wave-of-cyberattacks-with-ai-chiefs-at-g-20?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Australian PM to discuss wave of cyberattacks with AI chiefs at G-20",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Here’s what happened in crypto today",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://www.coindesk.com/policy/2026/12/13/kalshi-asks-scotus-not-to-step-in-yet-state-of-crypto",
+      "title": "Kalshi asks SCOTUS not to step in yet: State of Crypto",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://www.coindesk.com/business/2026/12/13/blockchain-based-bank-n3xt-bets-on-full-reserve-banking-as-ai-threatens-to-speed-up-bank-runs",
+      "title": "Blockchain-based bank N3XT bets on full-reserve banking as AI threatens to speed",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38929&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Ptolemy - Apple Silicon용 3D 가속 Mac OS 9 및 Mac OS X 에뮬레이터",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38928&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Show HN: 보정 설정이 잠긴 IKEA 공기질 측정기, 센서의 I²C 버스에 직접 값을 써서 고치기",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38927&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "샤누엘 추측을 증명했다는 OpenAI의 주장 [PDF]",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38926&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "realloc보다 나은 방법이 있다",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=38925&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "옛 인터넷은 어떤 모습이었고 왜 더 나았을까?",
+      "published_date": "2026-12-14",
+      "expires_at": "2026-12-20T21:36:56.160081+00:00"
     }
   ]
 }
