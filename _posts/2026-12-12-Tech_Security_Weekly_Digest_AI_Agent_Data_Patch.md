@@ -5,8 +5,8 @@ date: 2026-12-12 00:18:31 +0900
 last_modified_at: 2026-12-12T00:18:31+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, Agent, Data, Bitcoin]
-excerpt: "2026년 12월 12일 수집한 30건의 보안 이슈 중 ‘해커들이 NemesIIS 공격으로 3,200대 이상의 서버가 피해를’ 소식 · ‘Pentera Apps 내부: AI 에이전트가 공격을 추론하는 방법’ 소식을 중심으로 영향 범위와 패치 우선순위를 분석합니다. 각 항목의 원문 링크를 함께 실어 1차 출처에서 바로 확인할 수 있습니다."
-description: "2026년 12월 12일 보안 뉴스 요약. The Hacker News 등 30건을 분석하고 해커들이 NemesIIS 공격으로 3, Pentera Apps 내부, GitHub 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
+excerpt: "12월 12일에 수집한 보안·기술 소식 30건을 한국어로 정리했습니다. NemesIIS 관련 보도와 GitHub 보안 사고 업데이트, Google Cloud의 AI 에이전트 아키텍처 가이드를 살펴봅니다. 각 항목에서 출처와 원문 링크를 확인하고 팀에 필요한 점검 항목을 골라 보세요."
+description: "NemesIIS 관련 보도, GitHub 보안 사고 업데이트, Google Cloud의 AI 에이전트 아키텍처 가이드 등 12월 12일 보안·기술 소식 30건과 출처를 한국어로 정리했습니다."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, Agent, Data]
 author: Twodragon
 comments: true
