@@ -205,7 +205,7 @@ open http://localhost:4000
 
 ### 로컬 빌드 시 Bundler 버전 이슈
 
-`Could not find 'bundler' (2.5.3)'` 등이 나오면:
+`Could not find 'bundler' (2.5.3)` 등이 나오면:
 
 - **Ruby 2.6**: Gemfile.lock은 Bundler 2.4.4 기준입니다. gem을 시스템이 아닌 프로젝트 안에 두려면:
   ```bash
@@ -389,7 +389,7 @@ GitHub Actions 워크플로우를 통해 새 포스트가 푸시되면 자동으
 | 포스트 검증 | 4개 | Front matter, TOC, 품질 검사 |
 | 링크 관리 | 8개 | 링크 수정, Mermaid 호환성 |
 | 이미지 관리 | 9개 | 생성, 검증, 변환 |
-| 오디오/비디오 | [online-course로 이관](scripts/AUDIO_VIDEO_MOVED.md) | TTS, 비디오 생성 |
+| 오디오/비디오 | [online-course로 이관](scripts/README.md#audiovideo-generation-moved) | TTS, 비디오 생성 |
 | 콘텐츠 개선 | 4개 | AI 기반 개선 |
 | 뉴스/뉴스레터 | 10개 | 뉴스 수집, 이메일 발송 |
 | Mermaid | 5개 | 다이어그램 관리 |

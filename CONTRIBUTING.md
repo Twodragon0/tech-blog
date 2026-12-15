@@ -12,11 +12,11 @@ Jekyll 기반 정적 사이트이며, 콘텐츠(`_posts/`)와 자동화 스크�
 
 | 유형 | 채널 | 비고 |
 | :--- | :--- | :--- |
-| 포스트 오탈자·사실 오류 정정 | [이슈](../../issues/new?template=post_correction.yml) 또는 PR | 가장 환영합니다 |
-| 깨진 링크·이미지 신고 | [버그 리포트](../../issues/new?template=bug_report.yml) | |
-| 사이트 버그 (렌더링, 다크모드, 접근성) | [버그 리포트](../../issues/new?template=bug_report.yml) | 재현 절차 필수 |
+| 포스트 오탈자·사실 오류 정정 | [이슈](https://github.com/Twodragon0/tech-blog/issues/new?template=post_correction.yml) 또는 PR | 가장 환영합니다 |
+| 깨진 링크·이미지 신고 | [버그 리포트](https://github.com/Twodragon0/tech-blog/issues/new?template=bug_report.yml) | |
+| 사이트 버그 (렌더링, 다크모드, 접근성) | [버그 리포트](https://github.com/Twodragon0/tech-blog/issues/new?template=bug_report.yml) | 재현 절차 필수 |
 | 자동화 스크립트 개선 | PR | 테스트 동반 필수 (§5) |
-| 새 포스트 주제 제안 | [토론](../../discussions) | |
+| 새 포스트 주제 제안 | [토론](https://github.com/Twodragon0/tech-blog/discussions) | |
 | **보안 취약점** | **이슈 금지.** [SECURITY.md](SECURITY.md) 절차 | 비공개 신고 |
 
 > 포스트 본문의 **논조·의견**은 저자 개인의 것입니다. 사실 관계 오류가 아닌
