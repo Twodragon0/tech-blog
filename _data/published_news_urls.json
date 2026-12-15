@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T21:36:56.160297+00:00",
+  "updated_at": "2026-12-15T01:44:12.522144+00:00",
   "entries": [
     {
       "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
@@ -1164,6 +1164,96 @@
       "title": "옛 인터넷은 어떤 모습이었고 왜 더 나았을까?",
       "published_date": "2026-12-14",
       "expires_at": "2026-12-20T21:36:56.160081+00:00"
+    },
+    {
+      "url": "https://asec.ahnlab.com/ko/97128/",
+      "title": "2026년 11월 다크웹 이슈 동향 보고서",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://asec.ahnlab.com/ko/97130/",
+      "title": "2026년 11월 다크웹 위협 행위자 동향 보고서",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://asec.ahnlab.com/ko/97129/",
+      "title": "2026년 11월 다크웹 침해사고 동향 보고서",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+      "title": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authenti",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+      "title": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedo",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://openai.com/index/norad-tracks-santa-2026",
+      "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://openai.com/index/meet-skydive",
+      "title": "Meet Skydive",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://openai.com/index/is-insurance-the-answer",
+      "title": "Is insurance the answer?",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
+      "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+      "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/",
+      "title": "Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state comm",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/networking/gke-granular-nat/",
+      "title": "GKE granular NAT: Predictable egress IPs for every namespace, with no proxy flee",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent/",
+      "title": "How Pyl.Tech automated its project delivery governance with the Gemini agent",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/media-entertainment/why-fast-wrong-answers-break-autonomous-ai-and-the-right-approach-to-fix-it/",
+      "title": "Why “fast wrong answers” break autonomous AI — and the right approach to fix it",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/",
+      "title": "AWS Ops Agent for FinOps (preview): Analyze costs across your organization in AW",
+      "published_date": "2026-12-15",
+      "expires_at": "2026-12-22T01:44:12.521920+00:00"
     }
   ]
 }
