@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-15T01:44:12.522144+00:00",
+  "updated_at": "2026-12-15T19:38:54.066500+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html",
-      "title": "Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API ",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
-      "title": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/3-winning-moves-to-grow-mssp-profits.html",
-      "title": "3 Winning Moves to Grow MSSP Profits and Keep SOC Costs Under Control",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
-      "title": "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html",
-      "title": "New Protopterus Windows Spyware Found Targeting Families of Azerbaijani Politica",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai/",
-      "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/geonemo-open-toolkit/",
-      "title": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence fr",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/genesis-mission-fusion-research/",
-      "title": "NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Di",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/",
-      "title": "Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/",
-      "title": "From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-custom-evaluation-metrics-in-adk-for-nl2sql-data-agents/",
-      "title": "Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/",
-      "title": "What’s new in AI infrastructure and orchestration in November",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/networking/govern-ai-agents-for-gke-with-agent-gateway/",
-      "title": "Govern AI agents on GKE: a deep dive into Gemini platform agent governance",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/",
-      "title": "AWS builds new paths from idea to app for developers",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/datarize-ai-studio-text2sql-to-am-digital-twin-with-bedrock-agentcore/",
-      "title": "Text-to-SQL에서 AM Digital Twin까지: Amazon Bedrock AgentCore로 확장한 Datarize AI Studi",
-      "published_date": "2026-12-02",
-      "expires_at": "2026-12-08T16:15:05.070149+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html",
       "title": "Google Fixes Android Video Decoder and IMS Flaws That Could Allow RCE Without Us",
@@ -1254,6 +1164,96 @@
       "title": "AWS Ops Agent for FinOps (preview): Analyze costs across your organization in AW",
       "published_date": "2026-12-15",
       "expires_at": "2026-12-22T01:44:12.521920+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+      "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+      "title": "Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That ",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+      "title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/security/introducing-the-landing-zone-accelerator-on-aws-universal-configuration-and-lza-compliance-workbook/",
+      "title": "Introducing the Landing Zone Accelerator on AWS Universal Configuration and LZA ",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
+      "title": "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "title": "A more helpful creative agent in Google Flow",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "title": "The judgement bubble",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "title": "How scientists really use AI, according to new data",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "title": "3 things we learned from 60 million AI interactions",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/networking/introducing-source-based-nat-rules/",
+      "title": "Introducing source-based NAT rules: Deterministic egress on one managed gateway",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/",
+      "title": "Optimizing token usage with semantic caching",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/networking/make-your-website-ai-crawler-ready-with-cloud-cdn/",
+      "title": "Is your website AI-crawler ready? How to optimize content so bots can read it",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud/",
+      "title": "Query Google Maps Platform Geospatial Analytics in BigQuery with AI agents and s",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
+      "title": "Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI",
+      "published_date": "2026-12-16",
+      "expires_at": "2026-12-22T19:38:54.066280+00:00"
     }
   ]
 }
