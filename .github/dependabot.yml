@@ -119,6 +119,10 @@ updates:
       # `pip install --dry-run diagrams 'graphviz>=0.21'`.
       - dependency-name: "graphviz"
         update-types: ["version-update:semver-minor"]
+      # qrcode is exact-pinned (==8.2): stored cover QR path data is compared
+      # byte-for-byte by check_cover_qr_urls.py. Bump it only together with
+      # a cover compatibility check / re-render, never as a routine update.
+      - dependency-name: "qrcode"
     labels:
       - "dependencies"
       - "python"
@@ -144,6 +148,9 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # qrcode is exact-pinned (==8.2); see the /scripts entry above.
+      - dependency-name: "qrcode"
     labels:
       - "dependencies"
       - "python"
