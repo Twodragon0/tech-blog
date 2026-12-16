@@ -293,7 +293,7 @@ title: Home
           {%- assign cat_posts = cat_posts | push: post -%}
         {%- endif -%}
       {%- endfor -%}
-      <a href="{{ '/categories/' | relative_url }}#{{ cat.name }}" class="category-card card">
+      <a href="{% if cat.name == 'certifications' %}{{ '/certifications/' | relative_url }}{% else %}{{ '/categories/' | relative_url }}#{{ cat.name }}{% endif %}" class="category-card card">
         <div class="category-icon {{ cat.name }}">
           {% case cat.icon %}
             {% when 'shield' %}
