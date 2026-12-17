@@ -14,21 +14,6 @@ image: /assets/images/2025-03-17-Google_Workspace_Enterprise_Security_And_Collab
 image_alt: "Google Workspace Enterprise Security and Collaboration"
 toc: true
 original_url: https://2twodragon.com/gsuite-security/
-summary_card:
-  title: "구글 엔터프라이즈 솔루션: 보안과 협업의 혁신"
-  period: "2025-03-17"
-  audience: "엔터프라이즈 IT 관리자, SaaS 보안 아키텍트, 정보보호 담당자"
-  categories:
-    - { class: "security", label: "보안" }
-    - { class: "cloud", label: "클라우드" }
-  tags:
-    - "Google-Workspace"
-    - "SaaS-Security"
-    - "Collaboration"
-  highlights:
-    - { source: "Cloud Identity 및 제로 트러스트 접근 제어", title: "2단계 인증(2SV/Passkey), SSO, Context-Aware Access(컨텍스트 인식 접근) 기반 엔드포인트 검증" }
-    - { source: "Google Drive DLP 및 데이터 분류 거버넌스", title: "민감 문서 자동 라벨링, 외부 도메인 공유 차단, 클라이언트 측 암호화(CSE) 및 IRM 적용" }
-    - { source: "Gmail 이메일 보안 및 Chrome Enterprise 브라우저 통제", title: "SPF·DKIM·DMARC 피싱 방어, Google Vault 감사 보관, 관리형 Chrome 확장 프로그램 화이트리스트" }
 ---
 
 {% include ai-summary-card.html %}

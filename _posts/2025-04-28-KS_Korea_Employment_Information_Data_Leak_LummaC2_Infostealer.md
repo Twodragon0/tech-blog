@@ -14,22 +14,6 @@ image: /assets/images/2025-04-28-KS_Korea_Employment_Information_Data_Leak_Lumma
 image_alt: "KS Korea Employment Information Data Leak via LummaC2 Infostealer"
 toc: true
 original_url: https://2twodragon.com/ks-lummac2/
-summary_card:
-  title: "KS한국고용정보 22GB 내부 데이터 유출, 다크웹 판매 중 (LummaC2 인포스틸러 경유)"
-  period: "2025-04-28"
-  audience: "위협 인텔리전스 분석가, 엔드포인트·계정 보안 담당자, 인사·개인정보 보호 관리자"
-  categories:
-    - { class: "security", label: "보안" }
-    - { class: "incident", label: "인시던트" }
-  tags:
-    - "LummaC2"
-    - "Infostealer"
-    - "Data-Breach"
-    - "Dark-Web"
-  highlights:
-    - { source: "KS한국고용정보 22GB 내부 데이터 다크웹 유출", title: "36,000명 이상 직원·지원자의 신분증·운전면허증·급여·은행 계좌 및 내부 소스코드·인증키가 Exploit Forum에 노출" }
-    - { source: "LummaC2 인포스틸러 감염에 의한 초기 침투", title: "2024년 6월 임직원 PC가 LummaC2 인포스틸러에 감염되어 관리자 포털 URL·ID·PW 및 브라우저 세션 탈취" }
-    - { source: "인포스틸러 방어 및 다크웹 크리덴셜 모니터링", title: "브라우저 비밀번호 저장 금지, 피싱 저항성 MFA, 다크웹 유출 계정 실시간 탐지 및 파일 암호화(DRM/DLP)" }
 ---
 
 {% include ai-summary-card.html %}

@@ -16,21 +16,6 @@ toc: true
 original_url: https://2twodragon.com/bitcoin-blockchain/
 redirect_from:
   - /posts/2024/11/13/Bitcoin_Blockchain_How_It_Works/
-summary_card:
-  title: "비트코인의 블록체인, 작동 원리 알아보기!"
-  period: "2024-11-13"
-  audience: "블록체인 엔지니어, 보안 아키텍트, 핀테크·디지털 자산 담당자"
-  categories:
-    - { class: "security", label: "보안" }
-    - { class: "security", label: "블록체인" }
-  tags:
-    - "Bitcoin"
-    - "Blockchain"
-    - "Cryptography"
-  highlights:
-    - { source: "블록 헤더 및 머클 루트 무결성", title: "이전 블록 해시·Merkle Root·Timestamp·Difficulty·Nonce 결합을 통한 위변조 방지 체인" }
-    - { source: "UTXO(미사용 트랜잭션 출력) 결제 모델", title: "입력(이전 트랜잭션 해시 + 개인키 서명)과 출력(사토시 수량 + 공개키 스크립트) 기반 소유권 이전" }
-    - { source: "P2P 노드·채굴 검증 네트워크", title: "풀 노드의 독립적 트랜잭션·블록 검증과 작업 증명(PoW)을 통한 탈중앙화 합의" }
 ---
 
 {% include ai-summary-card.html %}

@@ -14,22 +14,6 @@ image: /assets/images/2025-04-25-SKT_BPFDoor_And_SIM_Swapping_Threat_Analysis.pn
 image_alt: "SKT BPFDoor and SIM Swapping Threat Analysis"
 toc: true
 original_url: https://2twodragon.com/skt-hacking/
-summary_card:
-  title: "SKT BPFDoor부터 SIM 스와핑까지 – 최신 사이버 위협 완벽 분석 및 통합 대응 전략"
-  period: "2025-04-25"
-  audience: "침해사고 대응(DFIR) 전문가, 리눅스 서버·클라우드 보안 엔지니어, CISO"
-  categories:
-    - { class: "security", label: "보안" }
-    - { class: "incident", label: "인시던트" }
-  tags:
-    - "SKT"
-    - "BPFDoor"
-    - "SIM-Swapping"
-    - "Threat-Intelligence"
-  highlights:
-    - { source: "BPFDoor 리눅스 스텔스 백도어 분석", title: "포트 리스닝 없이 커널 eBPF/cBPF 패킷 필터로 매직 패킷을 감지해 방화벽과 netstat/ss를 완벽 우회" }
-    - { source: "SIM 스와핑(SIM Swapping) 공격 연쇄 위협", title: "유심 정보 탈취·복제를 통해 SMS 2단계 인증(2FA)을 무력화하고 금융·암호화폐·기업 계정 탈취" }
-    - { source: "엔터프라이즈 6단계 심층 방어 전략", title: "EDR/H-IPS 커널 BPF 감시, IPS/WAF, AWS GuardDuty, Zero Trust, FIDO2/Passkey 인증 전환 통합" }
 ---
 
 {% include ai-summary-card.html %}

@@ -14,20 +14,6 @@ image: /assets/images/2025-03-23-Security_Strategy_By_Company_Size_And_CISO_Role
 image_alt: "Security Strategy by Company Size and CISO Role"
 toc: true
 original_url: https://2twodragon.com/ciso-role-security/
-summary_card:
-  title: "회사 규모에 따른 보안 전략"
-  period: "2025-03-23"
-  audience: "CISO, 보안 기획·거버넌스 리더, 스타트업·중견기업 경영진"
-  categories:
-    - { class: "security", label: "보안" }
-  tags:
-    - "CISO"
-    - "Security-Strategy"
-    - "Governance"
-  highlights:
-    - { source: "CISO(최고정보보호책임자)의 전략적 역할", title: "단순 기술 통제를 넘어 비즈니스 리스크 관리, 이사회 소통, 컴플라이언스 및 보안 문화 내재화 주도" }
-    - { source: "4대 보안 인증(ISMS, ISMS-P, ISO 27001, SOC 2) 비교", title: "국내 법정 의무 인증(ISMS/ISMS-P)과 글로벌 B2B/SaaS 신뢰 인증(ISO 27001, SOC 2)의 목적과 적용 범위" }
-    - { source: "기업 매출·규모별 단계적 보안 로드맵", title: "초기 스타트업의 기초 가드레일부터 유니콘·대기업의 전사 거버넌스 및 다중 인증 획득 전략" }
 ---
 
 {% include ai-summary-card.html %}

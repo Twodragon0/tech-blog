@@ -14,22 +14,6 @@ image: /assets/images/2025-04-22-Amazon_Bedrock_Slack_AIOps_Chatbot_AWS_Security
 image_alt: "Amazon Bedrock Slack AIOps Chatbot"
 toc: true
 original_url: https://2twodragon.com/slack-aiops/
-summary_card:
-  title: "Amazon Bedrock으로 Slack 기반 AIOps 챗봇 만들기: AWS 보안 아키텍처 제안부터 장애 해결까지!"
-  period: "2025-04-22"
-  audience: "AIOps·SecOps 엔지니어, 클라우드 보안 아키텍트, SRE"
-  categories:
-    - { class: "devops", label: "DevOps" }
-    - { class: "cloud", label: "클라우드" }
-  tags:
-    - "AWS"
-    - "Amazon-Bedrock"
-    - "Slack"
-    - "AIOps"
-  highlights:
-    - { source: "Amazon Bedrock + Slack 기반 서버리스 AIOps 아키텍처", title: "Slack 슬래시 명령어·API Gateway·Lambda·Amazon Bedrock(Claude)을 연동한 실시간 보안·인프라 어시스턴트" }
-    - { source: "멀티 소스 보안 로그(GuardDuty·CloudTrail·SentinelOne·Zscaler·Okta) 통합 분석", title: "EventBridge·S3·CloudWatch를 통해 수집된 이기종 보안 경보를 LLM으로 실시간 요약하고 대응 조치 제안" }
-    - { source: "엔터프라이즈 챗봇 보안 가드레일", title: "Slack Signing Secret 서명 검증, Lambda IAM 최소 권한, Bedrock 프롬프트 인젝션 및 민감 로그 마스킹" }
 ---
 
 {% include ai-summary-card.html %}

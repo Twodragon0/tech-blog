@@ -14,22 +14,6 @@ image: /assets/images/2025-02-16-EKS_Cluster_Upgrade_1_32_Zero_Downtime_Strategy
 image_alt: "EKS Cluster Upgrade 1.32 Zero Downtime Strategy"
 toc: true
 original_url: https://2twodragon.com/eks-cluster-upgrade-1-32/
-summary_card:
-  title: "EKS Cluster 업그레이드와 무중단 배포를 위한 고려사항 및 전략"
-  period: "2025-02-16"
-  audience: "쿠버네티스 플랫폼 엔지니어, DevOps/SRE 팀, 클라우드 아키텍트"
-  categories:
-    - { class: "kubernetes", label: "쿠버네티스" }
-    - { class: "devops", label: "DevOps" }
-  tags:
-    - "EKS"
-    - "Kubernetes"
-    - "Upgrade"
-    - "Zero-Downtime"
-  highlights:
-    - { source: "PDB(PodDisruptionBudget) 및 노드 드레인 설계", title: "disruptionsAllowed 계산식 검증으로 단일 파드 무한 대기 방지 및 최소 가용성 보장" }
-    - { source: "4대 무중단 배포(Zero-Downtime) 전략", title: "롤링 업데이트·Readiness Probe·Blue-Green·Canary·임시 Replica 증설 조합" }
-    - { source: "IMDSv2 단계적 전환 및 호환성 검증", title: "SSRF 방어를 위한 세션 토큰 기반 IMDSv2 선택적 검증 후 강제화(Required) 전환" }
 ---
 
 {% include ai-summary-card.html %}

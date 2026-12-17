@@ -14,22 +14,6 @@ image: /assets/images/2025-03-28-Cloudflare_CloudFront_S3_CORS_And_Security_Opti
 image_alt: "Cloudflare CloudFront S3 CORS and Security Optimization"
 toc: true
 original_url: https://2twodragon.com/cloudflare-cloudfront-s3/
-summary_card:
-  title: "Cloudflare, CloudFront, S3의 통합 CORS 구성 및 보안 최적화 가이드"
-  period: "2025-03-28"
-  audience: "클라우드·CDN 엔지니어, 프론트엔드·플랫폼 아키텍트, 웹 보안 담당자"
-  categories:
-    - { class: "cloud", label: "클라우드" }
-    - { class: "security", label: "보안" }
-  tags:
-    - "Cloudflare"
-    - "CloudFront"
-    - "S3"
-    - "CORS"
-  highlights:
-    - { source: "Cloudflare → CloudFront → S3 다중 CDN 아키텍처", title: "엣지 보안(Cloudflare WAF/DDoS)과 AWS 백본 캐싱(CloudFront) 및 오리진 스토리지(S3) 결합 구조" }
-    - { source: "계층 간 CORS 헤더 유실 원인과 해결", title: "S3 CORS 규칙, CloudFront Origin Request/Response Headers 정책, Cloudflare 캐시 키 정합성 확보" }
-    - { source: "오리진 직접 우회 차단(OAC 및 보안 헤더)", title: "CloudFront Origin Access Control(OAC)로 S3 퍼블릭 노출을 차단하고 HSTS·CSP 보안 헤더 내재화" }
 ---
 
 {% include ai-summary-card.html %}

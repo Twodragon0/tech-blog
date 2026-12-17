@@ -14,22 +14,6 @@ image: /assets/images/2025-03-22-On-Premises_vs_VM_Virtualization_vs_Cloud.png
 image_alt: "On-Premises vs VM Virtualization vs Cloud"
 toc: true
 original_url: https://2twodragon.com/idc-cloud-k8s/
-summary_card:
-  title: "온프레미스 vs 가상머신 가상화 vs 클라우드"
-  period: "2025-03-22"
-  audience: "클라우드·인프라 아키텍트, 플랫폼 엔지니어, 데브옵스 입문자"
-  categories:
-    - { class: "cloud", label: "클라우드" }
-    - { class: "kubernetes", label: "쿠버네티스" }
-  tags:
-    - "On-Premises"
-    - "Virtualization"
-    - "Cloud"
-    - "Kubernetes"
-  highlights:
-    - { source: "인프라 패러다임 진화(IDC → VM → Cloud → K8s)", title: "물리 데이터센터(On-Premises)에서 하이퍼바이저 가상화(VM), 퍼블릭 클라우드, 컨테이너 오케스트레이션으로의 발전" }
-    - { source: "클라우드 서비스 모델(IaaS·CaaS·PaaS·FaaS·SaaS) 책임 분담", title: "추상화 수준에 따른 인프라 관리 주체와 보안 공동 책임 모델(Shared Responsibility Model) 비교" }
-    - { source: "온프레미스 리소스와 쿠버네티스 오브젝트 1:1 매핑", title: "물리 서버·L4 스위치·방화벽·스토리지가 K8s Node·Service/Ingress·NetworkPolicy·PV/PVC로 추상화되는 구조" }
 ---
 
 {% include ai-summary-card.html %}

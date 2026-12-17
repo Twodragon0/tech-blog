@@ -16,22 +16,6 @@ toc: true
 original_url: https://2twodragon.com/bitcoin-github/
 redirect_from:
   - /posts/2024/11/14/Bitcoin_Source_Code_Structure_Analysis/
-summary_card:
-  title: "비트코인 소스코드 구조 분석"
-  period: "2024-11-14"
-  audience: "블록체인 코어 개발자, 암호학·보안 엔지니어, C++ 시스템 아키텍트"
-  categories:
-    - { class: "security", label: "보안" }
-    - { class: "security", label: "블록체인" }
-  tags:
-    - "Bitcoin"
-    - "Blockchain"
-    - "GitHub"
-    - "Source-Code"
-  highlights:
-    - { source: "비트코인 발행 메커니즘과 반감기", title: "2,100만 BTC 총량 제한과 4년 주기 반감기(Halving)를 통한 알고리즘 기반 희소성 유지" }
-    - { source: "코어 암호학 구현(PoW·ECDSA·Merkle Tree)", title: "OpenSSL 이중 SHA-256 작업 증명, libsecp256k1 ECDSA 서명 검증, Merkle Root C++ 구현" }
-    - { source: "Bitcoin Core 소스 코드 아키텍처", title: "Bitcoin Core(consensus·crypto·wallet·rpc·net) 모듈 분리 설계와 C++ 기술 스택 분석" }
 ---
 
 {% include ai-summary-card.html %}

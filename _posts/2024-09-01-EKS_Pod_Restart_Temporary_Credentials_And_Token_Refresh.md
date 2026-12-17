@@ -14,22 +14,6 @@ image: /assets/images/2024-09-01-EKS_Pod_Restart_Temporary_Credentials_And_Token
 image_alt: "EKS Pod Restart Temporary Credentials and Token Refresh"
 toc: true
 original_url: https://2twodragon.com/pod-restart-temp-auth-iam-role/
-summary_card:
-  title: "파드 재시작 시의 임시 자격 증명과 토큰 갱신"
-  period: "2024-09-01"
-  audience: "쿠버네티스 플랫폼 엔지니어, SRE, 클라우드 보안 아키텍트"
-  categories:
-    - { class: "kubernetes", label: "쿠버네티스" }
-    - { class: "security", label: "보안" }
-  tags:
-    - "EKS"
-    - "IRSA"
-    - "STS"
-    - "IAM"
-  highlights:
-    - { source: "파드 재시작 시 자격 증명 무효화", title: "기존 파드 볼륨의 임시 토큰을 폐기하고 신규 파드 생성 시 새 STS 세션 발급" }
-    - { source: "kubelet 및 OIDC 토큰 주입 흐름", title: "ServiceAccount 검증 후 Projected Volume 경로에 신규 WebIdentity 토큰 마운트" }
-    - { source: "고가용성 환경의 토큰 캐싱·초기화 설계", title: "초기화 지연 완화 및 만료 토큰 재사용 방지를 위한 SDK 클라이언트 갱신 전략" }
 ---
 
 {% include ai-summary-card.html %}

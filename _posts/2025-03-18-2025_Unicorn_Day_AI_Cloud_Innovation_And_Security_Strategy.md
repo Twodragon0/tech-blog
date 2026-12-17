@@ -14,22 +14,6 @@ image: /assets/images/2025-03-18-2025_Unicorn_Day_AI_Cloud_Innovation_And_Securi
 image_alt: "2025 Unicorn Day AI Cloud and Security Strategy"
 toc: true
 original_url: https://2twodragon.com/2025-unicornday/
-summary_card:
-  title: "2025년 유니콘데이: AI·클라우드 혁신과 보안 전략의 미래"
-  period: "2025-03-18"
-  audience: "스타트업 CTO, 클라우드·AI 아키텍트, DevSecOps 엔지니어"
-  categories:
-    - { class: "security", label: "보안" }
-    - { class: "cloud", label: "클라우드" }
-  tags:
-    - "Conference"
-    - "AI"
-    - "Cloud"
-    - "Security-Strategy"
-  highlights:
-    - { source: "AI와 클라우드 네이티브의 융합", title: "Amazon Bedrock·SageMaker 기반 생성형 AI 도입과 서버리스·컨테이너 자동 확장 아키텍처" }
-    - { source: "유니콘 기업의 데이터·AI 파이프라인", title: "실시간 스트리밍 데이터 수집, 데이터 레이크, LLM 추론 최적화 및 FinOps 비용 효율화" }
-    - { source: "Zero Trust 및 AI 워크로드 보안 내재화", title: "데이터 프라이버시 격리, IAM 최소 권한, 자동화된 보안 컴플라이언스 점검" }
 ---
 
 {% include ai-summary-card.html %}

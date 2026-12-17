@@ -14,22 +14,6 @@ image: /assets/images/2025-03-31-AWS_Site-to-Site_VPN_EKS_Cluster_Access_Archite
 image_alt: "AWS Site-to-Site VPN EKS Cluster Access Architecture"
 toc: true
 original_url: https://2twodragon.com/aws-vpn-eks/
-summary_card:
-  title: "AWS Site-to-Site VPN 기반의 EKS 클러스터 접근을 위한 최종 아키텍처 구성도"
-  period: "2025-03-31"
-  audience: "클라우드 네트워크 아키텍트, EKS 플랫폼 엔지니어, 하이브리드 보안 담당자"
-  categories:
-    - { class: "cloud", label: "클라우드" }
-    - { class: "kubernetes", label: "쿠버네티스" }
-  tags:
-    - "AWS"
-    - "Site-to-Site-VPN"
-    - "EKS"
-    - "Networking"
-  highlights:
-    - { source: "IKEv2 기반 Site-to-Site VPN 및 Transit Gateway 허브", title: "온프레미스 방화벽(Palo Alto)과 AWS TGW 간 이중화 IPsec 터널 구성 및 정적·동적 라우팅 설계" }
-    - { source: "Route 53 Resolver Inbound Endpoint 하이브리드 DNS", title: "전용 Resolver VPC를 통해 온프레미스 DNS에서 AWS 프라이빗 호스트 존 도메인 완벽 질의" }
-    - { source: "Private EKS 및 Internal ALB 보안 접근 통제", title: "퍼블릭 노출 없이 온프레미스 Wi-Fi/사내망 대역에서만 Internal ALB 및 EKS 워크로드에 접근" }
 ---
 
 {% include ai-summary-card.html %}

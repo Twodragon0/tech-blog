@@ -14,21 +14,6 @@ image: /assets/images/2025-03-24-SentinelOne_Next_Generation_Endpoint_Security.p
 image_alt: "SentinelOne Next Generation Endpoint Security"
 toc: true
 original_url: https://2twodragon.com/sentinelone/
-summary_card:
-  title: "SentinelOne: 차세대 엔드포인트 보안을 위한 혁신적 솔루션"
-  period: "2025-03-24"
-  audience: "엔드포인트 보안(EDR/XDR) 엔지니어, SOC 분석가, 인프라 보안 관리자"
-  categories:
-    - { class: "security", label: "보안" }
-  tags:
-    - "SentinelOne"
-    - "EDR"
-    - "XDR"
-    - "Endpoint-Security"
-  highlights:
-    - { source: "AI 기반 자율형 EDR 및 Storyline 기술", title: "시그니처뿐 아니라 정적·행위 기반 AI 엔진으로 제로데이·랜섬웨어를 실시간 차단하고 공격 전체 맥락을 Storyline ID로 자동 그룹화" }
-    - { source: "Deep Visibility 헌팅 및 Remote Shell 대응", title: "프로세스·네트워크·레지스트리 전수 텔레메트리 쿼리와 VirusTotal 연동, 원격 격리 셸을 통한 즉각 포렌식" }
-    - { source: "엔터프라이즈 에이전트 운영(EA vs GA 및 자동 롤백)", title: "미션 크리티컬 서버를 위한 GA(General Availability) 버전 채택 기준과 1-Click 랜섬웨어 복원" }
 ---
 
 {% include ai-summary-card.html %}

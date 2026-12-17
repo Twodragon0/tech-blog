@@ -14,20 +14,6 @@ image: /assets/images/2025-07-29-US_AI_Action_Plan_Innovation_And_Security.png
 image_alt: "US AI Action Plan Innovation and Security"
 toc: true
 original_url: https://2twodragon.com/usa-ai-action-plan/
-summary_card:
-  title: "AI 패권 경쟁 속 미국, ‘AI 액션 플랜’ 발표: 혁신과 안보, 두 마리 토끼를 잡다"
-  period: "2025-07-29"
-  audience: "AI 보안 정책 담당자, CISO, 엔터프라이즈 AI 아키텍트"
-  categories:
-    - { class: "security", label: "보안" }
-  tags:
-    - "AI"
-    - "AI-Policy"
-    - "AI-Security"
-  highlights:
-    - { source: "미국 백악관 'AI 액션 플랜' 3대 축", title: "AI 혁신 가속화, 미국 내 AI 데이터센터·전력 인프라 확충, 국제 안보 및 AI 공급망 통제" }
-    - { source: "Secure-by-Design AI 및 고성능 반도체 수출 통제", title: "고위험·국가안보 영역 AI 도입 시 설계 단계 보안 내재화 의무화 및 첨단 AI 칩 위치 검증·수출 제한" }
-    - { source: "국내 기업 및 보안 조직의 대응 과제", title: "글로벌 AI 규제·공급망 변화에 맞춘 AI 거버넌스 수립, 모델 레드티밍, SBOM/AI-BOM 관리" }
 ---
 
 {% include ai-summary-card.html %}

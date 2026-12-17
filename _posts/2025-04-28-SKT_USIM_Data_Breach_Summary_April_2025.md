@@ -14,21 +14,6 @@ image: /assets/images/2025-04-28-SKT_USIM_Data_Breach_Summary_April_2025.png
 image_alt: "SKT USIM Data Breach Summary April 2025"
 toc: true
 original_url: https://2twodragon.com/skt-usim/
-summary_card:
-  title: "충격! SKT 대규모 유심 정보 유출 사태 총정리 (2025년 4월)"
-  period: "2025-04-28"
-  audience: "통신·인프라 보안 엔지니어, 침해사고 분석가, 모바일 보안에 관심 있는 일반 사용자"
-  categories:
-    - { class: "security", label: "보안" }
-    - { class: "incident", label: "인시던트" }
-  tags:
-    - "SKT"
-    - "USIM"
-    - "Data-Breach"
-  highlights:
-    - { source: "2025년 4월 SKT HSS 서버 침해 및 9.7GB 유심 데이터 유출", title: "가입자 인증 핵심 장비인 HSS(Home Subscriber Server)가 악성코드에 침해되어 IMSI·ICCID·유심 인증키(Ki) 등 유출" }
-    - { source: "HSS와 유심 인증키(Ki)의 기술적 중요성", title: "이동통신망에서 단말과 기지국이 상호 인증하고 세션 키를 유도하는 루트 비밀키(Ki) 유출 시 SIM 복제 위험" }
-    - { source: "사용자 및 기업 실무 대응 가이드", title: "유심 보호 서비스 가입, 물리 유심 교체/재설정, 유심 PIN 설정, 기업 인증 체계에서 SMS/휴대폰 본인인증 의존도 축소" }
 ---
 
 {% include ai-summary-card.html %}

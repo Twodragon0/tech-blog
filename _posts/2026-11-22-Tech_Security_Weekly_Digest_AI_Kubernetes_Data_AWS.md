@@ -5,7 +5,7 @@ date: 2026-11-22 15:59:28 +0900
 last_modified_at: 2026-11-22T15:59:28+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, Kubernetes, AWS]
-excerpt: "‘OpenRouter, AI 호스팅 업체 프롬프트 탈취 적발’ 소식 · ‘연구진, 인기 앱에서 조작된 파일 업로드’ 소식을 비롯한 2026년 11월 22일 보안/기술 동향 16건을 DevSecOps 시선으로 정리합니다. 영향받는 자산 식별과 SBOM 기반 의존성 패치, EDR 룰 보강 가이드를 다룹니다."
+excerpt: "2026년 11월 22일 보안·기술 동향 16건을 정리합니다. OpenRouter가 적발한 AI 호스팅 업체의 프롬프트 탈취와 인기 앱의 조작된 파일 업로드 문제를 중심으로 자산 식별, SBOM 기반 의존성 패치, EDR 룰 보강 방법을 다룹니다."
 description: "2026년 11월 22일 보안 뉴스 요약. The Hacker News, BleepingComputer 등 16건을 분석하고 OpenRouter AI 호스팅, Ghostscript, Rackspace 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, Kubernetes, AWS]
 author: Twodragon

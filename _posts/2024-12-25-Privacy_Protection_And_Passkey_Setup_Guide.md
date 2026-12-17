@@ -14,20 +14,6 @@ image: /assets/images/2024-12-25-Privacy_Protection_And_Passkey_Setup_Guide.png
 image_alt: "Privacy Protection and Passkey Setup Guide"
 toc: true
 original_url: https://2twodragon.com/passkey/
-summary_card:
-  title: "개인정보 보호 및 Passkey 설정 가이드"
-  period: "2024-12-25"
-  audience: "보안 엔지니어, IAM/인증 시스템 설계자, 개인정보 보호에 관심 있는 사용자"
-  categories:
-    - { class: "security", label: "보안" }
-  tags:
-    - "Passkey"
-    - "Privacy"
-    - "Authentication"
-  highlights:
-    - { source: "FIDO2/WebAuthn 기반 Passkey 원리", title: "비밀번호 대신 공개키 암호화와 생체 인증(Touch ID·Face ID)·PIN을 결합한 피싱 저항성 인증" }
-    - { source: "macOS Safari 및 Chrome 설정 절차", title: "iCloud 키체인 및 Google 비밀번호 관리자 연동을 통한 멀티 디바이스 Passkey 동기화" }
-    - { source: "공용 PC에서의 Passkey 보안 수칙", title: "공용 기기 로컬 Passkey 등록 금지 및 스마트폰 QR 교차 기기 인증(Cross-Device Auth) 활용" }
 ---
 
 {% include ai-summary-card.html %}

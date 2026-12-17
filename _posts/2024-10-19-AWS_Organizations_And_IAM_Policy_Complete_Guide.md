@@ -14,22 +14,6 @@ image: /assets/images/2024-10-19-AWS_Organizations_And_IAM_Policy_Complete_Guide
 image_alt: "AWS Organizations and IAM Policy Guide"
 toc: true
 original_url: https://2twodragon.com/aws-org-iam-guide/
-summary_card:
-  title: "AWS Organizations & IAM 정책 완벽 가이드"
-  period: "2024-10-19"
-  audience: "클라우드 보안 아키텍트, 멀티 계정 거버넌스 담당자, CISO 조직"
-  categories:
-    - { class: "cloud", label: "클라우드" }
-    - { class: "security", label: "보안" }
-  tags:
-    - "AWS"
-    - "Organizations"
-    - "IAM"
-    - "SCP"
-  highlights:
-    - { source: "AWS Organizations 계층 구조", title: "Root·OU(Organizational Unit)·Account 3단계 계층으로 대규모 멀티 계정 통합 관리" }
-    - { source: "SCP(Service Control Policy) 가드레일", title: "조직 및 OU 단위의 최대 허용 권한 한계를 설정해 하위 계정의 보안 일탈 원천 차단" }
-    - { source: "IAM 4대 정책 유형 조합 아키텍처", title: "아이덴티티 기반·리소스 기반·SCP·권한 경계(Permissions Boundary) 교차 평가 모델" }
 ---
 
 {% include ai-summary-card.html %}

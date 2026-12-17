@@ -14,22 +14,6 @@ image: /assets/images/2025-03-13-GitHub_Features_And_DevSecOps_Guide.png
 image_alt: "GitHub Features and DevSecOps Guide"
 toc: true
 original_url: https://2twodragon.com/github-devsecops/
-summary_card:
-  title: "GitHub의 전반적인 기능과 DevSecOps 가이드"
-  period: "2025-03-13"
-  audience: "DevSecOps 엔지니어, 소프트웨어 개발자, 플랫폼 보안 아키텍트"
-  categories:
-    - { class: "devsecops", label: "DevSecOps" }
-    - { class: "security", label: "보안" }
-  tags:
-    - "GitHub"
-    - "DevSecOps"
-    - "GitHub-Actions"
-    - "GHAS"
-  highlights:
-    - { source: "GitHub 코어 협업 및 버전 관리", title: "브랜치 보호 규칙, Pull Request 코드 리뷰, GitHub Projects 기반 소프트웨어 개발 수명주기 관리" }
-    - { source: "GitHub Actions 기반 CI/CD 보안 파이프라인", title: "빌드·테스트·컨테이너 이미지 스캔·배포 자동화 및 OIDC 기반 클라우드 무키(Keyless) 연동" }
-    - { source: "GitHub Advanced Security(GHAS) 내재화", title: "CodeQL 정적 분석(SAST), Dependabot 공급망 취약점 패치, Secret Scanning Push Protection 통합" }
 ---
 
 {% include ai-summary-card.html %}

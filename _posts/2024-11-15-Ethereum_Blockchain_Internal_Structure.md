@@ -16,21 +16,6 @@ toc: true
 original_url: https://2twodragon.com/eth-network/
 redirect_from:
   - /posts/2024/11/15/Ethereum_Blockchain_Internal_Structure/
-summary_card:
-  title: "이더리움 블록체인 내부 구조 이해하기"
-  period: "2024-11-15"
-  audience: "Web3·스마트 계약 개발자, 블록체인 보안 감사자, 플랫폼 아키텍트"
-  categories:
-    - { class: "security", label: "보안" }
-    - { class: "security", label: "블록체인" }
-  tags:
-    - "Ethereum"
-    - "Blockchain"
-    - "EVM"
-  highlights:
-    - { source: "이더리움 3대 머클 패트리샤 트라이 루트", title: "블록 헤더 내 State Root·Transaction Root·Receipt Root를 통한 글로벌 계정 및 컨트랙트 상태 검증" }
-    - { source: "가스(Gas) 메커니즘과 튜링 완전 스마트 계약", title: "Gas Price·Gas Limit으로 무한 루프 DoS를 방지하며 EVM 위에서 스마트 계약 자동 실행" }
-    - { source: "지분 증명(PoS) Validator 합의 아키텍처", title: "ETH 스테이킹 기반 Validator 블록 제안·검증 및 P2P 분산 원장 동기화" }
 ---
 
 {% include ai-summary-card.html %}

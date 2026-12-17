@@ -16,22 +16,6 @@ toc: true
 original_url: https://2twodragon.com/datadog-cloudsiem/
 redirect_from:
   - /posts/2025/03/14/Datadog_Features_DevSecOps_Cloud_SIEM_APM/
-summary_card:
-  title: "Datadog 기능 완벽 정리 (DevSecOps,Cloud SIEM, APM)"
-  period: "2025-03-14"
-  audience: "SRE, DevSecOps 엔지니어, 보안 관제(SOC) 및 클라우드 운영팀"
-  categories:
-    - { class: "devsecops", label: "DevSecOps" }
-    - { class: "security", label: "보안" }
-  tags:
-    - "Datadog"
-    - "Cloud-SIEM"
-    - "APM"
-    - "Observability"
-  highlights:
-    - { source: "통합 풀스택 옵저버빌리티(APM·인프라·로그)", title: "분산 트레이싱(APM), 인프라 메트릭, 로그 상관 분석을 단일 플랫폼으로 통합" }
-    - { source: "Datadog Cloud SIEM & CSM 보안 내재화", title: "실시간 로그 기반 위협 탐지 규칙(Detection Rules)과 클라우드 보안 형상 관리(CSPM) 결합" }
-    - { source: "GitHub Actions 및 DevSecOps 파이프라인 통합", title: "CI/CD 파이프라인 가시성 확보 및 배포 직후 에러율·보안 이벤트 자동 상관 분석" }
 ---
 
 {% include ai-summary-card.html %}

@@ -5,7 +5,7 @@ date: 2024-10-05 07:08:00 +0900
 last_modified_at: 2024-10-05T10:08:00+09:00
 categories: [cloud, security]
 tags: [AWS, EC2, S3, IAM, EKS, GuardDuty]
-excerpt: "클라우드를 처음 접할 때 꼭 알아야 할 AWS 핵심 서비스들! 한눈에 정리해볼게요. AWS의 다양한 서비스를 통해 더 나은 클라우드 경험을 시작해보세요! 여러분의 선택은?"
+excerpt: "클라우드를 처음 접할 때 꼭 알아야 할 AWS 핵심 서비스들! 한눈에 정리해볼게요. AWS의 다양한 서비스를 통해 더 나은 클라우드 경험을 시작해보세요!"
 description: "클라우드를 처음 접할 때 꼭 알아야 할 AWS 핵심 서비스들! 한눈에 정리해볼게요. AWS의 다양한 서비스를 통해 더 나은 클라우드 경험을 시작해보세요! 여러분의 선택은?"
 keywords: [AWS, EC2, S3, IAM, EKS, GuardDuty]
 author: Twodragon
@@ -16,24 +16,6 @@ toc: true
 original_url: https://2twodragon.com/aws-services/
 redirect_from:
   - /posts/2024/10/05/AWS_Core_Services_EC2_S3_IAM_EKS_RDS_CloudTrail_GuardDuty/
-summary_card:
-  title: "AWS 핵심 서비스 아키텍처 가이드: 컴퓨팅(EC2·EKS·Lambda), 스토리지(S3·RDS), 보안(IAM·CloudTrail·GuardDuty)"
-  period: "2024-10-05"
-  audience: "AWS 입문 엔지니어, 클라우드 아키텍트, 보안 운영 담당자"
-  categories:
-    - { class: "cloud", label: "클라우드" }
-    - { class: "security", label: "보안" }
-  tags:
-    - "AWS"
-    - "EC2"
-    - "S3"
-    - "IAM"
-    - "EKS"
-    - "GuardDuty"
-  highlights:
-    - { source: "컴퓨팅 & 컨테이너 계층", title: "EC2 가상 서버, EKS 관리형 쿠버네티스, Lambda 서버리스 기반 유연한 워크로드 실행" }
-    - { source: "스토리지 & 데이터베이스 계층", title: "S3 객체 스토리지(11 Nines 내구성)와 RDS 관리형 관계형 DB를 통한 데이터 영속성 확보" }
-    - { source: "보안·감사·위협 탐지 계층", title: "IAM 최소 권한 제어, CloudTrail API 감사 로깅, GuardDuty 지능형 위협 탐지 통합" }
 ---
 
 {% include ai-summary-card.html %}

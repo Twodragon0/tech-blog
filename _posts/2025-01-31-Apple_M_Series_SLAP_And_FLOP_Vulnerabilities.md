@@ -14,21 +14,6 @@ image: /assets/images/2025-01-31-Apple_M_Series_SLAP_And_FLOP_Vulnerabilities.pn
 image_alt: "Apple M Series SLAP and FLOP Vulnerabilities"
 toc: true
 original_url: https://2twodragon.com/apple-slap-flop/
-summary_card:
-  title: "중요 보안 업데이트: 애플 M-시리즈 칩의 SLAP & FLOP 취약점"
-  period: "2025-01-31"
-  audience: "모바일·macOS 보안 엔지니어, 브라우저 보안 연구원, 엔터프라이즈 MDM 관리자"
-  categories:
-    - { class: "security", label: "보안" }
-  tags:
-    - "Apple"
-    - "Side-Channel"
-    - "SLAP"
-    - "FLOP"
-  highlights:
-    - { source: "Apple Silicon 추측 실행 취약점 SLAP & FLOP", title: "M2/A15 이후 LAP(로드 주소 예측기)를 악용한 SLAP과 M3/A17 이후 LVP(로드 값 예측기)를 악용한 FLOP 분석" }
-    - { source: "브라우저 샌드박스 우회 및 교차 출처 데이터 유출", title: "Safari·Chrome에서 악성 JavaScript/WebAssembly를 통해 타 탭의 이메일·신용카드·인증 데이터 탈취 위험" }
-    - { source: "엔터프라이즈 macOS/iOS 보호 및 MDM 패치 전략", title: "OS·브라우저 최신 보안 업데이트 강제화 및 사이트 격리(Site Isolation)·콘텐츠 차단 정책 적용" }
 ---
 
 {% include ai-summary-card.html %}

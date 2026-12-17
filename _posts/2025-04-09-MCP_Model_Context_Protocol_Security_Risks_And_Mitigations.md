@@ -14,21 +14,6 @@ image: /assets/images/2025-04-09-MCP_Model_Context_Protocol_Security_Risks_And_M
 image_alt: "MCP Model Context Protocol Security Risks and Mitigations"
 toc: true
 original_url: https://2twodragon.com/mcp-security/
-summary_card:
-  title: "MCP(Model Context Protocol) 보안 리스크와 대응 방안 총정리"
-  period: "2025-04-09"
-  audience: "AI 보안 엔지니어, LLM 에이전트 개발자, DevSecOps 아키텍트"
-  categories:
-    - { class: "security", label: "보안" }
-  tags:
-    - "MCP"
-    - "AI"
-    - "LLM"
-    - "AI-Security"
-  highlights:
-    - { source: "MCP(Model Context Protocol) 아키텍처와 공격 표면", title: "LLM 호스트(Cursor, Claude Desktop)가 로컬·원격 MCP 서버를 통해 DB, GitHub, 파일시스템을 직접 조작할 때 발생하는 보안 경계" }
-    - { source: "핵심 위협: Tool Poisoning, Rug Pull, 과도한 토큰 권한", title: "도구 설명문 내 숨겨진 프롬프트 인젝션, 악성 MCP 서버 업데이트, 평문 API 키 및 무제한 DB 쿼리 실행 위험" }
-    - { source: "엔터프라이즈 MCP 보안 가드레일", title: "컨테이너 샌드박싱, 읽기 전용 최소 권한 토큰, Human-in-the-Loop 승인, 중앙 MCP 게이트웨이·감사 로깅" }
 ---
 
 {% include ai-summary-card.html %}

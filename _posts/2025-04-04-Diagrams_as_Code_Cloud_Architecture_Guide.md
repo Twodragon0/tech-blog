@@ -14,22 +14,6 @@ image: /assets/images/2025-04-04-Diagrams_as_Code_Cloud_Architecture_Guide.png
 image_alt: "Diagrams as Code Cloud Architecture Guide"
 toc: true
 original_url: https://2twodragon.com/diagrams-as-code/
-summary_card:
-  title: "코드로 그리는 클라우드 아키텍처: Diagrams 활용 가이드"
-  period: "2025-04-04"
-  audience: "클라우드 아키텍트, DevOps 엔지니어, 테크니컬 라이터"
-  categories:
-    - { class: "devops", label: "DevOps" }
-    - { class: "cloud", label: "클라우드" }
-  tags:
-    - "Diagrams"
-    - "Python"
-    - "Architecture"
-    - "Diagrams-as-Code"
-  highlights:
-    - { source: "Python Diagrams 기반 Diagrams as Code(DaC)", title: "GUI 드래그앤드롭 대신 Python 코드로 AWS·Azure·GCP·K8s·온프레미스 아키텍처 다이어그램 자동 생성" }
-    - { source: "가상환경·Graphviz·한글 폰트 및 Jupyter 통합", title: "venv 격리 설치, Graphviz 렌더링 엔진, 나눔폰트 한글 깨짐 해결 및 Jupyter 실시간 미리보기" }
-    - { source: "AWS EKS 하이브리드 VPN 아키텍처 모듈형 코드", title: "On-premises(Palo Alto·CoreDNS)와 AWS(Site-to-Site VPN·TGW·EKS·Resolver) 클러스터 및 엣지 시각화" }
 ---
 
 {% include ai-summary-card.html %}

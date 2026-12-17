@@ -16,22 +16,6 @@ toc: true
 original_url: https://2twodragon.com/aws-iam-and-irsa-basic/
 redirect_from:
   - /posts/2024/08/30/AWS_IAM_And_IRSA_Basics/
-summary_card:
-  title: "AWS IAM과 IRSA 이해하기"
-  period: "2024-08-30"
-  audience: "클라우드 보안 엔지니어, EKS 플랫폼 운영자, DevSecOps 아키텍트"
-  categories:
-    - { class: "cloud", label: "클라우드" }
-    - { class: "security", label: "보안" }
-  tags:
-    - "AWS"
-    - "IAM"
-    - "IRSA"
-    - "EKS"
-  highlights:
-    - { source: "AWS IAM 권한 모델", title: "주체(Who)·리소스(What)·액션(Action) 3요소 기반 최소 권한 정책 설계" }
-    - { source: "EKS IRSA 아키텍처", title: "Kubernetes ServiceAccount와 AWS IAM Role을 OIDC로 연동해 정적 Access Key 제거" }
-    - { source: "STS 임시 자격 증명 로테이션", title: "kubelet이 Projected ServiceAccount 토큰을 주기적으로 갱신하여 파드에 자동 주입" }
 ---
 
 {% include ai-summary-card.html %}

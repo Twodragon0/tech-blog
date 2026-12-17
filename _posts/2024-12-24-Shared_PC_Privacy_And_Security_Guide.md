@@ -14,20 +14,6 @@ image: /assets/images/2024-12-24-Shared_PC_Privacy_And_Security_Guide.png
 image_alt: "Shared PC Privacy and Security Guide"
 toc: true
 original_url: https://2twodragon.com/shared-pc-sec/
-summary_card:
-  title: "공용 PC 사용 후 개인정보 보호 및 보안 가이드"
-  period: "2024-12-24"
-  audience: "일반 사용자, 원격·출장 근무자, 기업 엔드포인트 보안 담당자"
-  categories:
-    - { class: "security", label: "보안" }
-  tags:
-    - "Privacy"
-    - "Public-PC"
-    - "Browser-Security"
-  highlights:
-    - { source: "공인·공동인증서 완전 삭제", title: "NPKI 폴더 및 .pfx·.p12·.der·.key 인증서 파일과 브라우저 인증서 저장소 일괄 제거" }
-    - { source: "브라우저 세션·쿠키·자격 증명 정리", title: "Chrome·Safari·Firefox·Edge의 방문 기록, 세션 쿠키, 자동 완성 비밀번호 완전 삭제" }
-    - { source: "시크릿 모드 및 2단계 인증(2FA) 예방 수칙", title: "공용 PC 이용 시 시크릿 창 사용, 자동 로그인 금지, 화면 잠금(Win+L / Ctrl+Cmd+Q) 생활화" }
 ---
 
 {% include ai-summary-card.html %}

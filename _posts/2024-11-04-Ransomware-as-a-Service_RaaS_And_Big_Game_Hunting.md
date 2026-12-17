@@ -16,20 +16,6 @@ toc: true
 original_url: https://2twodragon.com/raas-threat/
 redirect_from:
   - /posts/2024/11/04/Ransomware-as-a-Service_RaaS_And_Big_Game_Hunting/
-summary_card:
-  title: "Ransomware-as-a-Service (RaaS) & 대형 게임 사냥"
-  period: "2024-11-04"
-  audience: "위협 인텔리전스 분석가, SOC/CERT 운영팀, CISO 및 보안 관리자"
-  categories:
-    - { class: "security", label: "보안" }
-  tags:
-    - "Ransomware"
-    - "RaaS"
-    - "Threat-Intelligence"
-  highlights:
-    - { source: "RaaS(서비스형 랜섬웨어) 생태계 확산", title: "낮은 진입 장벽과 최대 80% 수익 배분 모델로 비숙련 공격자의 정교한 공격 가속화" }
-    - { source: "빅 게임 헌팅(Big Game Hunting) 타겟팅", title: "재무 능력·운영 중단 민감도·규제 리스크가 높은 대기업 및 핵심 인프라 집중 겨냥" }
-    - { source: "다중 협박(Double/Triple Extortion) 및 방어 전략", title: "데이터 암호화·유출 협박·DDoS 결합 공격에 맞선 AD 보호, EDR, 오프라인 백업 체계" }
 ---
 
 {% include ai-summary-card.html %}

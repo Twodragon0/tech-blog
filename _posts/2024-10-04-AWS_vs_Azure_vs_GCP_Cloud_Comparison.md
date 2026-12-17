@@ -14,21 +14,6 @@ image: /assets/images/2024-10-04-AWS_vs_Azure_vs_GCP_Cloud_Comparison.jpg
 image_alt: "AWS vs Azure vs GCP Cloud Comparison"
 toc: true
 original_url: https://2twodragon.com/aws-azure-gcp/
-summary_card:
-  title: "AWS vs Azure vs GCP: 궁극의 클라우드 대결!"
-  period: "2024-10-04"
-  audience: "클라우드 아키텍트, CTO 및 IT 의사결정자, 멀티클라우드 엔지니어"
-  categories:
-    - { class: "cloud", label: "클라우드" }
-  tags:
-    - "AWS"
-    - "Azure"
-    - "GCP"
-    - "Cloud"
-  highlights:
-    - { source: "AWS 글로벌 인프라 및 성숙도", title: "200개 이상의 폭넓은 매니지드 서비스와 가장 넓은 글로벌 리전 커버리지 제공" }
-    - { source: "Microsoft Azure 하이브리드·엔터프라이즈 강점", title: "Entra ID·Office 365 연동 및 Azure Arc·하이브리드 혜택 기반 온프레미스 통합" }
-    - { source: "Google Cloud(GCP) 데이터·AI·쿠버네티스 특화", title: "BigQuery·Vertex AI·GKE 중심의 클라우드 네이티브 및 데이터 분석 경쟁력" }
 ---
 
 {% include ai-summary-card.html %}

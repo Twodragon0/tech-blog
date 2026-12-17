@@ -16,21 +16,6 @@ toc: true
 original_url: https://2twodragon.com/ai-cyberattack/
 redirect_from:
   - /posts/2025/01/15/AI_Based_Security_Threats_And_Response_Strategies/
-summary_card:
-  title: "AI 기반 보안 위협과 해결 방안 – 통합 사례 및 대응 전략"
-  period: "2025-01-15"
-  audience: "웹 서비스 보안 엔지니어, 클라우드 인프라 운영자, e커머스 플랫폼 아키텍트"
-  categories:
-    - { class: "security", label: "보안" }
-  tags:
-    - "AI"
-    - "Threat-Intelligence"
-    - "Deepfake"
-    - "Phishing"
-  highlights:
-    - { source: "AI 크롤러·스크래핑 봇 실존 피해 사례", title: "Triplegangers·DigitalSense·GreenMarket 사례에서 수백 개 분산 IP 대량 요청으로 서비스 장애 및 AWS 비용 급증" }
-    - { source: "전통적 방어 체계의 한계", title: "정적 IP 차단과 단순 Rate Limit을 우회하는 분산 AI 봇 및 핵심 비즈니스 데이터(가격·재고·3D 자산) 유출" }
-    - { source: "다계층 AI 봇 방어 아키텍처", title: "robots.txt 거버넌스, Cloudflare/WAF 봇 매니지먼트, ML 기반 이상 트래픽 탐지 및 동적 차단 결합" }
 ---
 
 {% include ai-summary-card.html %}

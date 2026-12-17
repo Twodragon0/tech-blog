@@ -14,21 +14,6 @@ image: /assets/images/2025-02-22-QR_Code_Scan_And_Signal_Security.jpg
 image_alt: "QR Code Scan and Signal Security"
 toc: true
 original_url: https://2twodragon.com/qr-code-scan-signal/
-summary_card:
-  title: "QR 코드 스캔 & Signal 보안 – 안전하게 이용하세요!"
-  period: "2025-02-22"
-  audience: "보안 분석가, 고위험군(군·외교·언론·임원) 보안 담당자, 일반 메신저 사용자"
-  categories:
-    - { class: "security", label: "보안" }
-  tags:
-    - "QR-Code"
-    - "Signal"
-    - "Phishing"
-    - "Messenger"
-  highlights:
-    - { source: "큐싱(Quishing, QR 코드 피싱) 위협과 예방 수칙", title: "악성 URL 리디렉션·피싱 페이지·악성 앱 설치를 유도하는 변조 QR 코드 식별 및 검증" }
-    - { source: "Signal '연결된 기기(Linked Devices)' 악용 공격", title: "가짜 그룹 초대·보안 경고 QR 스캔을 유도해 피해자 계정을 공격자 기기에 몰래 동기화" }
-    - { source: "러시아 APT 그룹(UNC5792·UNC4221) 전술 분석", title: "그룹 초대 URI 변조 및 군사용 앱(Kropyva) 위장 피싱 키트를 통한 실시간 메시지 감청 대응" }
 ---
 
 {% include ai-summary-card.html %}

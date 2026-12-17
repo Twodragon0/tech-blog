@@ -16,22 +16,6 @@ toc: true
 original_url: https://2twodragon.com/aws-isms-p/
 redirect_from:
   - /posts/2024/11/02/AWS_Cloud_Security_Checklist_And_ISMS-P_Compliance_Guide/
-summary_card:
-  title: "AWS 클라우드 보안 체크리스트 & ISMS-P 컴플라이언스 가이드"
-  period: "2024-11-02"
-  audience: "정보보호 담당자, ISMS-P 인증 심사 준비 조직, 클라우드 보안 엔지니어"
-  categories:
-    - { class: "security", label: "보안" }
-    - { class: "cloud", label: "클라우드" }
-  tags:
-    - "AWS"
-    - "ISMS-P"
-    - "Compliance"
-    - "Checklist"
-  highlights:
-    - { source: "계정·권한 및 접근 통제 (ISMS-P 2.5~2.6)", title: "IAM 역할 기반 최소 권한, 전 계정 MFA 강제, 원격 접근 및 특수 권한 통제" }
-    - { source: "네트워크 및 암호화 보호 대책 (ISMS-P 2.6~2.7)", title: "VPC·Security Group·NACL·WAF 계층 방어 및 KMS 기반 저장·전송 데이터 암호화" }
-    - { source: "로깅·모니터링 및 개인정보 생명주기 (ISMS-P 2.9~3.4)", title: "CloudTrail·CloudWatch 장기 보관 및 S3·RDS 내 개인정보 암호화·안전 파기" }
 ---
 
 {% include ai-summary-card.html %}

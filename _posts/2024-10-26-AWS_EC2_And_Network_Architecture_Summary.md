@@ -16,21 +16,6 @@ toc: true
 original_url: https://2twodragon.com/aws-ec2-network-abstract/
 redirect_from:
   - /posts/2024/10/26/AWS_EC2_And_Network_Architecture_Summary/
-summary_card:
-  title: "AWS 클라우드 핵심 요약: 알아두면 쓸모 있는 EC2와 네트워크 아키텍처 이야기"
-  period: "2024-10-26"
-  audience: "클라우드 네트워크 아키텍트, 인프라 엔지니어, SRE"
-  categories:
-    - { class: "cloud", label: "클라우드" }
-  tags:
-    - "AWS"
-    - "EC2"
-    - "VPC"
-    - "Networking"
-  highlights:
-    - { source: "EC2 워크로드 최적화 및 보호", title: "Compute Optimizer·Auto Scaling·스팟 인스턴스 결합 및 DLM 기반 EBS 스냅샷 자동화" }
-    - { source: "VPC 다계층 네트워크 보안", title: "퍼블릭/프라이빗 서브넷 분리, NAT 게이트웨이, Network Firewall, VPC Flow Logs 통합" }
-    - { source: "기업 규모별(소·중·대) 참조 아키텍처", title: "단일 VPC부터 Transit Gateway·Direct Connect·EKS 기반 엔터프라이즈 토폴로지까지 단계별 설계" }
 ---
 
 {% include ai-summary-card.html %}

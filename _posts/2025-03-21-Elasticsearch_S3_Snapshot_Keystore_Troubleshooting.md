@@ -14,22 +14,6 @@ image: /assets/images/2025-03-21-Elasticsearch_S3_Snapshot_Keystore_Troubleshoot
 image_alt: "Elasticsearch S3 Snapshot Keystore Troubleshooting"
 toc: true
 original_url: https://2twodragon.com/elasticsearch-s3-keystore/
-summary_card:
-  title: "Elasticsearch S3 스냅샷 문제 해결하기: Keystore 정리와 노드 간 통신 점검"
-  period: "2025-03-21"
-  audience: "데이터 플랫폼 엔지니어, SRE, 클라우드 인프라 운영자"
-  categories:
-    - { class: "devops", label: "DevOps" }
-    - { class: "cloud", label: "클라우드" }
-  tags:
-    - "Elasticsearch"
-    - "S3"
-    - "Snapshot"
-    - "Keystore"
-  highlights:
-    - { source: "Elasticsearch S3 스냅샷 인증 실패 원인 분석", title: "전체 마스터·데이터 노드 간 elasticsearch.keystore 설정 불일치 및 캐시된 구 자격 증명 문제" }
-    - { source: "노드 간 네트워크(9200/9300) 및 S3 엔드포인트 점검", title: "클러스터 내부 Transport 통신(9300/TCP) 및 S3 VPC 엔드포인트 라우팅 무결성 검증" }
-    - { source: "무중단 Keystore 정리 및 리포지토리 재등록 절차", title: "불필요 키 제거, reload_secure_settings API 호출, 스냅샷 리포지토리 재연결 실무 가이드" }
 ---
 
 {% include ai-summary-card.html %}
