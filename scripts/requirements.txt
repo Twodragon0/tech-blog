@@ -60,7 +60,8 @@ google-generativeai>=0.8.6
 
 # SVG 처리 (선택적)
 cairosvg>=2.9.1,<3.0
-qrcode>=8.0.0
+# Exact pin, see requirements-ci.txt (generate-images.yml renders covers with this).
+qrcode==8.2
 
 # AWS 아키텍처 다이어그램 생성
 diagrams>=0.25.1
