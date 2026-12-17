@@ -82,7 +82,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update -qq && sudo apt-get install -y libxml2-utils
-          pip install -q pyyaml frontmatter qrcode 2>/dev/null || true
+          pip install -q pyyaml frontmatter "qrcode==8.2" 2>/dev/null || true
 
       - name: Validate SVG XML well-formedness
         run: |
