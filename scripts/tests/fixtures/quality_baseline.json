@@ -120,7 +120,7 @@
     }
   },
   "2024-11-13-Bitcoin_Blockchain_How_It_Works.md": {
-    "total": 97,
+    "total": 96,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -131,7 +131,7 @@
       "tables": 10,
       "code_blocks": 10,
       "cross_refs": 5,
-      "length": 2
+      "length": 1
     }
   },
   "2024-11-14-Bitcoin_Source_Code_Structure_Analysis.md": {
@@ -150,7 +150,7 @@
     }
   },
   "2024-11-15-Ethereum_Blockchain_Internal_Structure.md": {
-    "total": 97,
+    "total": 96,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -161,7 +161,7 @@
       "tables": 10,
       "code_blocks": 10,
       "cross_refs": 5,
-      "length": 2
+      "length": 1
     }
   },
   "2024-12-24-Shared_PC_Privacy_And_Security_Guide.md": {
@@ -225,7 +225,7 @@
     }
   },
   "2025-01-31-Apple_M_Series_SLAP_And_FLOP_Vulnerabilities.md": {
-    "total": 97,
+    "total": 96,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -236,7 +236,7 @@
       "tables": 10,
       "code_blocks": 10,
       "cross_refs": 5,
-      "length": 2
+      "length": 1
     }
   },
   "2025-02-16-EKS_Cluster_Upgrade_1_32_Zero_Downtime_Strategy.md": {
@@ -300,7 +300,7 @@
     }
   },
   "2025-03-17-Google_Workspace_Enterprise_Security_And_Collaboration.md": {
-    "total": 97,
+    "total": 96,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -311,7 +311,7 @@
       "tables": 10,
       "code_blocks": 10,
       "cross_refs": 5,
-      "length": 2
+      "length": 1
     }
   },
   "2025-03-18-2025_Unicorn_Day_AI_Cloud_Innovation_And_Security_Strategy.md": {
@@ -465,7 +465,7 @@
     }
   },
   "2025-04-22-Amazon_Bedrock_Slack_AIOps_Chatbot_AWS_Security_Architecture.md": {
-    "total": 97,
+    "total": 96,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -476,25 +476,10 @@
       "tables": 10,
       "code_blocks": 8,
       "cross_refs": 5,
-      "length": 4
-    }
-  },
-  "2025-04-25-SKT_BPFDoor_And_SIM_Swapping_Threat_Analysis.md": {
-    "total": 98,
-    "scores": {
-      "front_matter": 15,
-      "ai_summary": 10,
-      "executive_summary": 10,
-      "risk_scorecard": 10,
-      "sections": 15,
-      "checklists": 10,
-      "tables": 10,
-      "code_blocks": 10,
-      "cross_refs": 5,
       "length": 3
     }
   },
-  "2025-04-28-KS_Korea_Employment_Information_Data_Leak_LummaC2_Infostealer.md": {
+  "2025-04-25-SKT_BPFDoor_And_SIM_Swapping_Threat_Analysis.md": {
     "total": 97,
     "scores": {
       "front_matter": 15,
@@ -509,8 +494,8 @@
       "length": 2
     }
   },
-  "2025-04-28-SKT_USIM_Data_Breach_Summary_April_2025.md": {
-    "total": 97,
+  "2025-04-28-KS_Korea_Employment_Information_Data_Leak_LummaC2_Infostealer.md": {
+    "total": 96,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -521,7 +506,22 @@
       "tables": 10,
       "code_blocks": 10,
       "cross_refs": 5,
-      "length": 2
+      "length": 1
+    }
+  },
+  "2025-04-28-SKT_USIM_Data_Breach_Summary_April_2025.md": {
+    "total": 96,
+    "scores": {
+      "front_matter": 15,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
+      "code_blocks": 10,
+      "cross_refs": 5,
+      "length": 1
     }
   },
   "2025-04-29-SKT_Security_Issue_Complete_Response_Guide_IMEI_Check_USIMeSIM_Replace_And_MFA_Importance.md": {
