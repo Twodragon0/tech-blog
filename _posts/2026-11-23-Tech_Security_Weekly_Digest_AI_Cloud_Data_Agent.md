@@ -5,8 +5,8 @@ date: 2026-11-23 16:49:51 +0900
 last_modified_at: 2026-11-23T16:49:51+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, Cloud, Agent, AWS]
-excerpt: "2026년 11월 23일 공개된 17건의 위협·취약점 가운데 ‘BYOVD를 통한 국내 보안 제품 무력화 시도: 정상 AI 도구로’ 소식 · ‘CISA, 심각한 Cisco RCE 취약점이 공격에 적극 악용되고’ 소식이 즉각 대응 우선순위에 올랐습니다. 영향받는 자산 식별과 SBOM 기반 의존성 패치, EDR 룰 보강 가이드를 다룹니다."
-description: "2026년 11월 23일 보안 뉴스 요약. 안랩 ASEC 블로그, BleepingComputer 등 17건을 분석하고 BYOVD를 통한 국내 보안 제품 무력화 시도, CISA, 심각한 Cisco RCE 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
+excerpt: "2026년 11월 23일 공개된 17건의 위협·취약점 가운데 ‘BYOVD를 통한 국내 보안 제품 무력화 시도’ 소식 · ‘CISA, 심각한 Cisco RCE 취약점 악용 경고’ 소식이 즉각 대응 우선순위에 올랐습니다. 영향받는 자산 식별과 SBOM 기반 의존성 패치, EDR 룰 보강 가이드를 다룹니다."
+description: "2026년 11월 23일 보안 뉴스 요약. 안랩 ASEC 블로그, BleepingComputer 등 17건을 분석하고 BYOVD 기반 보안 제품 무력화 시도, CISA Cisco RCE 경고, GL.iNet 라우터·KVM 감염 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, Cloud, Agent]
 author: Twodragon
 comments: true
@@ -31,7 +31,7 @@ summary_card:
     - { source: "안랩 ASEC 블로그", title: "BYOVD를 통한 국내 보안 제품 무력화 시도: 정상 AI 도구로 위장한 악성코드 유포 주의" }
     - { source: "BleepingComputer", title: "CISA, 심각한 Cisco RCE 취약점이 공격에 적극 악용되고 있다고 경고" }
     - { source: "BleepingComputer", title: "해커들이 GL.iNet 클라우드 취약점을 악용해 라우터와 KVM 기기를 감염시켜" }
-    - { source: "AWS Korea Blog", title: "Amazon Neptune과 Amazon Bedrock AgentCore로 만든 뉴스룸 이슈 그래프:" }
+    - { source: "AWS Korea Blog", title: "Amazon Neptune과 Amazon Bedrock AgentCore로 만든 뉴스룸 이슈 그래프: 한국일보 N.C.I 구축 사례" }
 ---
 
 {% include ai-summary-card.html %}
