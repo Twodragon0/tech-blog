@@ -212,7 +212,7 @@ jobs:
         # filename-keyword routing and falsely reports attack-class overclaims +
         # STALE_RENDER for content-aware (clamped) digest covers. See PR with this
         # commit for the root-cause investigation.
-        run: python3 -m pip install --upgrade pip PyYAML "qrcode[pil]" python-frontmatter
+        run: python3 -m pip install --upgrade pip PyYAML "qrcode[pil]==8.2" python-frontmatter
 
       - name: Run SVG compliance linter
         id: lint

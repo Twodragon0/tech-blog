@@ -4,7 +4,11 @@ pytest>=9.2.0
 pytest-cov>=7.1.0
 requests>=2.34.2
 beautifulsoup4>=4.15.0
-qrcode>=8.2
+# Exact pin: stored covers are qrcode 8.2 path data and check_cover_qr_urls.py
+# compares byte-for-byte. 8.2 is verified (293/293 OK). The same commit failed
+# 127/293 in CI right after qrcode 8.3 (2026-12-16) was released, so 8.3 is the
+# suspected cause. Before bumping, verify cover compatibility (re-render if needed).
+qrcode==8.2
 
 # Pillow — without it TestGenerateAndCommitRasterVariants `importorskip("PIL")`-skips,
 # so the two tests written to reproduce the 2026-05-27/28 blogwatcher bug (Pillow

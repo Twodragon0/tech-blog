@@ -17,7 +17,8 @@ pytest-cov>=4.0
 Pillow>=13.0.0
 # qrcode[pil] pulls Pillow for svg_l22_generator.gen_qr (cover QR) and the
 # check_cover_qr_urls.py canonical-URL gate.
-qrcode[pil]>=7.0
+# Exact pin, see scripts/requirements-ci.txt (blogwatcher renders new covers).
+qrcode[pil]==8.2
 
 # Added 2026-09-03 so the pre-flight can run the whole pytest suite, not just
 # test_briefing_stats.py. Measured in a clean venv against this file: without

@@ -35,6 +35,11 @@
       "matchManagers": ["pip_requirements"],
       "matchFileNames": ["requirements-visual.txt"],
       "groupName": "visual-regression-deps"
+    },
+    {
+      "description": "qrcode is exact-pinned (==8.2): cover QR path data is compared byte-for-byte; bump only with a cover compatibility check",
+      "matchPackageNames": ["qrcode"],
+      "enabled": false
     }
   ]
 }
