@@ -124,3 +124,5 @@ def test_check_title_truncation_flags_adverbial_and_connective_endings() -> None
     assert check_title_truncation("SCKit, 원격 접근 배포 및, 패치")
     assert check_title_truncation("권한 상승을 수행하도록, 보안 패치")
     assert not check_title_truncation("PostgreSQL, 인증된 RCE, SCKit")
+    assert not check_title_truncation("보안을 더 안전하게")
+    assert not check_title_truncation("클라우드 보안, 운영을 더 안전하게")

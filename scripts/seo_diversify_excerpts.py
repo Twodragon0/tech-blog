@@ -446,24 +446,19 @@ def _seed_from_filename(path: Path) -> int:
     return sum(ord(c) for c in path.stem)
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.lib.korean_text import (  # noqa: E402
+    normalize_verb_typos,
+    strip_governing_particle,
+)
+
 _DANGLING_ANCHOR_TAIL_RE = re.compile(
     r"(?:\s+(?:및|또는|그리고|와|과|위해|위한|하는|하기|하여|통해|통한|대한|대해|따라|따른|인해|인한"
     r"|을|를|의|에|에서|으로|로|이|가|은|는|한|된|할"
-    r"|모든|새로운|다양한|심각한|치명적|치명적인|명시적|이상의|다수의|같은|속|후|오늘|비롯한|기존|포함)"
+    r"|모든|새로운|다양한|심각한|치명적|치명적인|명시적|이상의|다수의|같은|속|후|오늘|비롯한|기존|포함|수개월간)"
     r"|\s+\d+(?:개|건|명|회)"
     r"|\s+\S*(?:하게|가능케|도록|있게|없게|사용하여|활용하여|위하여|통하여|화된|염된|상된|용된|출된|견된|개된|포된|제된|록된|않은|없는|있는|되는|시키는|미치는))"
     r"\s*[,.]?\s*$"
-)
-
-_ANCHOR_VERB_TYPO_REPLACEMENTS = (
-    (re.compile(r"삼합니다"), "삼습니다"),
-    (re.compile(r"삼한다"), "삼는다"),
-    (re.compile(r"삼하는"), "삼는"),
-    (re.compile(r"삼하여"), "삼아"),
-    (re.compile(r"삼해서"), "삼아서"),
-    (re.compile(r"삼하고"), "삼고"),
-    (re.compile(r"삼하며"), "삼으며"),
-    (re.compile(r"\s+(?:및|또는|그리고)\s+등(?=\s|[,.]|$)"), " 등"),
 )
 
 _CUT_ONLY_DANGLING_TOKEN_RE = re.compile(
@@ -490,12 +485,13 @@ def _trim_dangling_anchor_tail(
     """
     if not text:
         return text
-    for pattern, replacement in _ANCHOR_VERB_TYPO_REPLACEMENTS:
-        text = pattern.sub(replacement, text)
+    text = normalize_verb_typos(text)
     while len(text) > min_len:
         stripped = text
         if _DANGLING_ANCHOR_TAIL_RE.search(stripped):
-            stripped = _DANGLING_ANCHOR_TAIL_RE.sub("", stripped).rstrip(" ,.;·")
+            stripped = strip_governing_particle(
+                _DANGLING_ANCHOR_TAIL_RE.sub("", stripped).rstrip(" ,.;·")
+            )
         elif was_cut and _CUT_ONLY_DANGLING_TOKEN_RE.search(stripped):
             stripped = _CUT_ONLY_DANGLING_TOKEN_RE.sub("", stripped).rstrip(" ,.;·")
         elif was_cut and _CUT_SUBJECT_PARTICLE_RE.match(stripped):

@@ -248,13 +248,17 @@ def check_title_truncation(title: str) -> List[str]:
         return issues
 
     segments = [s.strip() for s in title.split(",")]
-    for segment in segments:
+    for index, segment in enumerate(segments):
         if not segment or len(segment) < 3:
             continue
         normalized = segment.rstrip(" ,.")
         last_token = normalized.split()[-1] if normalized.split() else ""
+        # An adverbial ending (하게/도록) closes a title on purpose ("…를 더
+        # 안전하게"); it only signals a cut keyword when more keywords follow.
+        is_final = index == len(segments) - 1
         if last_token in _TITLE_DANGLING_TOKEN_SET or (
-            len(last_token) >= 3
+            not is_final
+            and len(last_token) >= 3
             and _TITLE_DANGLING_ADVERBIAL_SUFFIX_RE.search(last_token)
         ):
             issues.append(

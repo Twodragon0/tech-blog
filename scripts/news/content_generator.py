@@ -17,6 +17,12 @@ from scripts.lib.digest_headings import (
     REFERENCE_HEADING,
     REFERENCE_HEADING_WITH_POSTS,
 )
+from scripts.lib.korean_text import (
+    normalize_verb_typos as _normalize_korean_verb_endings,
+)
+from scripts.lib.korean_text import (
+    strip_governing_particle,
+)
 from scripts.lib.news_priority import is_promotional_news_title
 from scripts.news.analyzer import (
     extract_cve_id,
@@ -338,29 +344,9 @@ _DANGLING_SUFFIXES_RE = re.compile(
     r"|하지|한|된|되는|되며|되지|되고|되자|려는|면서|지만|라는|라고|처럼|마저|까지"
     r"|하게|가능케|도록|있게|없게|또는|그리고|따라|따른|인해|인한"
     r"|악용해|포함해|도입해|사용해|발표해"
-    r"|\s+(?:모든|새로운|다양한|심각한|치명적|치명적인|명시적|악성|무단|이상의|다수의))"
+    r"|\s+(?:모든|새로운|다양한|심각한|치명적|치명적인|명시적|악성|무단|이상의|다수의|수개월간))"
     r"\s*[,.]?\s*$"
 )
-
-_KOREAN_VERB_TYPO_REPLACEMENTS: Tuple[Tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"삼합니다"), "삼습니다"),
-    (re.compile(r"삼한다"), "삼는다"),
-    (re.compile(r"삼하는"), "삼는"),
-    (re.compile(r"삼하여"), "삼아"),
-    (re.compile(r"삼해서"), "삼아서"),
-    (re.compile(r"삼하고"), "삼고"),
-    (re.compile(r"삼하며"), "삼으며"),
-    (re.compile(r"\s+(?:및|또는|그리고)\s+등(?=\s|[,.]|$)"), " 등"),
-)
-
-
-def _normalize_korean_verb_endings(text: str) -> str:
-    """Normalize malformed Korean verb endings (e.g. 삼합니다 -> 삼습니다) and dangling conjunction-before-등."""
-    if not text:
-        return text
-    for pattern, replacement in _KOREAN_VERB_TYPO_REPLACEMENTS:
-        text = pattern.sub(replacement, text)
-    return text
 
 
 # Trailing patterns that signal cut-mid-number or cut-mid-count.
@@ -711,7 +697,7 @@ def _clean_title_keywords_segments(title_keywords: str) -> str:
             next_part = _DANGLING_KEYWORD_SEGMENT_TAIL_RE.sub("", part).rstrip(" ,.")
             if next_part == part or len(next_part) < 2:
                 break
-            part = next_part
+            part = strip_governing_particle(next_part)
         part = part.strip(" ,.")
         if part:
             cleaned_parts.append(part)
