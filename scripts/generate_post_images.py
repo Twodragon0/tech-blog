@@ -1376,34 +1376,34 @@ _SINGLE_TOPIC_BLUEPRINTS = [
             "spec_lines": [
                 ("hook:", "kprobe/__x64_sys_execve + sys_setns", "#38bdf8"),
                 ("match:", "matchNamespaces: [Pid, Mnt] -> NonHost", "#fbbf24"),
-                ("action:", "Sigkill (0ms inline kernel termination)", "#f87171"),
+                ("action:", "Sigkill (in-kernel signal delivery)", "#f87171"),
             ],
             "stage1": ("Pod Syscall", "execve / setns / openat"),
             "stage2": ("eBPF Hook", "Kernel kprobe & LSM"),
             "stage3": ("TracingPolicy", "In-Kernel Rule Match"),
-            "stage4": ("Inline SIGKILL", "0ms Process Termination"),
-            "gate_banner": "BLOCKS: Container Escape (nsenter) & Reverse Shell before syscall return",
-            "kpi1": ("0ms Latency", "Inline Kernel SIGKILL"),
-            "kpi2": ("< 1.0% CPU", "Zero User-Space Switch"),
+            "stage4": ("Inline SIGKILL", "Send signal on match"),
+            "gate_banner": "POLICY: Match namespace changes and process execution",
+            "kpi1": ("Enforcement", "Inline Kernel SIGKILL"),
+            "kpi2": ("Filtering", "In-Kernel Policy Checks"),
         },
     ),
     (
         r"falco|modern[_\s-]?ebpf|co-re|sidekick",
         {
-            "arch_title": "MODERN EBPF CO-RE DETECTION & ISOLATION",
-            "spec_header": "FALCO 0.38 ENGINE // CO-RE RINGBUF SPEC",
+            "arch_title": "MODERN EBPF CO-RE EVENT DETECTION",
+            "spec_header": "FALCO ENGINE // CO-RE RING BUFFER",
             "spec_lines": [
                 ("engine:", "modern_ebpf (BTF CO-RE single binary)", "#22d3ee"),
-                ("buffer:", "BPF_MAP_TYPE_RINGBUF (8MB shared page)", "#34d399"),
-                ("response:", "Falcosidekick -> K8s NetworkPolicy Isolate", "#a78bfa"),
+                ("buffer:", "BPF_MAP_TYPE_RINGBUF", "#34d399"),
+                ("response:", "Optional routing via Falcosidekick", "#a78bfa"),
             ],
             "stage1": ("Syscall Event", "execve / ptrace / setns"),
             "stage2": ("CO-RE Probe", "BTF Relocation + RingBuf"),
             "stage3": ("Falco Engine", "Rule Match & Enrichment"),
-            "stage4": ("Auto-Isolate", "Sidekick + NetworkPolicy"),
-            "gate_banner": "BLOCKS: Lateral Movement via Sub-Second Pod Quarantine Label",
-            "kpi1": ("0 Kernel Headers", "BTF CO-RE Portability"),
-            "kpi2": ("< 1s Quarantine", "Automated Pod Isolation"),
+            "stage4": ("Alert Output", "Configured destinations"),
+            "gate_banner": "ALERT: Route matching events to configured outputs",
+            "kpi1": ("CO-RE", "BTF CO-RE Portability"),
+            "kpi2": ("Rule Alerts", "Event Notifications"),
         },
     ),
     (
@@ -1424,9 +1424,9 @@ _SINGLE_TOPIC_BLUEPRINTS = [
             "stage2": ("Node ztunnel", "L4 HBONE mTLS (:15008)"),
             "stage3": ("Waypoint Proxy", "Namespace L7 Envoy Gate"),
             "stage4": ("Target Pod", "Verified SPIFFE Identity"),
-            "gate_banner": "ELIMINATES: Per-Pod Sidecar Injection & Rolling Restart Downtime",
-            "kpi1": ("-80% Memory", "Shared Node ztunnel Pool"),
-            "kpi2": ("0 Pod Restart", "Transparent Mesh Onboarding"),
+            "gate_banner": "DESIGN: Shared node proxies and optional waypoints",
+            "kpi1": ("Node Proxy", "Shared Node ztunnel Pool"),
+            "kpi2": ("Sidecarless", "Transparent Mesh Onboarding"),
         },
     ),
     (
@@ -1456,8 +1456,8 @@ _SINGLE_TOPIC_BLUEPRINTS = [
             "stage3": ("OCI Registry", "Signed Digest & SLSA L3"),
             "stage4": ("Kyverno Gate", "K8s Admission Verification"),
             "gate_banner": "BLOCKS: Unsigned / Tampered Container Images & Static Key Leakage",
-            "kpi1": ("0 Static Keys", "10-Min Ephemeral Fulcio Cert"),
-            "kpi2": ("100% Verified", "SLSA L3 Provenance Gate"),
+            "kpi1": ("Keyless", "Short-Lived Fulcio Cert"),
+            "kpi2": ("Verification", "SLSA L3 Provenance Gate"),
         },
     ),
     (
@@ -1479,8 +1479,8 @@ _SINGLE_TOPIC_BLUEPRINTS = [
             "stage3": ("gVisor Sandbox", "runsc User-Space Kernel"),
             "stage4": ("Seccomp + eBPF", "Syscall & Egress Lock"),
             "gate_banner": "BLOCKS: Tool Poisoning, Host Kernel Escape & Credential Exfiltration",
-            "kpi1": ("100% Isolated", "User-Space Kernel Boundary"),
-            "kpi2": ("0 Unauthorized Egress", "Default-Deny Network Lock"),
+            "kpi1": ("Sandbox", "User-Space Kernel Boundary"),
+            "kpi2": ("Egress Rules", "Default-Deny Network Lock"),
         },
     ),
     (
@@ -1502,8 +1502,8 @@ _SINGLE_TOPIC_BLUEPRINTS = [
             "stage3": ("CEL Admission", "In-Process Policy Eval"),
             "stage4": ("Hardened Pod", "Non-Root & Isolated Net"),
             "gate_banner": "BLOCKS: Privileged Pods, HostPath Mounts & Webhook Timeout Bottlenecks",
-            "kpi1": ("< 2ms Eval", "Native API Server CEL Check"),
-            "kpi2": ("0 Webhook SPOF", "Built-In Control Plane Gate"),
+            "kpi1": ("CEL Evaluation", "Native API Server CEL Check"),
+            "kpi2": ("Admission", "Built-In Control Plane Gate"),
         },
     ),
     (
@@ -1533,8 +1533,8 @@ _SINGLE_TOPIC_BLUEPRINTS = [
             "stage3": ("SCP Guardrail", "Org-Wide Boundary Check"),
             "stage4": ("Cloud Resource", "Scoped Least-Privilege Access"),
             "gate_banner": "BLOCKS: Cross-Account Privilege Escalation & Unencrypted Resource Access",
-            "kpi1": ("1 Dynamic Policy", "Replaces Static RBAC Sprawl"),
-            "kpi2": ("100% Audited", "CloudTrail Lake Attribution"),
+            "kpi1": ("Policy Rules", "Replaces Static RBAC Sprawl"),
+            "kpi2": ("Audit Events", "CloudTrail Lake Attribution"),
         },
     ),
 ]
@@ -1562,10 +1562,10 @@ _DEFAULT_SINGLE_TOPIC_BLUEPRINT = {
     "stage1": ("Input / Request", "Untrusted Boundary"),
     "stage2": ("Policy Engine", "Identity & Schema Verify"),
     "stage3": ("Runtime Guard", "Sandboxed Execution"),
-    "stage4": ("Audit & Response", "Zero-Latency Containment"),
+    "stage4": ("Audit & Response", "Policy-Based Response"),
     "gate_banner": "ENFORCES: End-to-End Least Privilege, Runtime Isolation & Continuous Audit",
     "kpi1": ("Zero-Trust", "Explicit Verify at Every Layer"),
-    "kpi2": ("100% Traceable", "Automated Detection & Response"),
+    "kpi2": ("Audit Trail", "Automated Detection & Response"),
 }
 
 
@@ -1653,7 +1653,7 @@ def _render_single_topic_right_panel(
   </g>
   <g transform="translate(684 412)" filter="url(#shadow)">
     <rect width="456" height="162" rx="20" fill="url(#panel)" stroke="#334155" stroke-width="1.3"/>
-    <text x="24" y="30" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="#34d399" letter-spacing="1.2">SINGLE-TOPIC SECURITY &amp; PERFORMANCE IMPACT</text>
+    <text x="24" y="30" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="#34d399" letter-spacing="1.2">SECURITY CONTROLS &amp; RUNTIME BEHAVIOR</text>
     <g transform="translate(24 46)">
       <rect x="0" y="0" width="196" height="94" rx="12" fill="#090d16" stroke="{accent}" stroke-opacity="0.45" stroke-width="1.1"/>
       <text x="16" y="40" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="{accent}">{_escape_svg_text(kpi1_val)}</text>

@@ -44,7 +44,7 @@
   <rect x="0" y="0" width="680" height="486" rx="14" fill="url(#panelGradTetragon)" stroke="#06B6D4" stroke-width="1.6"/>
 
   <rect x="36" y="32" width="210" height="26" rx="13" fill="#083344" stroke="#22D3EE" stroke-width="1"/>
-  <text x="141" y="49" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#A5F3FC" text-anchor="middle" letter-spacing="1.4">IN-KERNEL eBPF ENFORCEMENT</text>
+  <text x="141" y="49" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#A5F3FC" text-anchor="middle" letter-spacing="1.4">eBPF ENFORCEMENT</text>
 
   <text x="36" y="98" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="800" fill="#FFFFFF">Cilium Tetragon Runtime</text>
   <text x="36" y="134" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#38BDF8">Syscall Hook &amp; Inline SIGKILL</text>
@@ -104,7 +104,7 @@
     <!-- Stage 3 -->
     <rect x="184" y="82" width="146" height="54" rx="6" fill="#3B071A" stroke="#F43F5E" stroke-width="1.2"/>
     <text x="196" y="103" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFE4E6">3. Inline SIGKILL</text>
-    <text x="196" y="121" font-family="Courier, monospace" font-size="10" fill="#FDA4AF">Kill Before Return</text>
+    <text x="196" y="121" font-family="Courier, monospace" font-size="10" fill="#FDA4AF">Signal on Match</text>
 
     <line x1="182" y1="109" x2="154" y2="109" stroke="#10B981" stroke-width="2"/>
     <polygon points="157,104 149,109 157,114" fill="#10B981"/>
@@ -116,23 +116,23 @@
 
     <!-- Defense Comparison Callout -->
     <rect x="0" y="148" width="330" height="44" rx="6" fill="#060A15" stroke="#EF4444" stroke-width="1"/>
-    <text x="12" y="167" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FCA5A5">ZERO TIME-TO-ENFORCE GAP (IN-KERNEL BLOCK)</text>
-    <text x="12" y="183" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Stops container escape &amp; token theft without userspace delay</text>
+    <text x="12" y="167" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FCA5A5">IN-KERNEL POLICY ENFORCEMENT</text>
+    <text x="12" y="183" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Match process activity against a TracingPolicy</text>
   </g>
 
   <!-- Bottom Card: Quantitative Impact -->
   <g transform="translate(0, 262)">
     <rect x="0" y="0" width="370" height="224" rx="14" fill="url(#panelGradTetragon)" stroke="#1E3A8A" stroke-width="1.4"/>
-    <text x="22" y="32" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#34D399" letter-spacing="1.4">RUNTIME PERFORMANCE IMPACT</text>
+    <text x="22" y="32" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#34D399" letter-spacing="1.4">RUNTIME CONTROLS</text>
 
     <g transform="translate(22, 54)">
-      <text x="0" y="26" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="900" fill="#F43F5E">0 ms Latency</text>
-      <text x="0" y="48" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">Synchronous In-Kernel SIGKILL Enforcement</text>
+      <text x="0" y="26" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="900" fill="#F43F5E">Enforcement</text>
+      <text x="0" y="48" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">Send SIGKILL when a rule matches</text>
 
       <line x1="0" y1="68" x2="326" y2="68" stroke="#1E293B" stroke-width="1"/>
 
-      <text x="0" y="104" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="900" fill="#22D3EE">&lt; 1.0% CPU</text>
-      <text x="0" y="126" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">eBPF Map Filtering Without Context Switch</text>
+      <text x="0" y="104" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="900" fill="#22D3EE">Event Filters</text>
+      <text x="0" y="126" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">Filter events with eBPF maps</text>
     </g>
   </g>
 </g>
