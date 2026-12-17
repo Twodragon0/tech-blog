@@ -19,8 +19,13 @@ def _git(repo, *args):
         cwd=repo,
         check=True,
         capture_output=True,
-        env={**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
-             "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"},
+        env={
+            **os.environ,
+            "GIT_AUTHOR_NAME": "t",
+            "GIT_AUTHOR_EMAIL": "t@t",
+            "GIT_COMMITTER_NAME": "t",
+            "GIT_COMMITTER_EMAIL": "t@t",
+        },
     )
 
 
@@ -31,8 +36,13 @@ def _run(tmp_path, changed_files, vercel_env="preview", previous_sha=None):
     (repo / "seed.txt").write_text("seed")
     _git(repo, "add", "-A")
     _git(repo, "commit", "-qm", "seed")
-    base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo,
-                          capture_output=True, text=True, check=True).stdout.strip()
+    base = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
     for name in changed_files:
         path = repo / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -48,22 +58,28 @@ def _run(tmp_path, changed_files, vercel_env="preview", previous_sha=None):
     return subprocess.run(["bash", str(SCRIPT)], cwd=repo, env=env).returncode
 
 
-@pytest.mark.parametrize("files", [
-    ["README.md"],
-    ["SECURITY.md", "docs/guide.md"],
-    ["scripts/README.md", ".github/workflows/ci.yml"],
-])
+@pytest.mark.parametrize(
+    "files",
+    [
+        ["README.md"],
+        ["SECURITY.md", "docs/guide.md"],
+        ["scripts/README.md", ".github/workflows/ci.yml"],
+    ],
+)
 def test_docs_only_preview_is_skipped(tmp_path, files):
     assert _run(tmp_path, files) == 0
 
 
-@pytest.mark.parametrize("files", [
-    ["_posts/2026-12-15-post.md"],
-    ["_drafts/draft.md"],
-    ["CONTRIBUTING.md"],
-    ["README.md", "scripts/build/rasterize_svg_covers.py"],
-    ["README.md", "_config.yml"],
-])
+@pytest.mark.parametrize(
+    "files",
+    [
+        ["_posts/2026-12-15-post.md"],
+        ["_drafts/draft.md"],
+        ["CONTRIBUTING.md"],
+        ["README.md", "scripts/build/rasterize_svg_covers.py"],
+        ["README.md", "_config.yml"],
+    ],
+)
 def test_site_affecting_change_builds(tmp_path, files):
     assert _run(tmp_path, files) == 1
 
@@ -107,8 +123,13 @@ def test_moving_published_page_into_docs_builds(tmp_path):
     (repo / "page.md").write_text("published page\n" * 20)
     _git(repo, "add", "-A")
     _git(repo, "commit", "-qm", "seed")
-    base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo,
-                          capture_output=True, text=True, check=True).stdout.strip()
+    base = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
     (repo / "docs").mkdir()
     _git(repo, "mv", "page.md", "docs/page.md")
     _git(repo, "commit", "-qm", "move")
