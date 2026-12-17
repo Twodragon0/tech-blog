@@ -139,6 +139,8 @@ _TITLE_DANGLING_TOKEN_SET = {
     "는",
     "은",
     "및",
+    "또는",
+    "그리고",
     "와",
     "과",
     "위해",
@@ -147,7 +149,13 @@ _TITLE_DANGLING_TOKEN_SET = {
     "하기",
     "하여",
     "통해",
+    "통한",
     "대한",
+    "대해",
+    "따라",
+    "따른",
+    "인해",
+    "인한",
     "하지",
     "한",
     "된",
@@ -163,6 +171,7 @@ _TITLE_DANGLING_TOKEN_SET = {
     "라고",
     "처럼",
 }
+_TITLE_DANGLING_ADVERBIAL_SUFFIX_RE = re.compile(r"(?:하게|도록|있게|없게)$")
 # Trailing bare number/count that usually means the next noun got cut off.
 # Compound Korean units (5천만 = 50 million) are matched greedily so the
 # full unit is consumed rather than leaving "만" dangling at the end.
@@ -241,7 +250,10 @@ def check_title_truncation(title: str) -> List[str]:
             continue
         normalized = segment.rstrip(" ,.")
         last_token = normalized.split()[-1] if normalized.split() else ""
-        if last_token in _TITLE_DANGLING_TOKEN_SET:
+        if last_token in _TITLE_DANGLING_TOKEN_SET or (
+            len(last_token) >= 3
+            and _TITLE_DANGLING_ADVERBIAL_SUFFIX_RE.search(last_token)
+        ):
             issues.append(
                 f'⚠️ Title segment ends in dangling Korean particle/ending: "{segment[-40:]}"'
             )

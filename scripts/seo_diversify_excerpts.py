@@ -446,20 +446,58 @@ def _seed_from_filename(path: Path) -> int:
     return sum(ord(c) for c in path.stem)
 
 
+_DANGLING_ANCHOR_TAIL_RE = re.compile(
+    r"(?:\s+(?:및|또는|그리고|와|과|위해|위한|하는|하기|하여|통해|통한|대한|대해|따라|따른|인해|인한"
+    r"|을|를|의|에|에서|으로|로|이|가|은|는|한|된|할)"
+    r"|\s+\S*(?:하게|도록|있게|없게))"
+    r"\s*[,.]?\s*$"
+)
+
+_ANCHOR_VERB_TYPO_REPLACEMENTS = (
+    (re.compile(r"삼합니다"), "삼습니다"),
+    (re.compile(r"삼한다"), "삼는다"),
+    (re.compile(r"삼하는"), "삼는"),
+    (re.compile(r"삼하여"), "삼아"),
+    (re.compile(r"삼해서"), "삼아서"),
+    (re.compile(r"삼하고"), "삼고"),
+    (re.compile(r"삼하며"), "삼으며"),
+    (re.compile(r"\s+(?:및|또는|그리고)\s+등(?=\s|[,.]|$)"), " 등"),
+)
+
+
+def _trim_dangling_anchor_tail(text: str, min_len: int = 6) -> str:
+    """Strip trailing Korean conjunctions/particles/adverbial endings from truncated anchors.
+
+    Anchored with leading whitespace so single-token anchors (e.g. ``SOC를``)
+    remain untouched while multi-word truncated fragments like ``…배포 및`` or
+    ``…RCE 가능하게`` are rewound cleanly.
+    """
+    if not text:
+        return text
+    for pattern, replacement in _ANCHOR_VERB_TYPO_REPLACEMENTS:
+        text = pattern.sub(replacement, text)
+    while len(text) > min_len and _DANGLING_ANCHOR_TAIL_RE.search(text):
+        stripped = _DANGLING_ANCHOR_TAIL_RE.sub("", text).rstrip(" ,.;·")
+        if stripped == text or len(stripped) < min_len:
+            break
+        text = stripped
+    return text.rstrip(" ,.;·")
+
+
 def _truncate(text: str, max_len: int) -> str:
     """Truncate at a clause boundary (comma/space) before the limit.
 
-    Avoids cutting mid-word and avoids leaving a dangling "…" that the
-    particle-attachment logic would have to grammar-glue to.
+    Avoids cutting mid-word and avoids leaving a dangling "…" or trailing
+    conjunction/particle that the particle-attachment logic would grammar-glue to.
     """
     if len(text) <= max_len:
-        return text.rstrip(" ,.;·")
+        return _trim_dangling_anchor_tail(text.rstrip(" ,.;·"))
     cut = text[:max_len]
     for sep in (", ", ", ", " · ", "·", " "):
         idx = cut.rfind(sep)
         if idx > max_len // 2:
-            return cut[:idx].rstrip(" ,.;·")
-    return cut.rstrip(" ,.;·")
+            return _trim_dangling_anchor_tail(cut[:idx].rstrip(" ,.;·"))
+    return _trim_dangling_anchor_tail(cut.rstrip(" ,.;·"))
 
 
 def _count_from_existing_excerpt(existing: str) -> str:

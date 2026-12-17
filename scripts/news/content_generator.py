@@ -334,10 +334,32 @@ def _extract_meaningful_topics(news_items: List[Dict], mode: str = "security") -
 # Korean particles/endings that indicate an incomplete phrase.
 # Shared between _trim_dangling_particles, _title_quality_score, and _smart_truncate_korean.
 _DANGLING_SUFFIXES_RE = re.compile(
-    r"(?:를|을|의|에|에서|으로|로|이|가|는|은|및|와|과|위해|위한|하는|하기|하여|통해|대한"
-    r"|하지|한|된|되는|되며|되지|되고|되자|려는|면서|지만|라는|라고|처럼|마저|까지)"
+    r"(?:를|을|의|에|에서|으로|로|이|가|는|은|및|와|과|위해|위한|하는|하기|하여|통해|통한|대한|대해"
+    r"|하지|한|된|되는|되며|되지|되고|되자|려는|면서|지만|라는|라고|처럼|마저|까지"
+    r"|하게|도록|있게|없게|또는|그리고|따라|따른|인해|인한)"
     r"\s*[,.]?\s*$"
 )
+
+_KOREAN_VERB_TYPO_REPLACEMENTS: Tuple[Tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"삼합니다"), "삼습니다"),
+    (re.compile(r"삼한다"), "삼는다"),
+    (re.compile(r"삼하는"), "삼는"),
+    (re.compile(r"삼하여"), "삼아"),
+    (re.compile(r"삼해서"), "삼아서"),
+    (re.compile(r"삼하고"), "삼고"),
+    (re.compile(r"삼하며"), "삼으며"),
+    (re.compile(r"\s+(?:및|또는|그리고)\s+등(?=\s|[,.]|$)"), " 등"),
+)
+
+
+def _normalize_korean_verb_endings(text: str) -> str:
+    """Normalize malformed Korean verb endings (e.g. 삼합니다 -> 삼습니다) and dangling conjunction-before-등."""
+    if not text:
+        return text
+    for pattern, replacement in _KOREAN_VERB_TYPO_REPLACEMENTS:
+        text = pattern.sub(replacement, text)
+    return text
+
 
 # Trailing patterns that signal cut-mid-number or cut-mid-count.
 # Compound Korean units (5천만 = 50 million, 2억 5천 등) are matched greedily
@@ -668,6 +690,31 @@ def _select_excerpt_variant(
     return "generic"
 
 
+_DANGLING_KEYWORD_SEGMENT_TAIL_RE = re.compile(
+    r"(?:\s+(?:및|또는|그리고|와|과|위해|위한|하는|하기|하여|통해|통한|대한|대해|따라|따른|인해|인한)"
+    r"|\s+\S*(?:하게|도록|있게|없게))"
+    r"\s*[,.]?\s*$"
+)
+
+
+def _clean_title_keywords_segments(title_keywords: str) -> str:
+    """Trim dangling connectives/adverbial endings from each comma-separated keyword segment."""
+    if not title_keywords:
+        return title_keywords
+    cleaned_parts = []
+    for raw_part in title_keywords.split(","):
+        part = _normalize_korean_verb_endings(raw_part.strip())
+        while len(part) > 4 and _DANGLING_KEYWORD_SEGMENT_TAIL_RE.search(part):
+            next_part = _DANGLING_KEYWORD_SEGMENT_TAIL_RE.sub("", part).rstrip(" ,.")
+            if next_part == part or len(next_part) < 2:
+                break
+            part = next_part
+        part = part.strip(" ,.")
+        if part:
+            cleaned_parts.append(part)
+    return ", ".join(cleaned_parts) if cleaned_parts else title_keywords
+
+
 def _build_clean_excerpt(
     title_keywords: str,
     date_str: str,
@@ -676,6 +723,7 @@ def _build_clean_excerpt(
     topics: list[str] | None = None,
 ) -> str:
     """품질 검증된 excerpt 생성 - 조사 자동 보정, 150-200자 보장, 5가지 테마 변형"""
+    title_keywords = _clean_title_keywords_segments(title_keywords)
     # 조사 보정: 받침 여부에 따라 을/를 선택
     last_char = title_keywords.rstrip()[-1] if title_keywords.rstrip() else ""
     particle = "을" if _has_batchim(last_char) else "를"
@@ -730,13 +778,14 @@ def _build_clean_excerpt(
             + " 매주 업데이트되는 주간 다이제스트를 통해 최신 동향을 놓치지 마세요."
         )[:200]
 
-    return excerpt
+    return _normalize_korean_verb_endings(excerpt)
 
 
 def _build_clean_description(
     title_keywords: str, source_list: str, date_str: str, total: int, mode: str
 ) -> str:
     """품질 검증된 description 생성 - 단어 나열 방지"""
+    title_keywords = _clean_title_keywords_segments(title_keywords)
     # title_keywords에서 핵심 구문 3개를 추출하여 자연스러운 문장 구성
     parts = [p.strip() for p in title_keywords.split(",") if p.strip()]
     if len(parts) >= 3:
@@ -780,7 +829,7 @@ def _build_clean_description(
             break
         desc += pad
 
-    return desc[:300]
+    return _normalize_korean_verb_endings(desc[:300])
 
 
 def _build_clean_image_alt(
@@ -1643,9 +1692,9 @@ def generate_post_content(
     highlights_data: List[Tuple[str, str]] = []
     for item in _priority_news_items(security_news + cloud_news)[:4]:
         source = item.get("source_name", item.get("source", "Unknown"))
-        title = _korean_display_title(item)
-        if len(title) > 60:
-            title = title[:60].rsplit(" ", 1)[0].rstrip(" ,.")
+        title = _korean_display_title(item, max_len=72)
+        if len(title) > 72:
+            title = _smart_truncate_korean(title, max_len=72)
         highlights_data.append((html.escape(source), html.escape(title)))
     if not highlights_data:
         highlights_data = [("", "오늘의 주요 뉴스를 확인하세요")]
@@ -1978,6 +2027,8 @@ def _render_news_card(
     url = item.get("url", "")
     image = item.get("image", "")
     source = item.get("source_name", item.get("source", "Unknown"))
+    title = _normalize_korean_verb_endings(title)
+    ko_summary = _normalize_korean_verb_endings(ko_summary)
     card_shows = ""
 
     if image or ko_summary or (force_url and url):
@@ -2136,9 +2187,9 @@ def generate_tech_blog_content(
     highlights_data: List[Tuple[str, str]] = []
     for item in news_items[:4]:
         source = item.get("source_name", item.get("source", "Unknown"))
-        title = _korean_display_title(item)
-        if len(title) > 60:
-            title = title[:60].rsplit(" ", 1)[0].rstrip(" ,.")
+        title = _korean_display_title(item, max_len=72)
+        if len(title) > 72:
+            title = _smart_truncate_korean(title, max_len=72)
         highlights_data.append((html.escape(source), html.escape(title)))
     if not highlights_data:
         highlights_data = [("", "이번 주 주요 기술 뉴스를 확인하세요")]
@@ -3010,11 +3061,11 @@ def _korean_display_title(item: Dict, max_len: int = 72) -> str:
         return "제목 없음"
 
     if re.search(r"[가-힣]", raw_title):
-        return raw_title
+        return _normalize_korean_verb_endings(raw_title)
 
     cache_key = item.get("id") or item.get("url") or raw_title
     if cache_key in KOREAN_TITLE_CACHE:
-        return KOREAN_TITLE_CACHE[cache_key]
+        return _normalize_korean_verb_endings(KOREAN_TITLE_CACHE[cache_key])
 
     translated = ""
     if check_gemini_available():
@@ -3027,7 +3078,7 @@ def _korean_display_title(item: Dict, max_len: int = 72) -> str:
         if candidate:
             candidate = re.sub(r"\s+", " ", candidate).strip("\"'")
             if re.search(r"[가-힣]", candidate):
-                translated = candidate
+                translated = _normalize_korean_verb_endings(candidate)
 
     if translated:
         KOREAN_TITLE_CACHE[cache_key] = translated
@@ -3040,6 +3091,7 @@ def _korean_display_title(item: Dict, max_len: int = 72) -> str:
             raw_title, context=f"{category} 뉴스", mode="title"
         )
         if deepseek_translated:
+            deepseek_translated = _normalize_korean_verb_endings(deepseek_translated)
             KOREAN_TITLE_CACHE[cache_key] = deepseek_translated
             return deepseek_translated
 
@@ -3114,7 +3166,7 @@ def _korean_brief_summary(item: Dict, max_sentences: int = 2) -> str:
     if isinstance(item, TranslatedArticle):
         # Opt-in publisher preflight has already applied T1. Do not replace its
         # validated facts with stale legacy cache or heuristic re-summarization.
-        return item.translation.korean_summary
+        return _normalize_korean_verb_endings(item.translation.korean_summary)
 
     summary = (item.get("summary", "") or "").strip()
     content_text = (item.get("content", "") or "").strip()
@@ -3122,7 +3174,7 @@ def _korean_brief_summary(item: Dict, max_sentences: int = 2) -> str:
     if not text:
         return ""
 
-    text = re.sub(r"\s+", " ", text)
+    text = _normalize_korean_verb_endings(re.sub(r"\s+", " ", text))
     text = re.sub(r"URL:\s*https?://\S+", "", text, flags=re.IGNORECASE).strip()
     text = re.sub(r"https?://\S+", "", text).strip()
     sentences = re.split(r"(?<=[.!?])\s+", text)
@@ -3131,7 +3183,7 @@ def _korean_brief_summary(item: Dict, max_sentences: int = 2) -> str:
 
     cache_key = item.get("id") or item.get("url") or item.get("title") or text[:80]
     if cache_key in KOREAN_SUMMARY_CACHE:
-        return KOREAN_SUMMARY_CACHE[cache_key]
+        return _normalize_korean_verb_endings(KOREAN_SUMMARY_CACHE[cache_key])
 
     has_korean = bool(re.search(r"[가-힣]", text))
     if has_korean:
@@ -3143,7 +3195,9 @@ def _korean_brief_summary(item: Dict, max_sentences: int = 2) -> str:
             )
             generated = _gemini_call(prompt, timeout=15)
             if generated:
-                generated = re.sub(r"\s+", " ", generated)
+                generated = _normalize_korean_verb_endings(
+                    re.sub(r"\s+", " ", generated)
+                )
                 generated = _restore_sentence_period(
                     generated.replace("...", " ").replace("…", " ").strip(" .")
                 )
@@ -3196,7 +3250,7 @@ def _korean_brief_summary(item: Dict, max_sentences: int = 2) -> str:
         )
         generated = _gemini_call(prompt, timeout=15)
         if generated:
-            generated = re.sub(r"\s+", " ", generated)
+            generated = _normalize_korean_verb_endings(re.sub(r"\s+", " ", generated))
             if len(generated) >= 30 and re.search(r"[가-힣]", generated):
                 KOREAN_SUMMARY_CACHE[cache_key] = generated
                 return generated
@@ -3220,6 +3274,9 @@ def _korean_brief_summary(item: Dict, max_sentences: int = 2) -> str:
             if deepseek_translated:
                 # Use translated content directly; contextual action points are
                 # added by generate_news_section() to avoid duplication
+                deepseek_translated = _normalize_korean_verb_endings(
+                    deepseek_translated
+                )
                 KOREAN_SUMMARY_CACHE[cache_key] = deepseek_translated
                 return deepseek_translated
 
@@ -3229,7 +3286,9 @@ def _korean_brief_summary(item: Dict, max_sentences: int = 2) -> str:
 
         # HTML 태그 제거 및 정리
         clean_text = re.sub(r"<[^>]+>", "", raw_text)
-        clean_text = re.sub(r"\s+", " ", clean_text).strip()
+        clean_text = _normalize_korean_verb_endings(
+            re.sub(r"\s+", " ", clean_text).strip()
+        )
 
         # 첫 2~3문장 추출 (최대 300자)
         sentences = re.split(r"(?<=[.!?。])\s+", clean_text)

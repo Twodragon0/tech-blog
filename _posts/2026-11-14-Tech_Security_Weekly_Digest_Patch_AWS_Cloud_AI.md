@@ -1,20 +1,20 @@
 ---
 layout: post
-title: "2026년 11월 14일 주간 보안 다이제스트: 제로데이·클라우드·패치 (28건)"
+title: "2026년 11월 14일 주간 보안 다이제스트: 패치·클라우드·AI (28건)"
 date: 2026-11-14 13:08:24 +0900
-last_modified_at: 2026-11-14T13:08:24+09:00
+last_modified_at: 2026-11-14T18:25:00+09:00
 categories: [security, devsecops]
-tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Patch, AWS, Cloud, AI]
-excerpt: "PostgreSQL, 인증된 RCE 가능하게 하는 22년 된 버그 · SCKit, ScreenConnect 악용해 원격 접근 배포 및 등 2026년 11월 14일 보고된 28건의 보안/기술 이슈를 운영 관점에서 점검합니다. 실무 체크리스트에 패치 적용 항목을 함께 정리했습니다."
-description: "2026년 11월 14일 보안 뉴스 요약. The Hacker News, Microsoft Security Blog, AWS Security Blog 등 28건을 분석하고 PostgreSQL, 인증된 RCE 가능하게, SCKit 등 DevSecOps 대응 포인트를 정리합니다."
-keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Patch, AWS, Cloud]
+tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Patch, Cloud, AI]
+excerpt: "PostgreSQL, 인증된 RCE 가능하게 하는 22년 된 버그 · SCKit, ScreenConnect 악용해 원격 접근 배포 등 2026년 11월 14일 보고된 28건의 보안/기술 이슈를 운영 관점에서 점검합니다. 실무 체크리스트에 패치 적용 항목을 함께 정리했습니다."
+description: "2026년 11월 14일 보안 뉴스 요약. The Hacker News, Microsoft Security Blog, Google Cloud Blog 등 28건을 분석하고 PostgreSQL, 인증된 RCE, SCKit 등 DevSecOps 대응 포인트를 정리합니다."
+keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Patch, Cloud, AI]
 author: Twodragon
 comments: true
 image: /assets/images/2026-11-14-Tech_Security_Weekly_Digest_Patch_AWS_Cloud_AI.svg
 image_alt: "PostgreSQL, RCE, SCKit, ScreenConnect, New Mior Skyfall - security digest overview"
 toc: true
 summary_card:
-  title: "2026년 11월 14일 주간 보안 다이제스트: 제로데이·클라우드·패치 (28건)"
+  title: "2026년 11월 14일 주간 보안 다이제스트: 패치·클라우드·AI (28건)"
   period: "2026년 11월 14일 (24시간)"
   audience: "보안 담당자, DevSecOps 엔지니어, SRE, 클라우드 아키텍트"
   categories:
@@ -23,14 +23,13 @@ summary_card:
   tags:
     - "Security-Weekly"
     - "Patch"
-    - "AWS"
     - "Cloud"
     - "AI"
     - "2026"
   highlights:
     - { source: "The Hacker News", title: "PostgreSQL, 인증된 RCE 가능하게 하는 22년 된 버그 포함 52개 결함 패치" }
     - { source: "Microsoft Security Blog", title: "SCKit, ScreenConnect 악용해 원격 접근 배포 및 기술자 세션 노려" }
-    - { source: "The Hacker News", title: "New Mior 및 Skyfall 공격으로 악성 클라우드 호스트가 AMD SEV-SNP VM에서 비밀 정보" }
+    - { source: "The Hacker News", title: "New Mior 및 Skyfall 공격으로 악성 클라우드 호스트가 AMD SEV-SNP VM에서 비밀 정보 탈취 가능" }
     - { source: "Google Cloud Blog", title: "BigQuery와 Looker 전반에 걸친 새로운 AI 에이전트 관측성 및 거버넌스" }
 ---
 
@@ -135,7 +134,7 @@ mitre_attack:
   title="SCKit, ScreenConnect 악용해 원격 접근 배포 및 기술자 세션 노려"
   url="https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/"
   image="https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/06/MS_Actional-Insights_Malware-ransomware-2.jpg"
-  summary="SCKit은 ScreenConnect를 악용해 무단 원격 접근을 배포하고 기술자 세션을 표적으로 삼합니다. Microsoft Security Blog는 해당 공격 체인과 완화 방안, Microsoft Defender XDR 헌팅 방법을 함께 다룹니다."
+  summary="SCKit은 ScreenConnect를 악용해 무단 원격 접근을 배포하고 기술자 세션을 표적으로 삼습니다. Microsoft Security Blog는 해당 공격 체인과 완화 방안, Microsoft Defender XDR 헌팅 방법을 함께 다룹니다."
   source="Microsoft Security Blog"
   severity="High"
 %}
