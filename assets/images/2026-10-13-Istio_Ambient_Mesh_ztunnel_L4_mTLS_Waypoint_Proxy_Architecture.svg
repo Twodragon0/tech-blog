@@ -1,102 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <title>ISTIO AMBIENT MESH ZTUNNEL</title>
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b1120"/>
-      <stop offset="52%" stop-color="#121a2f"/>
-      <stop offset="100%" stop-color="#170f25"/>
-    </linearGradient>
-    <linearGradient id="panel" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#111827" stop-opacity="0.86"/>
-    </linearGradient>
-    <pattern id="microGrid" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M36 0H0V36" fill="none" stroke="#334155" stroke-width="1" opacity="0.25"/>
-      <circle cx="18" cy="18" r="1.2" fill="#a78bfa" opacity="0.15"/>
-    </pattern>
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="10" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="sg" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="36"/>
-    </filter>
-    <filter id="shadow" x="-30%" y="-30%" width="180%" height="180%">
-      <feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="#020617" flood-opacity="0.42"/>
-    </filter>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#microGrid)"/>
-  <circle cx="202" cy="150" r="190" fill="#a78bfa" opacity="0.08" filter="url(#sg)"/>
-  <circle cx="1020" cy="486" r="220" fill="#6d28d9" opacity="0.08" filter="url(#sg)"/>
-  <circle cx="920" cy="160" r="140" fill="#38bdf8" opacity="0.04" filter="url(#sg)"/>
-  <path d="M0 96 C224 46 426 44 654 118 L654 630 L0 630 Z" fill="#020617" opacity="0.24"/>
-  <path d="M0 526 C248 490 426 486 654 548" fill="none" stroke="#475569" stroke-width="1.2" opacity="0.22"/>
-  <rect x="720" y="132" width="388" height="292" rx="28" fill="url(#panel)" stroke="#a78bfa" stroke-opacity="0.28" stroke-width="1.4" filter="url(#shadow)"/>
-  <rect x="738" y="150" width="352" height="256" rx="22" fill="none" stroke="#334155" stroke-opacity="0.7" stroke-width="1"/>
-  <rect x="742" y="152" width="108" height="12" rx="6" fill="#a78bfa" opacity="0.28"/>
-  <rect x="864" y="152" width="72" height="12" rx="6" fill="#334155" opacity="0.55"/>
-  <rect x="948" y="152" width="48" height="12" rx="6" fill="#334155" opacity="0.35"/>
-  
-  <path d="M704 148 C792 118 892 122 980 176" fill="none" stroke="#67e8f9" stroke-width="1.3" opacity="0.24"/>
-  <path d="M716 430 C804 462 914 458 1010 390" fill="none" stroke="#f59e0b" stroke-width="1.2" opacity="0.22"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Istio Ambient Mesh ztunnel L4 HBONE mTLS and Waypoint L7 Proxy Architecture">
+<title>Istio Ambient Mesh ztunnel L4 mTLS and Waypoint L7 Architecture</title>
+<defs>
+  <linearGradient id="bgGradIstio" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#060C1D"/>
+    <stop offset="50%" stop-color="#0B1938"/>
+    <stop offset="100%" stop-color="#141436"/>
+  </linearGradient>
+  <linearGradient id="istioAccentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#3B82F6"/>
+    <stop offset="50%" stop-color="#22D3EE"/>
+    <stop offset="100%" stop-color="#A855F7"/>
+  </linearGradient>
+  <linearGradient id="panelGradIstio" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#102046"/>
+    <stop offset="100%" stop-color="#081126"/>
+  </linearGradient>
+  <radialGradient id="blueGlowIstio" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.42"/>
+    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="cyanGlowIstio" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="gridIstio" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+    <circle cx="16" cy="16" r="0.9" fill="#2A4374" opacity="0.65"/>
+  </pattern>
+</defs>
 
-  <g transform="translate(914,278)" filter="url(#shadow)">
-    <circle r="96" fill="#0f172a" stroke="#a78bfa" stroke-width="2.6" opacity="0.94"/>
-    <circle r="124" fill="none" stroke="#a78bfa" stroke-opacity="0.15" stroke-width="1.2" stroke-dasharray="8 8"/>
-    <circle r="54" fill="none" stroke="#e2e8f0" stroke-opacity="0.15" stroke-width="1"/>
+<rect width="1200" height="630" fill="url(#bgGradIstio)"/>
+<rect width="1200" height="630" fill="url(#gridIstio)"/>
+<circle cx="270" cy="260" r="250" fill="url(#blueGlowIstio)"/>
+<circle cx="960" cy="360" r="230" fill="url(#cyanGlowIstio)"/>
 
-    <circle cx="-60" cy="0" r="22" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
-    <circle cx="0" cy="0" r="22" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
-    <circle cx="60" cy="0" r="22" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
-    <line x1="-38" y1="0" x2="-22" y2="0" stroke="#a78bfa" stroke-width="2"/>
-    <line x1="22" y1="0" x2="38" y2="0" stroke="#a78bfa" stroke-width="2"/>
-    <polygon points="-25,-4 -18,0 -25,4" fill="#a78bfa"/>
-    <polygon points="35,-4 42,0 35,4" fill="#a78bfa"/>
-    <path d="M-8,-35 L0,-25 L8,-35" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0.5"/>
-    <path d="M-8,35 L0,25 L8,35" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0.5"/>
+<!-- Header Bar -->
+<rect x="0" y="0" width="1200" height="54" fill="#040814" opacity="0.95"/>
+<text x="40" y="35" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#60A5FA" letter-spacing="2.5">ISTIO AMBIENT SERVICE MESH</text>
+<text x="1160" y="35" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#94A3B8" letter-spacing="1" text-anchor="end">ZTUNNEL L4 + WAYPOINT L7</text>
+<rect x="0" y="52" width="1200" height="2" fill="url(#istioAccentGrad)"/>
+
+<!-- Left Hero Panel -->
+<g transform="translate(60, 92)">
+  <rect x="0" y="0" width="680" height="486" rx="14" fill="url(#panelGradIstio)" stroke="#3B82F6" stroke-width="1.6"/>
+
+  <rect x="36" y="32" width="214" height="26" rx="13" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1"/>
+  <text x="143" y="49" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#BFDBFE" text-anchor="middle" letter-spacing="1.4">SIDECARLESS MESH DATA PLANE</text>
+
+  <text x="36" y="98" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="800" fill="#FFFFFF">Istio Ambient Mesh</text>
+  <text x="36" y="134" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#38BDF8">ztunnel L4 HBONE &amp; Waypoint L7</text>
+
+  <!-- Ambient Config Box -->
+  <g transform="translate(36, 158)">
+    <rect x="0" y="0" width="608" height="224" rx="8" fill="#050B18" stroke="#1D4ED8" stroke-width="1.2"/>
+    <rect x="0" y="0" width="608" height="26" rx="8" fill="#0F172A"/>
+    <circle cx="16" cy="13" r="4" fill="#EF4444"/>
+    <circle cx="30" cy="13" r="4" fill="#F59E0B"/>
+    <circle cx="44" cy="13" r="4" fill="#10B981"/>
+    <text x="64" y="17" font-family="Courier, monospace" font-size="11" font-weight="700" fill="#94A3B8">ambient-authz.yaml</text>
+
+    <text x="20" y="54" font-family="Courier, monospace" font-size="13" font-weight="700" fill="#38BDF8">dataplane-mode: <tspan fill="#34D399">"ambient"</tspan></text>
+    <text x="20" y="84" font-family="Courier, monospace" font-size="13" font-weight="700" fill="#F43F5E">kind: <tspan fill="#E2E8F0">Gateway (istio-waypoint)</tspan></text>
+    <text x="20" y="114" font-family="Courier, monospace" font-size="13" font-weight="700" fill="#C084FC">kind: <tspan fill="#E2E8F0">AuthorizationPolicy (ALLOW)</tspan></text>
+    <text x="36" y="144" font-family="Courier, monospace" font-size="13" font-weight="600" fill="#38BDF8">from: <tspan fill="#E2E8F0">["cluster.local/ns/prod/sa/api"]</tspan></text>
+    <text x="20" y="174" font-family="Courier, monospace" font-size="13" font-weight="700" fill="#34D399">tunnel: <tspan fill="#A7F3D0">HBONE mTLS :15008</tspan></text>
   </g>
-  <g transform="translate(84 66)">
-    <rect width="164" height="36" rx="18" fill="#a78bfa" opacity="0.2" stroke="#a78bfa" stroke-width="1.2"/>
-    <text x="82" y="23" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#a78bfa" text-anchor="middle">DEVSECOPS</text>
+
+  <!-- Feature Badges -->
+  <g transform="translate(36, 412)">
+    <rect x="0" y="0" width="188" height="38" rx="6" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1"/>
+    <text x="94" y="24" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#BFDBFE" text-anchor="middle">Rust ztunnel L4 Node</text>
+
+    <rect x="210" y="0" width="188" height="38" rx="6" fill="#083344" stroke="#22D3EE" stroke-width="1"/>
+    <text x="304" y="24" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#A5F3FC" text-anchor="middle">HBONE :15008 mTLS</text>
+
+    <rect x="420" y="0" width="188" height="38" rx="6" fill="#2E1065" stroke="#A855F7" stroke-width="1"/>
+    <text x="514" y="24" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#E9D5FF" text-anchor="middle">Waypoint L7 Proxy</text>
   </g>
-  <text x="84" y="170" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#f8fafc" letter-spacing="0.5">ISTIO AMBIENT MESH</text>
-  <text x="84" y="232" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="#dbeafe" letter-spacing="0.5">ZTUNNEL &amp; WAYPOINT PROXY</text>
-  <text x="84" y="288" font-family="Arial,sans-serif" font-size="18" fill="#cbd5e1">DEVSECOPS / ISTIO / AMBIENT / MTLS</text>
-  <rect x="84" y="314" width="520" height="1.5" fill="#334155" opacity="0.9"/>
-  <text x="84" y="344" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#94a3b8">SIDECARLESS SERVICE MESH SECURITY</text>
-  <text x="84" y="372" font-family="Arial,sans-serif" font-size="14" fill="#94a3b8">Node-shared Rust ztunnel daemon, HBONE mTLS tunneling, and namespace Waypoint proxies.</text>
-  <g transform="translate(84 474)">
-    <rect width="124" height="38" rx="19" fill="#a78bfa" opacity="0.16" stroke="#a78bfa" stroke-width="1.2"/>
-    <text x="62.0" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">DEVSECOPS</text>
+</g>
+
+<!-- Right Side Control Tower -->
+<g transform="translate(770, 92)">
+  <!-- Top Card: 4-Stage Single-Topic Architecture Flow -->
+  <rect x="0" y="0" width="370" height="248" rx="14" fill="url(#panelGradIstio)" stroke="#1D4ED8" stroke-width="1.4"/>
+  <text x="22" y="30" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#60A5FA" letter-spacing="1.4">2-TIER AMBIENT DATA PLANE</text>
+
+  <g transform="translate(20, 44)">
+    <!-- Stage 1 -->
+    <rect x="0" y="0" width="148" height="54" rx="6" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.2"/>
+    <text x="12" y="21" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#EFF6FF">1. Source App Pod</text>
+    <text x="12" y="39" font-family="Courier, monospace" font-size="10" fill="#93C5FD">No Sidecar Container</text>
+
+    <line x1="150" y1="27" x2="178" y2="27" stroke="#22D3EE" stroke-width="2"/>
+    <polygon points="175,22 183,27 175,32" fill="#22D3EE"/>
+
+    <!-- Stage 2 -->
+    <rect x="184" y="0" width="146" height="54" rx="6" fill="#083344" stroke="#22D3EE" stroke-width="1.2"/>
+    <text x="196" y="21" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#CFFAFE">2. Node ztunnel</text>
+    <text x="196" y="39" font-family="Courier, monospace" font-size="10" fill="#67E8F9">L4 HBONE mTLS :15008</text>
+
+    <line x1="257" y1="56" x2="257" y2="76" stroke="#A855F7" stroke-width="2"/>
+    <polygon points="252,73 257,81 262,73" fill="#A855F7"/>
+
+    <!-- Stage 3 -->
+    <rect x="184" y="82" width="146" height="54" rx="6" fill="#2E1065" stroke="#A855F7" stroke-width="1.2"/>
+    <text x="196" y="103" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#F3E8FF">3. Waypoint Proxy</text>
+    <text x="196" y="121" font-family="Courier, monospace" font-size="10" fill="#D8B4FE">L7 AuthzPolicy Eval</text>
+
+    <line x1="182" y1="109" x2="154" y2="109" stroke="#10B981" stroke-width="2"/>
+    <polygon points="157,104 149,109 157,114" fill="#10B981"/>
+
+    <!-- Stage 4 -->
+    <rect x="0" y="82" width="148" height="54" rx="6" fill="#064E3B" stroke="#10B981" stroke-width="1.2"/>
+    <text x="12" y="103" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#D1FAE5">4. Dest ztunnel/Pod</text>
+    <text x="12" y="121" font-family="Courier, monospace" font-size="10" fill="#6EE7B7">Verified SPIFFE ID</text>
+
+    <!-- Defense Callout -->
+    <rect x="0" y="148" width="330" height="44" rx="6" fill="#050B18" stroke="#38BDF8" stroke-width="1"/>
+    <text x="12" y="167" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#7DD3FC">DECOUPLED L4 ENCRYPTION &amp; L7 GOVERNANCE</text>
+    <text x="12" y="183" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="500" fill="#94A3B8">Zero app pod restarts during mesh CVE upgrades</text>
   </g>
-  <g transform="translate(222 474)">
-    <rect width="110" height="38" rx="19" fill="#a78bfa" opacity="0.16" stroke="#a78bfa" stroke-width="1.2"/>
-    <text x="55.0" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">ISTIO</text>
+
+  <!-- Bottom Card: Quantitative Impact -->
+  <g transform="translate(0, 262)">
+    <rect x="0" y="0" width="370" height="224" rx="14" fill="url(#panelGradIstio)" stroke="#1D4ED8" stroke-width="1.4"/>
+    <text x="22" y="32" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#34D399" letter-spacing="1.4">CLUSTER EFFICIENCY IMPACT</text>
+
+    <g transform="translate(22, 54)">
+      <text x="0" y="26" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="900" fill="#38BDF8">-75% Memory</text>
+      <text x="0" y="48" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">Replaces Per-Pod Sidecar (~50MB) with Node Daemon</text>
+
+      <line x1="0" y1="68" x2="326" y2="68" stroke="#1E293B" stroke-width="1"/>
+
+      <text x="0" y="104" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="900" fill="#34D399">0 Pod Restarts</text>
+      <text x="0" y="126" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">Instant Namespace Label Onboarding &amp; Patching</text>
+    </g>
   </g>
-  <g transform="translate(346 474)">
-    <rect width="110" height="38" rx="19" fill="#a78bfa" opacity="0.16" stroke="#a78bfa" stroke-width="1.2"/>
-    <text x="55.0" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">AMBIENT</text>
-  </g>
-  <g transform="translate(84 536)">
-    <rect width="144" height="58" rx="16" fill="#111827" fill-opacity="0.78" stroke="#a78bfa" stroke-opacity="0.35" stroke-width="1.2"/>
-    <text x="18" y="24" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#94a3b8">CATEGORY</text>
-    <text x="18" y="43" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#f8fafc">DEVSECOPS</text>
-  </g>
-  <g transform="translate(246 536)">
-    <rect width="144" height="58" rx="16" fill="#111827" fill-opacity="0.78" stroke="#a78bfa" stroke-opacity="0.35" stroke-width="1.2"/>
-    <text x="18" y="24" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#94a3b8">SIGNALS</text>
-    <text x="18" y="43" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#f8fafc">05</text>
-  </g>
-  <g transform="translate(408 536)">
-    <rect width="144" height="58" rx="16" fill="#111827" fill-opacity="0.78" stroke="#a78bfa" stroke-opacity="0.35" stroke-width="1.2"/>
-    <text x="18" y="24" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#94a3b8">TAGS</text>
-    <text x="18" y="43" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#f8fafc">03</text>
-  </g>
-  <g transform="translate(1030 74)">
-    <rect width="130" height="34" rx="17" fill="#1d4ed8" opacity="0.18" stroke="#3b82f6" stroke-width="1.2"/>
-    <text x="65" y="22" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#bfdbfe" text-anchor="middle">October 13, 2026</text>
-  </g>
-  <line x1="50" y1="588" x2="1150" y2="588" stroke="#334155" stroke-width="1" opacity="0.5"/>
-  <text x="1150" y="612" font-family="Arial,sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">tech.2twodragon.com</text>
+</g>
+
+<!-- Footer Signature -->
+<text x="1140" y="608" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#64748B" text-anchor="end">tech.2twodragon.com</text>
 </svg>

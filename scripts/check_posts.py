@@ -171,7 +171,7 @@ _TITLE_DANGLING_TOKEN_SET = {
     "라고",
     "처럼",
 }
-_TITLE_DANGLING_ADVERBIAL_SUFFIX_RE = re.compile(r"(?:하게|도록|있게|없게)$")
+_TITLE_DANGLING_ADVERBIAL_SUFFIX_RE = re.compile(r"(?:하게|가능케|도록|있게|없게)$")
 # Trailing bare number/count that usually means the next noun got cut off.
 # Compound Korean units (5천만 = 50 million) are matched greedily so the
 # full unit is consumed rather than leaving "만" dangling at the end.
@@ -194,6 +194,9 @@ def _is_high_quality_cover_svg(raw_svg: str) -> bool:
         "SEVERITY DISTRIBUTION",
         "SEVERITY INDEX",
         "TECH SECURITY",
+        # Single-topic deep-dive architecture covers
+        "SINGLE-TOPIC DEEP DIVE",
+        "<!-- Left Hero Panel -->",
     )
     return any(marker in raw_svg for marker in markers)
 

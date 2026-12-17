@@ -140,9 +140,7 @@ spec:
   kprobes:
     - call: "sys_execve"
       syscall: true
-      selectors:
-        - matchArgs: [{ index: 0, operator: "Prefix", values: ["/tmp/", "/dev/shm/"] }]
-          matchActions: [{ action: "Sigkill" }]
+      selectors: [{ matchArgs: [{ index: 0, operator: "Prefix", values: ["/tmp/", "/dev/shm/"] }], matchActions: [{ action: "Sigkill" }] }]
 ```
 
 ### 3.4 Tetragon 실시간 감사 이벤트 JSON 필터링

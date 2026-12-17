@@ -5,7 +5,7 @@ date: 2026-06-12 09:38:42 +0900
 last_modified_at: 2026-06-12T09:38:42+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Zero-Day, CVE, ML, AI]
-excerpt: "ShinyHunters, Oracle PeopleSoft · 새로운 GreatXML 익스플로잇, 복구 파티션 XML 파일을 통해 등 2026년 06월 12일 보고된 30건의 보안/기술 이슈를 운영 관점에서 점검합니다. 각 항목의 원문 링크를 함께 실어 1차 출처에서 바로 확인할 수 있습니다."
+excerpt: "ShinyHunters, Oracle PeopleSoft · 새로운 GreatXML 익스플로잇, 복구 파티션 XML 파일 악용 등 2026년 06월 12일 보고된 30건의 보안/기술 이슈를 운영 관점에서 점검합니다. 각 항목의 원문 링크를 함께 실어 1차 출처에서 바로 확인할 수 있습니다."
 description: "2026년 06월 12일 보안 뉴스 요약. The Hacker News, BleepingComputer 등 30건을 분석하고 ShinyHunters, Oracle, 새로운 GreatXML 익스플로잇 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Zero-Day, CVE, ML]
 author: Twodragon
@@ -28,7 +28,7 @@ summary_card:
     - "AI"
     - "2026"
   highlights:
-    - { source: "The Hacker News", title: "ShinyHunters, Oracle PeopleSoft 제로데이(CVE-2026-35273)를 악용해" }
+    - { source: "The Hacker News", title: "ShinyHunters, Oracle PeopleSoft 제로데이(CVE-2026-35273) 악용 침해" }
     - { source: "The Hacker News", title: "새로운 GreatXML 익스플로잇, 복구 파티션 XML 파일을 통해 Windows BitLocker 우회" }
     - { source: "The Hacker News", title: "Gentlemen 랜섬웨어, 478명 피해자 발생 및 웜처럼 확산 가능" }
     - { source: "Google Cloud Blog", title: "기밀 AI의 새로운 시대를 여는 동력" }

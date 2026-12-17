@@ -93,3 +93,13 @@ def test_generate_fallback_svg_writes_modernized_cover(tmp_path):
     assert 'width="None" height="None"' not in svg
     assert "VISUAL SYSTEM" in svg
     assert "CATEGORY" in svg
+    assert "SINGLE-TOPIC DEEP DIVE" in svg
+    assert "SINGLE-TOPIC SECURITY &amp; PERFORMANCE IMPACT" in svg
+    assert (
+        "Clean technical cover with stronger depth, hierarchy, and category-specific structure."
+        not in svg
+    )
+
+    from scripts.lint_svg_compliance import lint_file
+
+    assert lint_file(str(output_path.with_suffix(".svg"))) == []

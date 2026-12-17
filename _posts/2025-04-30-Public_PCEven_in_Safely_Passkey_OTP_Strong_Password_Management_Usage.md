@@ -44,7 +44,7 @@ summary_card:
 
 ![Security News Section Banner](/assets/images/section-security.svg)
 
-## 경영진 요약
+## 경영진 요약 (Executive Summary)
 
 ### 위험도 스코어카드
 

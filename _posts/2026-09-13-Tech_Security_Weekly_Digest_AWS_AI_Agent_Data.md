@@ -5,7 +5,7 @@ date: 2026-09-13 11:12:35 +0900
 last_modified_at: 2026-09-13T11:12:35+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AWS, AI, Agent, Data]
-excerpt: "CISA, Artifactory, ScreenConnect 및 · 전사적 AI 도입이 SOC에 미치는 영향 등 2026년 09월 13일 보고된 18건의 보안/기술 이슈를 운영 관점에서 점검합니다. 위협 인텔리전스·패치 적용·탐지 룰 보강을 중심으로 한 실무 체크리스트를 함께 제공합니다."
+excerpt: "CISA, Artifactory, ScreenConnect · 전사적 AI 도입이 SOC에 미치는 영향 등 2026년 09월 13일 보고된 18건의 보안/기술 이슈를 운영 관점에서 점검합니다. 위협 인텔리전스·패치 적용·탐지 룰 보강을 중심으로 한 실무 체크리스트를 함께 제공합니다."
 description: "2026년 09월 13일 보안 뉴스 요약. The Hacker News, BleepingComputer, TechCrunch Security 등 18건을 분석하고 CISA, Artifactory, 전사적 AI 도입이 SOC에 미치는 영향 등 DevSecOps 대응 포인트를 정리합니다."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AWS, AI, Agent]
 author: Twodragon
@@ -28,7 +28,7 @@ summary_card:
     - "Data"
     - "2026"
   highlights:
-    - { source: "The Hacker News", title: "CISA, Artifactory, ScreenConnect 및 RouterOS의 활발히 악용되는 5개" }
+    - { source: "The Hacker News", title: "CISA, Artifactory·ScreenConnect·RouterOS 악용 취약점 5건 KEV 추가" }
     - { source: "The Hacker News", title: "전사적 AI 도입이 SOC에 미치는 영향" }
     - { source: "The Hacker News", title: "OpenAI Agents, RubyDoc 서버에서 RCE 획득한 RubyGems 캠페인에 연루" }
 ---

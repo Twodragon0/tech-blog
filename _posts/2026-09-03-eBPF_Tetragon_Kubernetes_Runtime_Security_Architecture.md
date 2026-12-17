@@ -71,21 +71,13 @@ Cilium 프로젝트에서 개발한 **Tetragon**은 eBPF의 능력을 극대화�
 sequenceDiagram
     autonumber
     actor Attacker as Malicious Actor
-    participant Container as Compromised Pod (bash)
-    participant Kernel as Linux Kernel (eBPF / LSM)
-    participant Tetra as Tetragon Agent (DaemonSet)
-    participant SIEM as SIEM / Prometheus
-
-    Attacker->>Container: 1. Exploit Vulnerability & Run Reverse Shell
-    Container->>Kernel: 2. Invoke Syscall (sys_execve / sys_connect)
-    Note over Kernel: eBPF Hook intercepts syscall<br/>Evaluate TracingPolicy in-kernel (< 1ms)
-    alt Violation Detected (e.g. Reverse Shell or Token Access)
-        Kernel-->>Container: 3a. In-Kernel SIGKILL (Process Terminated Instantly)
-        Kernel->>Tetra: 3b. Send Audit Event via BPF Ring Buffer
-        Tetra->>SIEM: 3c. JSON Audit Log (Pod, Namespace, Threat Type)
-    else Legitimate System Call
-        Kernel-->>Container: 4a. Allow Execution
-    end
+    participant Container as Compromised Pod
+    participant Kernel as Linux Kernel (eBPF)
+    participant Tetra as Tetragon DaemonSet
+    Attacker->>Container: 1. Exploit & Spawn Reverse Shell
+    Container->>Kernel: 2. Invoke Syscall (sys_execve / sys_openat)
+    Kernel-->>Container: 3. Match TracingPolicy -> Inline SIGKILL (0ms)
+    Kernel->>Tetra: 4. Emit K8s-Enriched Audit Event via RingBuf
 ```
 
 ### 2.1 kprobes, tracepoints, LSM 훅 기반 정밀 감지
@@ -108,22 +100,13 @@ Tetragon은 리눅스 커널의 다양한 진입점에 eBPF 프로그램을 부�
 # https://tetragon.io/docs/concepts/tracing-policy/
 apiVersion: cilium.io/v1alpha1
 kind: TracingPolicy
-metadata:
-  name: "block-k8s-token-theft"
+metadata: { name: "block-k8s-token-theft" }
 spec:
   kprobes:
     - call: "sys_openat"
       syscall: true
-      args:
-        - index: 1
-          type: "string"
-      selectors:
-        - matchArgs:
-            - index: 1
-              operator: "Prefix"
-              values: ["/var/run/secrets/kubernetes.io/serviceaccount/token"]
-          matchActions:
-            - action: Sigkill
+      args: [{ index: 1, type: "string" }]
+      selectors: [{ matchArgs: [{ index: 1, operator: "Prefix", values: ["/var/run/secrets/kubernetes.io/serviceaccount/token"] }], matchActions: [{ action: Sigkill }] }]
 ```
 
 ### 3.2 레시피 2: 리버스 쉘 및 비인가 대화형 쉘 실행 차단
@@ -133,23 +116,13 @@ spec:
 # https://tetragon.io/docs/concepts/tracing-policy/
 apiVersion: cilium.io/v1alpha1
 kind: TracingPolicyNamespaced
-metadata:
-  name: "block-interactive-shell"
-  namespace: "production"
+metadata: { name: "block-interactive-shell", namespace: "production" }
 spec:
   kprobes:
     - call: "sys_execve"
       syscall: true
-      args:
-        - index: 0
-          type: "string"
-      selectors:
-        - matchArgs:
-            - index: 0
-              operator: "Postfix"
-              values: ["/sh", "/bash", "/nc", "/zsh"]
-          matchActions:
-            - action: Sigkill
+      args: [{ index: 0, type: "string" }]
+      selectors: [{ matchArgs: [{ index: 0, operator: "Postfix", values: ["/sh", "/bash", "/nc", "/zsh"] }], matchActions: [{ action: Sigkill }] }]
 ```
 
 ### 3.3 레시피 3: 커널 네임스페이스 탈옥(unshare, setns) 차단
@@ -159,20 +132,11 @@ spec:
 # https://tetragon.io/docs/concepts/tracing-policy/
 apiVersion: cilium.io/v1alpha1
 kind: TracingPolicy
-metadata:
-  name: "prevent-namespace-escape"
+metadata: { name: "prevent-namespace-escape" }
 spec:
   kprobes:
-    - call: "sys_setns"
-      syscall: true
-      selectors:
-        - matchActions:
-            - action: Sigkill
-    - call: "sys_unshare"
-      syscall: true
-      selectors:
-        - matchActions:
-            - action: Sigkill
+    - { call: "sys_setns", syscall: true, selectors: [{ matchActions: [{ action: Sigkill }] }] }
+    - { call: "sys_unshare", syscall: true, selectors: [{ matchActions: [{ action: Sigkill }] }] }
 ```
 
 ---

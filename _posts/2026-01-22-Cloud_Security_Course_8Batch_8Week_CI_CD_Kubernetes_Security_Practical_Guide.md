@@ -12,8 +12,11 @@ description: '클라우드 보안 과정 8기 8주차: CI/CD 파이프라인 보
 excerpt: "클라우드 보안 과정 8기 8주차: CI/CD 파이프라인 보안(Trivy·Snyk·Vault 통합), Kubernetes 네트워크 보안 정책(Network Policy·RBAC), Pod Security Standards, Cursor·Claude를 활용한 AI 기반 DevSecOps 강화 실습을 다룹니다."
 image: /assets/images/2026-01-22-Cloud_Security_Course_8Batch_8Week_CI_CD_Kubernetes_Security_Practical_Guide.svg
 cover_style: l20
-image_alt: 'Cloud Security Course 8Batch 8Week: CI/CD and Kubernetes Security Practical'
 layout: post
+image_alt: 'Cloud Security Course 8Batch 8Week: CI/CD and Kubernetes Security Practical'
+keywords: [CI/CD, Kubernetes, DevSecOps, K8s-Security, Cloud-Security, ArgoCD, Jenkins, Network-Policies]
+title: "클라우드 보안 8기 8주차: CI/CD와 Kubernetes 보안 실전 가이드"
+toc: true
 original_url: https://twodragon.tistory.com/708
 series: "Cloud Security Course 8기"
 series_order: 9
@@ -29,9 +32,6 @@ tags:
 - Network-Policies
 - RBAC
 - Pod-Security-Standards
-keywords: [CI/CD, Kubernetes, DevSecOps, K8s-Security, Cloud-Security, ArgoCD, Jenkins, Network-Policies]
-title: "클라우드 보안 8기 8주차: CI/CD와 Kubernetes 보안 실전 가이드"
-toc: true
 redirect_from:
   - /posts/2026/01/Cloud_Security_Course_8Batch_8Week_CI_CD_Kubernetes_Security_Practical_Guide/
   - /posts/2026-01-22-Cloud_Security_Course_8Batch_8Week_CI_CD_Kubernetes_Security_Practical_Guide/

@@ -81,7 +81,7 @@ summary_card:
 
 ---
 
-## 📊 빠른 참조
+## 📊 빠른 참조 및 경영진 브리핑 (Executive Summary)
 
 ### 이번 주 하이라이트
 
