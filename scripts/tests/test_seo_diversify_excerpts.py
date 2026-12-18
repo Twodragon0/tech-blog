@@ -116,6 +116,26 @@ class TestBuildDiverseExcerpt:
         assert "‘SOC를’ 소식" in excerpt
         assert 150 <= len(excerpt) <= 220
 
+    def test_truncated_conjunction_and_adverbial_tails_stripped(
+        self, tmp_path: Path
+    ) -> None:
+        path = tmp_path / "2026-11-14-Tech_Security_Weekly_Digest_Patch_AWS_Cloud_AI.md"
+        excerpt = _build_diverse_excerpt(
+            path,
+            title="보안 다이제스트",
+            highlights=[
+                "PostgreSQL, 인증된 RCE 가능하게",
+                "SCKit, ScreenConnect 악용해 원격 접근 배포 및 기술자 세션 노려",
+            ],
+            existing=V1_EXCERPT,
+            body=DIGEST_BODY,
+        )
+        assert "가능하게’" not in excerpt
+        assert "배포 및’" not in excerpt
+        assert "배포 및 등" not in excerpt
+        assert "‘PostgreSQL, 인증된 RCE’ 소식" in excerpt
+        assert "‘SCKit, ScreenConnect 악용해 원격 접근 배포’ 소식" in excerpt
+
     def test_length_within_seo_window(self, tmp_path: Path) -> None:
         path = _write_fixture_post(
             tmp_path, "2026-05-18-Tech_Security_Weekly_Digest_X.md"

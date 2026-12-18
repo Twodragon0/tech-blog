@@ -636,6 +636,8 @@ if not api_key:
 ### 보안 및 컴플라이언스
 - [OWASP AI 보안 가이드라인](https://owasp.org/www-project-ai-security/)
 - [AI 생성 콘텐츠 저작권 가이드](https://www.copyright.gov/ai/)
+- [AI 음악 및 영상 생성 DevSecOps 실전 가이드]({% post_url 2026-01-11-AI_Music_Video_Generation_Complete_Guide_DevSecOps_Perspective %})
+- [Claude Code 및 OpenCode 실무 모범 사례]({% post_url 2026-02-25-Claude_Code_OpenCode_Best_Practices %})
 
 ---
 

@@ -1,7 +1,10 @@
 ---
 
 layout: post
+keywords: [Docker, Kubernetes, Container, K8s, Cloud-Security]
 title: '클라우드 시큐리티 과정 7기 - 7주차: Docker 및 Kubernetes 이해'
+toc: true
+image_alt: 'Cloud Security Course 7Batch 7Week: Docker and Kubernetes Understanding'
 date: 2025-05-30 09:00:00 +0900
 last_modified_at: 2026-04-16T11:29:01+09:00
 categories:
@@ -16,10 +19,8 @@ tags:
 excerpt: "클라우드 시큐리티 과정 7기 7주차 핵심 정리. Docker 기초(이미지, 컨테이너, Dockerfile), Kubernetes 아키텍처(Control Plane, Node, Pod), 컨테이너 보안 Best Practices, 런타임 보안 도구(Trivy, Falco) 활용법, 2025년 최신 업데이트까지 실무 중심으로 학습합니다."
 description: "클라우드 시큐리티 과정 7기 7주차 핵심 정리. Docker 기초(이미지, 컨테이너, Dockerfile), Kubernetes 아키텍처(Control Plane, Node, Pod), 컨테이너 보안 Best Practices, 런타임 보안 도구(Trivy, Falco) 활용법, 2025년 최신 업데이트까지 실무 중심으로 학습합니다."
 image: /assets/images/2025-05-30-Cloud_Security_Course_7Batch_-_7Week_Docker_and_Kubernetes.svg
-toc: true
 author: Yongho Ha
 comments: true
-image_alt: 'Cloud Security Course 7Batch 7Week: Docker and Kubernetes Understanding'
 certifications:
 - ckad
 - cka
@@ -27,6 +28,11 @@ original_url: https://twodragon.tistory.com/686
 series: "Cloud Security Course 7기"
 series_order: 5
 series_total: 7
+redirect_from:
+  - /posts/2025/05/Cloud_Security_Course_7Batch_-_7Week_Docker_And_Kubernetes_Understanding/
+  - /posts/2025-05-30-Cloud_Security_Course_7Batch_-_7Week_Docker_And_Kubernetes_Understanding/
+  - /posts/2025/05/30/Cloud_Security_Course_7Batch_-_7Week_Docker_And_Kubernetes_Understanding/
+  - /posts/2025/05/29/Cloud_Security_Course_7Batch_-_7Week_Docker_And_Kubernetes_Understanding/
 summary_card:
   title: "클라우드 시큐리티 과정 7기 - 7주차: Docker 및 Kubernetes 이해"
   audience: "클라우드 보안 전문가, DevOps 엔지니어, 보안 담당자"
@@ -40,15 +46,10 @@ summary_card:
     - "Cloud-Security"
     - "DevSecOps"
   highlights:
-    - { source: "Docker 기초", title: "이미지/컨테이너/Dockerfile 개념, 기본 Docker 명령어(pull, run, ps, logs, stop, rm), Registry(Docker Hub), 컨테이너 격리 및 실행 환경" }
-    - { source: "Kubernetes 아키텍처", title: "Control Plane(API Server, etcd, Scheduler, Controller Manager), Node(kubelet, Pods), 주요 리소스(Pod, Deployment, Service, ConfigMap, Secret, Namespace)" }
-    - { source: "컨테이너 보안 Best Practices", title: "최소 권한 원칙, 이미지 스캔(Trivy, Snyk), Secret 관리(Kubernetes Secrets, External Secrets Operator), 비루트 사용자 실행, 읽기 전용 파일시스템" }
-    - { source: "런타임 보안", title: "Trivy 취약점 스캔, Falco 이상 행위 탐지, Pod Security Standards 적용, Network Policy 구현, Minikube/K9s 실습 가이드" }
-redirect_from:
-  - /posts/2025/05/Cloud_Security_Course_7Batch_-_7Week_Docker_And_Kubernetes_Understanding/
-  - /posts/2025-05-30-Cloud_Security_Course_7Batch_-_7Week_Docker_And_Kubernetes_Understanding/
-  - /posts/2025/05/30/Cloud_Security_Course_7Batch_-_7Week_Docker_And_Kubernetes_Understanding/
-  - /posts/2025/05/29/Cloud_Security_Course_7Batch_-_7Week_Docker_And_Kubernetes_Understanding/
+    - { source: "Docker 기초", title: "이미지/컨테이너/Dockerfile 개념, 기본 명령어(pull, run, ps, logs), 컨테이너 격리 환경" }
+    - { source: "Kubernetes 아키텍처", title: "Control Plane(API Server, etcd, Scheduler), Node(kubelet), 주요 리소스(Pod, Service, Secret)" }
+    - { source: "컨테이너 보안 Best Practices", title: "최소 권한 원칙, 이미지 스캔(Trivy, Snyk), Secret 관리, 비루트 실행, 읽기 전용 파일시스템" }
+    - { source: "런타임 보안", title: "Trivy 취약점 스캔, Falco 이상 행위 탐지, Pod Security Standards, Network Policy" }
 ---
 {% include ai-summary-card.html %}
 

@@ -1345,8 +1345,329 @@ def _render_cover_metric_cards(
     return "\n".join(cards)
 
 
+def _compose_single_topic_summary(
+    post_info: Dict, tokens: list[str], category_label: str
+) -> str:
+    """Build an ASCII-clean single-topic technical summary (never placeholder text)."""
+    raw_candidates = [
+        str(post_info.get("description", "")),
+        str(post_info.get("excerpt", "")),
+        str(post_info.get("title", "")),
+    ]
+    for raw in raw_candidates:
+        ascii_only = _strip_korean(raw)
+        ascii_only = re.sub(r"[^A-Za-z0-9_./:+,\-() ]+", " ", ascii_only)
+        ascii_only = re.sub(r"\s+", " ", ascii_only).strip(" ,;:-")
+        if len(ascii_only) >= 28:
+            return ascii_only[:76].rstrip(" ,;:-")
+
+    token_chain = " + ".join(tokens[:3]) if tokens else category_label
+    return f"Deep-dive {category_label} architecture: {token_chain} control plane and runtime defense"[
+        :76
+    ]
+
+
+_SINGLE_TOPIC_BLUEPRINTS = [
+    (
+        r"tetragon|sigkill|kprobe|tracingpolicy",
+        {
+            "arch_title": "IN-KERNEL EBPF ENFORCEMENT FLOW",
+            "spec_header": "TRACINGPOLICY // KERNEL HOOK SPEC",
+            "spec_lines": [
+                ("hook:", "kprobe/__x64_sys_execve + sys_setns", "#38bdf8"),
+                ("match:", "matchNamespaces: [Pid, Mnt] -> NonHost", "#fbbf24"),
+                ("action:", "Sigkill (in-kernel signal delivery)", "#f87171"),
+            ],
+            "stage1": ("Pod Syscall", "execve / setns / openat"),
+            "stage2": ("eBPF Hook", "Kernel kprobe & LSM"),
+            "stage3": ("TracingPolicy", "In-Kernel Rule Match"),
+            "stage4": ("Inline SIGKILL", "Send signal on match"),
+            "gate_banner": "POLICY: Match namespace changes and process execution",
+            "kpi1": ("Enforcement", "Inline Kernel SIGKILL"),
+            "kpi2": ("Filtering", "In-Kernel Policy Checks"),
+        },
+    ),
+    (
+        r"falco|modern[_\s-]?ebpf|co-re|sidekick",
+        {
+            "arch_title": "MODERN EBPF CO-RE EVENT DETECTION",
+            "spec_header": "FALCO ENGINE // CO-RE RING BUFFER",
+            "spec_lines": [
+                ("engine:", "modern_ebpf (BTF CO-RE single binary)", "#22d3ee"),
+                ("buffer:", "BPF_MAP_TYPE_RINGBUF", "#34d399"),
+                ("response:", "Optional routing via Falcosidekick", "#a78bfa"),
+            ],
+            "stage1": ("Syscall Event", "execve / ptrace / setns"),
+            "stage2": ("CO-RE Probe", "BTF Relocation + RingBuf"),
+            "stage3": ("Falco Engine", "Rule Match & Enrichment"),
+            "stage4": ("Alert Output", "Configured destinations"),
+            "gate_banner": "ALERT: Route matching events to configured outputs",
+            "kpi1": ("CO-RE", "BTF CO-RE Portability"),
+            "kpi2": ("Rule Alerts", "Event Notifications"),
+        },
+    ),
+    (
+        r"istio|ambient|ztunnel|waypoint|hbone",
+        {
+            "arch_title": "AMBIENT MESH L4/L7 SPLIT DATA PLANE",
+            "spec_header": "AMBIENT MESH // HBONE & WAYPOINT SPEC",
+            "spec_lines": [
+                ("l4_node:", "ztunnel DaemonSet (Rust HBONE mTLS :15008)", "#60a5fa"),
+                ("identity:", "spiffe://cluster.local/ns/prod/sa/workload", "#34d399"),
+                (
+                    "l7_policy:",
+                    "Waypoint Envoy Proxy -> AuthorizationPolicy",
+                    "#a78bfa",
+                ),
+            ],
+            "stage1": ("App Pod", "Sidecarless Netns"),
+            "stage2": ("Node ztunnel", "L4 HBONE mTLS (:15008)"),
+            "stage3": ("Waypoint Proxy", "Namespace L7 Envoy Gate"),
+            "stage4": ("Target Pod", "Verified SPIFFE Identity"),
+            "gate_banner": "DESIGN: Shared node proxies and optional waypoints",
+            "kpi1": ("Node Proxy", "Shared Node ztunnel Pool"),
+            "kpi2": ("Sidecarless", "Transparent Mesh Onboarding"),
+        },
+    ),
+    (
+        r"sigstore|cosign|slsa|fulcio|rekor|kyverno",
+        {
+            "arch_title": "KEYLESS OIDC & SLSA L3 SUPPLY CHAIN GATE",
+            "spec_header": "COSIGN V3 KEYLESS // KYVERNO ADMISSION SPEC",
+            "spec_lines": [
+                (
+                    "identity:",
+                    "GitHub Actions OIDC -> Fulcio 10m X.509 Cert",
+                    "#a78bfa",
+                ),
+                (
+                    "tlog_verify:",
+                    "Rekor Merkle Transparency Log + OCI Digest",
+                    "#38bdf8",
+                ),
+                (
+                    "admission:",
+                    "Kyverno verifyImages -> Enforce SLSA Level 3",
+                    "#34d399",
+                ),
+            ],
+            "stage1": ("CI OIDC Token", "Ephemeral Job Identity"),
+            "stage2": ("Fulcio + Rekor", "10m Cert & Merkle TLog"),
+            "stage3": ("OCI Registry", "Signed Digest & SLSA L3"),
+            "stage4": ("Kyverno Gate", "K8s Admission Verification"),
+            "gate_banner": "BLOCKS: Unsigned / Tampered Container Images & Static Key Leakage",
+            "kpi1": ("Keyless", "Short-Lived Fulcio Cert"),
+            "kpi2": ("Verification", "SLSA L3 Provenance Gate"),
+        },
+    ),
+    (
+        r"\bmcp\b|gvisor|runsc|spiffe|sandbox",
+        {
+            "arch_title": "ZERO-TRUST MCP SANDBOX & MTLS PIPELINE",
+            "spec_header": "MCP RUNTIME // GVISOR & SPIFFE SVID SPEC",
+            "spec_lines": [
+                (
+                    "auth_mtls:",
+                    "SPIFFE X.509 SVID mutual TLS via Envoy proxy",
+                    "#22d3ee",
+                ),
+                ("sandbox:", "runsc (gVisor Sentry user-space kernel)", "#34d399"),
+                ("filtering:", "seccomp default-drop + eBPF egress air-gap", "#f87171"),
+            ],
+            "stage1": ("AI Agent RPC", "Tool Call Request"),
+            "stage2": ("SPIFFE mTLS", "SVID Mutual Auth Gate"),
+            "stage3": ("gVisor Sandbox", "runsc User-Space Kernel"),
+            "stage4": ("Seccomp + eBPF", "Syscall & Egress Lock"),
+            "gate_banner": "BLOCKS: Tool Poisoning, Host Kernel Escape & Credential Exfiltration",
+            "kpi1": ("Sandbox", "User-Space Kernel Boundary"),
+            "kpi2": ("Egress Rules", "Default-Deny Network Lock"),
+        },
+    ),
+    (
+        r"validatingadmission|admission|cel\b|kubernetes|k8s",
+        {
+            "arch_title": "KUBERNETES CONTROL PLANE & POLICY ENGINE",
+            "spec_header": "K8S API SERVER // IN-PROCESS POLICY SPEC",
+            "spec_lines": [
+                ("admission:", "ValidatingAdmissionPolicy (In-Process CEL)", "#60a5fa"),
+                (
+                    "expression:",
+                    "object.spec.securityContext.runAsNonRoot == true",
+                    "#34d399",
+                ),
+                ("runtime:", "PodSecurity restricted + NetworkPolicy lock", "#fbbf24"),
+            ],
+            "stage1": ("API Request", "kubectl / GitOps Deploy"),
+            "stage2": ("AuthN / RBAC", "OIDC & Least Privilege"),
+            "stage3": ("CEL Admission", "In-Process Policy Eval"),
+            "stage4": ("Hardened Pod", "Non-Root & Isolated Net"),
+            "gate_banner": "BLOCKS: Privileged Pods, HostPath Mounts & Webhook Timeout Bottlenecks",
+            "kpi1": ("CEL Evaluation", "Native API Server CEL Check"),
+            "kpi2": ("Admission", "Built-In Control Plane Gate"),
+        },
+    ),
+    (
+        r"aws|iam|abac|control tower|scp|cloud|gcp",
+        {
+            "arch_title": "CLOUD ZERO-TRUST & ABAC GOVERNANCE FLOW",
+            "spec_header": "CLOUD IAM // SESSION TAG & SCP GUARDRAIL SPEC",
+            "spec_lines": [
+                (
+                    "principal:",
+                    "aws:PrincipalTag/Dept == aws:ResourceTag/Dept",
+                    "#60a5fa",
+                ),
+                (
+                    "guardrail:",
+                    "Organizations SCP deny regions & root actions",
+                    "#fbbf24",
+                ),
+                (
+                    "telemetry:",
+                    "CloudTrail Lake + GuardDuty automated quarantine",
+                    "#34d399",
+                ),
+            ],
+            "stage1": ("IdP Federation", "SAML / OIDC + Session Tags"),
+            "stage2": ("IAM Identity", "Permission Set & ABAC Eval"),
+            "stage3": ("SCP Guardrail", "Org-Wide Boundary Check"),
+            "stage4": ("Cloud Resource", "Scoped Least-Privilege Access"),
+            "gate_banner": "BLOCKS: Cross-Account Privilege Escalation & Unencrypted Resource Access",
+            "kpi1": ("Policy Rules", "Replaces Static RBAC Sprawl"),
+            "kpi2": ("Audit Events", "CloudTrail Lake Attribution"),
+        },
+    ),
+]
+
+_DEFAULT_SINGLE_TOPIC_BLUEPRINT = {
+    "arch_title": "SINGLE-TOPIC SECURITY & CONTROL ARCHITECTURE",
+    "spec_header": "DEFENSE-IN-DEPTH // TECHNICAL CONTROL SPEC",
+    "spec_lines": [
+        (
+            "ingress_gate:",
+            "Strict schema validation + cryptographic identity check",
+            "#38bdf8",
+        ),
+        (
+            "policy_eval:",
+            "Zero-trust least-privilege rule enforcement engine",
+            "#34d399",
+        ),
+        (
+            "telemetry:",
+            "Immutable audit logging + automated anomaly containment",
+            "#a78bfa",
+        ),
+    ],
+    "stage1": ("Input / Request", "Untrusted Boundary"),
+    "stage2": ("Policy Engine", "Identity & Schema Verify"),
+    "stage3": ("Runtime Guard", "Sandboxed Execution"),
+    "stage4": ("Audit & Response", "Policy-Based Response"),
+    "gate_banner": "ENFORCES: End-to-End Least Privilege, Runtime Isolation & Continuous Audit",
+    "kpi1": ("Zero-Trust", "Explicit Verify at Every Layer"),
+    "kpi2": ("Audit Trail", "Automated Detection & Response"),
+}
+
+
+def _select_single_topic_blueprint(post_info: Dict, tokens: list[str]) -> Dict:
+    haystack = " ".join(
+        [
+            str(post_info.get("filename", "")),
+            str(post_info.get("title", "")),
+            str(post_info.get("excerpt", "")),
+            " ".join(str(t) for t in post_info.get("tags", [])),
+            " ".join(tokens),
+        ]
+    ).lower()
+    for pattern, blueprint in _SINGLE_TOPIC_BLUEPRINTS:
+        if re.search(pattern, haystack):
+            return blueprint
+    return _DEFAULT_SINGLE_TOPIC_BLUEPRINT
+
+
+def _render_single_topic_spec_box(blueprint: Dict, accent: str) -> str:
+    lines_svg = []
+    y_cursor = 52
+    for key, val, color in blueprint["spec_lines"][:3]:
+        lines_svg.append(
+            f'    <text x="18" y="{y_cursor}" font-family="Courier,monospace" font-size="12.5" font-weight="700" fill="{color}">{_escape_svg_text(key)} <tspan fill="#e2e8f0" font-weight="600">{_escape_svg_text(val)}</tspan></text>'
+        )
+        y_cursor += 24
+    joined_lines = "\n".join(lines_svg)
+    return f'''  <g transform="translate(84 352)">
+    <rect width="560" height="106" rx="12" fill="#090d16" fill-opacity="0.92" stroke="{accent}" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="0" y="0" width="560" height="26" rx="12" fill="#1e293b" fill-opacity="0.7"/>
+    <circle cx="16" cy="13" r="4" fill="#ef4444"/>
+    <circle cx="30" cy="13" r="4" fill="#f59e0b"/>
+    <circle cx="44" cy="13" r="4" fill="#22c55e"/>
+    <text x="62" y="17" font-family="Courier,monospace" font-size="11" font-weight="700" fill="#94a3b8">{_escape_svg_text(blueprint["spec_header"])}</text>
+{joined_lines}
+  </g>'''
+
+
+def _render_single_topic_right_panel(
+    blueprint: Dict, accent: str, category_label: str
+) -> str:
+    s1_title, s1_sub = blueprint["stage1"]
+    s2_title, s2_sub = blueprint["stage2"]
+    s3_title, s3_sub = blueprint["stage3"]
+    s4_title, s4_sub = blueprint["stage4"]
+    kpi1_val, kpi1_sub = blueprint["kpi1"]
+    kpi2_val, kpi2_sub = blueprint["kpi2"]
+
+    return f'''  <g transform="translate(684 114)" filter="url(#shadow)">
+    <rect width="456" height="284" rx="20" fill="url(#panel)" stroke="{accent}" stroke-opacity="0.42" stroke-width="1.5"/>
+    <rect x="18" y="16" width="420" height="28" rx="8" fill="#090d16" stroke="#334155" stroke-width="1"/>
+    <text x="30" y="34" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="{accent}" letter-spacing="1.2">{_escape_svg_text(blueprint["arch_title"])}</text>
+    <text x="426" y="34" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#94a3b8" text-anchor="end">{_escape_svg_text(category_label)}</text>
+
+    <g transform="translate(22 58)">
+      <rect x="0" y="0" width="186" height="64" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+      <text x="14" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#f8fafc">1. {_escape_svg_text(s1_title)}</text>
+      <text x="14" y="44" font-family="Courier,monospace" font-size="11" fill="#7dd3fc">{_escape_svg_text(s1_sub)}</text>
+
+      <line x1="190" y1="32" x2="218" y2="32" stroke="{accent}" stroke-width="2"/>
+      <polygon points="216,27 224,32 216,37" fill="{accent}"/>
+
+      <rect x="226" y="0" width="186" height="64" rx="10" fill="#0f172a" stroke="{accent}" stroke-width="1.3"/>
+      <text x="240" y="24" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#f8fafc">2. {_escape_svg_text(s2_title)}</text>
+      <text x="240" y="44" font-family="Courier,monospace" font-size="11" fill="#cbd5e1">{_escape_svg_text(s2_sub)}</text>
+
+      <line x1="319" y1="66" x2="319" y2="88" stroke="{accent}" stroke-width="2"/>
+      <polygon points="314,86 319,94 324,86" fill="{accent}"/>
+
+      <rect x="226" y="96" width="186" height="64" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.3"/>
+      <text x="240" y="120" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#f8fafc">3. {_escape_svg_text(s3_title)}</text>
+      <text x="240" y="140" font-family="Courier,monospace" font-size="11" fill="#ddd6fe">{_escape_svg_text(s3_sub)}</text>
+
+      <line x1="222" y1="128" x2="194" y2="128" stroke="#34d399" stroke-width="2"/>
+      <polygon points="196,123 188,128 196,133" fill="#34d399"/>
+
+      <rect x="0" y="96" width="186" height="64" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.3"/>
+      <text x="14" y="120" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#f8fafc">4. {_escape_svg_text(s4_title)}</text>
+      <text x="14" y="140" font-family="Courier,monospace" font-size="11" fill="#6ee7b7">{_escape_svg_text(s4_sub)}</text>
+
+      <rect x="0" y="174" width="412" height="38" rx="8" fill="#090d16" stroke="#ef4444" stroke-opacity="0.65" stroke-width="1.1"/>
+      <text x="14" y="197" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="#fca5a5">{_escape_svg_text(blueprint["gate_banner"])}</text>
+    </g>
+  </g>
+  <g transform="translate(684 412)" filter="url(#shadow)">
+    <rect width="456" height="162" rx="20" fill="url(#panel)" stroke="#334155" stroke-width="1.3"/>
+    <text x="24" y="30" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="#34d399" letter-spacing="1.2">SECURITY CONTROLS &amp; RUNTIME BEHAVIOR</text>
+    <g transform="translate(24 46)">
+      <rect x="0" y="0" width="196" height="94" rx="12" fill="#090d16" stroke="{accent}" stroke-opacity="0.45" stroke-width="1.1"/>
+      <text x="16" y="40" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="{accent}">{_escape_svg_text(kpi1_val)}</text>
+      <text x="16" y="68" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#cbd5e1">{_escape_svg_text(kpi1_sub)}</text>
+
+      <rect x="212" y="0" width="196" height="94" rx="12" fill="#090d16" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.1"/>
+      <text x="228" y="40" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#22d3ee">{_escape_svg_text(kpi2_val)}</text>
+      <text x="228" y="68" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#cbd5e1">{_escape_svg_text(kpi2_sub)}</text>
+    </g>
+  </g>'''
+
+
 def generate_fallback_svg(post_info: Dict, output_path: Path) -> bool:
-    """API 없이 고품질 SVG 이미지 생성"""
+    """API 없이 단일 주제 심층 아키텍처 SVG 이미지 생성"""
     try:
         category = post_info.get("category", "tech").lower()
         tags = post_info.get("tags", [])
@@ -1357,35 +1678,8 @@ def generate_fallback_svg(post_info: Dict, output_path: Path) -> bool:
         subtitle = " / ".join(tokens[:3])
         date_str = datetime.now().strftime("%B %d, %Y")
         visual_direction = _build_visual_direction(post_info)
-        layout_variant = int(visual_direction["seed"]) % 3
-
-        illustration = _CATEGORY_ILLUSTRATIONS.get(
-            category, _CATEGORY_ILLUSTRATIONS.get("tech", "")
-        )
-        if not illustration:
-            illustration = _CATEGORY_ILLUSTRATIONS.get("security", "")
-        illustration = illustration.replace("{accent}", config["accent"])
-
-        hero_group = {
-            0: {"x": 760, "y": 116, "w": 352, "h": 312, "cx": 936, "cy": 270},
-            1: {"x": 720, "y": 132, "w": 388, "h": 292, "cx": 914, "cy": 278},
-            2: {"x": 736, "y": 104, "w": 362, "h": 326, "cx": 917, "cy": 270},
-        }[layout_variant]
-
-        orbit_lines = {
-            0: """
-  <path d="M712 178 C780 150 850 150 936 190" fill="none" stroke="#60a5fa" stroke-width="1.3" opacity="0.26"/>
-  <path d="M724 414 C796 438 870 438 948 398" fill="none" stroke="#c084fc" stroke-width="1.2" opacity="0.22"/>
-""",
-            1: """
-  <path d="M704 148 C792 118 892 122 980 176" fill="none" stroke="#67e8f9" stroke-width="1.3" opacity="0.24"/>
-  <path d="M716 430 C804 462 914 458 1010 390" fill="none" stroke="#f59e0b" stroke-width="1.2" opacity="0.22"/>
-""",
-            2: """
-  <path d="M724 152 C822 126 922 136 1020 202" fill="none" stroke="#f59e0b" stroke-width="1.3" opacity="0.24"/>
-  <path d="M706 420 C782 454 878 462 968 410" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.22"/>
-""",
-        }[layout_variant]
+        summary_line = _compose_single_topic_summary(post_info, tokens, category_label)
+        blueprint = _select_single_topic_blueprint(post_info, tokens)
 
         svg_content = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <title>{_escape_svg_text(" ".join(headline_lines))}</title>
@@ -1398,6 +1692,13 @@ def generate_fallback_svg(post_info: Dict, output_path: Path) -> bool:
     <linearGradient id="panel" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0f172a" stop-opacity="0.96"/>
       <stop offset="100%" stop-color="#111827" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="domainPalette" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="25%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="75%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
     </linearGradient>
     <pattern id="microGrid" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse">
       <path d="M36 0H0V36" fill="none" stroke="#334155" stroke-width="1" opacity="0.25"/>
@@ -1416,41 +1717,32 @@ def generate_fallback_svg(post_info: Dict, output_path: Path) -> bool:
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect width="1200" height="630" fill="url(#microGrid)"/>
+  <rect x="0" y="0" width="1200" height="3" fill="url(#domainPalette)"/>
   <circle cx="202" cy="150" r="190" fill="{config["accent"]}" opacity="0.08" filter="url(#sg)"/>
   <circle cx="1020" cy="486" r="220" fill="{config["gradient_end"]}" opacity="0.08" filter="url(#sg)"/>
   <circle cx="920" cy="160" r="140" fill="#38bdf8" opacity="0.04" filter="url(#sg)"/>
   <path d="M0 96 C224 46 426 44 654 118 L654 630 L0 630 Z" fill="#020617" opacity="0.24"/>
   <path d="M0 526 C248 490 426 486 654 548" fill="none" stroke="#475569" stroke-width="1.2" opacity="0.22"/>
-  <rect x="{hero_group["x"]}" y="{hero_group["y"]}" width="{hero_group["w"]}" height="{hero_group["h"]}" rx="28" fill="url(#panel)" stroke="{config["accent"]}" stroke-opacity="0.28" stroke-width="1.4" filter="url(#shadow)"/>
-  <rect x="{hero_group["x"] + 18}" y="{hero_group["y"] + 18}" width="{hero_group["w"] - 36}" height="{hero_group["h"] - 36}" rx="22" fill="none" stroke="#334155" stroke-opacity="0.7" stroke-width="1"/>
-  <rect x="{hero_group["x"] + 22}" y="{hero_group["y"] + 20}" width="108" height="12" rx="6" fill="{config["accent"]}" opacity="0.28"/>
-  <rect x="{hero_group["x"] + 144}" y="{hero_group["y"] + 20}" width="72" height="12" rx="6" fill="#334155" opacity="0.55"/>
-  <rect x="{hero_group["x"] + 228}" y="{hero_group["y"] + 20}" width="48" height="12" rx="6" fill="#334155" opacity="0.35"/>
-  {orbit_lines}
-  <g transform="translate({hero_group["cx"]},{hero_group["cy"]})" filter="url(#shadow)">
-    <circle r="96" fill="#0f172a" stroke="{config["accent"]}" stroke-width="2.6" opacity="0.94"/>
-    <circle r="124" fill="none" stroke="{config["accent"]}" stroke-opacity="0.15" stroke-width="1.2" stroke-dasharray="8 8"/>
-    <circle r="54" fill="none" stroke="#e2e8f0" stroke-opacity="0.15" stroke-width="1"/>
-{illustration}
+{_render_single_topic_right_panel(blueprint, config["accent"], category_label)}
+  <g transform="translate(84 54)">
+    <rect width="164" height="34" rx="17" fill="{config["accent"]}" opacity="0.2" stroke="{config["accent"]}" stroke-width="1.2"/>
+    <text x="82" y="22" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="{config["accent"]}" text-anchor="middle">{_escape_xml_text(category_label)}</text>
   </g>
-  <g transform="translate(84 66)">
-    <rect width="164" height="36" rx="18" fill="{config["accent"]}" opacity="0.2" stroke="{config["accent"]}" stroke-width="1.2"/>
-    <text x="82" y="23" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="{config["accent"]}" text-anchor="middle">{_escape_xml_text(category_label)}</text>
-  </g>
-  <text x="84" y="170" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#f8fafc" letter-spacing="0.5">{_escape_svg_text(headline_lines[0])}</text>
-  <text x="84" y="232" font-family="Arial,sans-serif" font-size="52" font-weight="700" fill="#dbeafe" letter-spacing="0.5">{_escape_svg_text(headline_lines[1])}</text>
-  <text x="84" y="288" font-family="Arial,sans-serif" font-size="18" fill="#cbd5e1">{_escape_svg_text(subtitle)}</text>
-  <rect x="84" y="314" width="520" height="1.5" fill="#334155" opacity="0.9"/>
-  <text x="84" y="344" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#94a3b8">VISUAL SYSTEM {visual_direction["id"].upper()}</text>
-  <text x="84" y="372" font-family="Arial,sans-serif" font-size="14" fill="#94a3b8">Clean technical cover with stronger depth, hierarchy, and category-specific structure.</text>
+  <text x="84" y="148" font-family="Arial,sans-serif" font-size="48" font-weight="700" fill="#f8fafc" letter-spacing="0.5">{_escape_svg_text(headline_lines[0])}</text>
+  <text x="84" y="204" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#dbeafe" letter-spacing="0.5">{_escape_svg_text(headline_lines[1])}</text>
+  <text x="84" y="246" font-family="Arial,sans-serif" font-size="16" font-weight="600" fill="#cbd5e1">{_escape_svg_text(subtitle)}</text>
+  <rect x="84" y="264" width="560" height="1.5" fill="#334155" opacity="0.9"/>
+  <text x="84" y="292" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="{config["accent"]}" letter-spacing="1.2">VISUAL SYSTEM {visual_direction["id"].upper()} // SINGLE-TOPIC DEEP DIVE</text>
+  <text x="84" y="318" font-family="Arial,sans-serif" font-size="13.5" fill="#cbd5e1">{_escape_svg_text(summary_line)}</text>
+{_render_single_topic_spec_box(blueprint, config["accent"])}
 {_render_cover_token_chips(tokens, config["accent"])}
 {_render_cover_metric_cards(category_label, config["accent"], tokens, len(tags))}
-  <g transform="translate(1030 74)">
+  <g transform="translate(1010 54)">
     <rect width="130" height="34" rx="17" fill="#1d4ed8" opacity="0.18" stroke="#3b82f6" stroke-width="1.2"/>
     <text x="65" y="22" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#bfdbfe" text-anchor="middle">{_escape_xml_text(date_str)}</text>
   </g>
-  <line x1="50" y1="588" x2="1150" y2="588" stroke="#334155" stroke-width="1" opacity="0.5"/>
-  <text x="1150" y="612" font-family="Arial,sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">tech.2twodragon.com</text>
+  <line x1="50" y1="600" x2="1150" y2="600" stroke="#334155" stroke-width="1" opacity="0.5"/>
+  <text x="1150" y="618" font-family="Arial,sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">tech.2twodragon.com</text>
 </svg>'''
 
         output_svg = output_path.with_suffix(".svg")

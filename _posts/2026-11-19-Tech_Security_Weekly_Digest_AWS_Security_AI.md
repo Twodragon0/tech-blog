@@ -5,13 +5,13 @@ date: 2026-11-19 14:07:16 +0900
 last_modified_at: 2026-11-19T14:07:16+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AWS, Security, AI, ML]
-excerpt: "2026년 11월 19일 공개된 30건의 위협·취약점 가운데 ‘PHP, 지원되는 모든 버전에 영향을 미치는 심각한 보안 취약점’ 소식 · ‘10년 된 NGINX HTTP/2 취약점으로 인증되지 않은 공격자가’ 소식이 즉각 대응 우선순위에 올랐습니다. 사안별 소스와 영향도를 표로 정리해 우선순위 판단 근거를 남겼습니다."
-description: "2026년 11월 19일 보안 뉴스 요약. The Hacker News, AWS Security Blog 등 30건을 분석하고 PHP, 지원되는 모든, 10년 된 NGINX HTTP/2 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
+excerpt: "2026년 11월 19일 공개된 30건의 위협·취약점 가운데 ‘PHP, 지원되는 모든 버전에 영향을 미치는 심각한 보안 취약점’ 소식 · ‘10년 된 NGINX HTTP/2 취약점’ 소식이 즉각 대응 우선순위에 올랐습니다. 사안별 소스와 영향도를 표로 정리해 우선순위 판단 근거를 남겼습니다."
+description: "2026년 11월 19일 보안 뉴스 요약. The Hacker News, AWS Security Blog 등 30건을 분석하고 PHP 보안 취약점, 10년 된 NGINX HTTP/2 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AWS, Security, AI]
 author: Twodragon
 comments: true
 image: /assets/images/2026-11-19-Tech_Security_Weekly_Digest_AWS_Security_AI.svg
-image_alt: "PHP, 10 NGINX HTTP/2 - security digest overview"
+image_alt: "PHP, NGINX HTTP/2 - security digest overview"
 toc: true
 summary_card:
   title: "2026년 11월 19일 주간 보안 다이제스트: 클라우드·제로데이·AI 에이전트 (30건)"

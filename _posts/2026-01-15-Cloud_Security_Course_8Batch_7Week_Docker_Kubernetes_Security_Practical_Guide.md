@@ -11,8 +11,11 @@ last_modified_at: 2026-04-16T11:22:39+09:00
 description: '클라우드 보안 과정 8기 7주차: Docker 컨테이너 보안(이미지 스캔, Secret 관리, 비루트 실행), Kubernetes 보안 아키텍처(Pod Security Standards, User Namespaces, Network Policies, RBAC), 최신 K8s...'
 excerpt: "클라우드 보안 과정 8기 7주차: Docker 컨테이너 보안(이미지 스캔·Secret 관리·비루트 실행), Kubernetes 보안 아키텍처(Pod Security Standards·User Namespaces·Network Policies·RBAC), 최신 K8s 보안 기능까지 실전 가이드를 제공합니다."
 image: /assets/images/2026-01-15-Cloud_Security_Course_8Batch_7Week_Docker_Kubernetes_Security_Practical_Guide.svg
-image_alt: 'Cloud Security Course 8Batch 7Week: Docker and Kubernetes Security Practical'
 layout: post
+image_alt: 'Cloud Security Course 8Batch 7Week: Docker and Kubernetes Security Practical'
+keywords: [Docker, Kubernetes, Container-Security, K8s, Cloud-Security, DevSecOps, Minikube, K9s]
+title: "클라우드 보안 8기 7주차: Docker & Kubernetes 보안 실전 가이드"
+toc: true
 original_url: https://twodragon.tistory.com/708
 series: "Cloud Security Course 8기"
 series_order: 8
@@ -28,9 +31,6 @@ tags:
 - K9s
 - Pod-Security-Standards
 - User-Namespaces
-keywords: [Docker, Kubernetes, Container-Security, K8s, Cloud-Security, DevSecOps, Minikube, K9s]
-title: "클라우드 보안 8기 7주차: Docker & Kubernetes 보안 실전 가이드"
-toc: true
 redirect_from:
   - /posts/2026/01/Cloud_Security_Course_8Batch_7Week_Docker_Kubernetes_Security_Practical_Guide/
   - /posts/2026-01-15-Cloud_Security_Course_8Batch_7Week_Docker_Kubernetes_Security_Practical_Guide/

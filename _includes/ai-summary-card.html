@@ -3,7 +3,7 @@
   <span class="ai-badge" aria-hidden="true">AI 요약</span>
 </div>
 <div class="ai-summary-content">
-{% if page.summary_card %}{% assign sc = page.summary_card %}{% capture nl_indent %}
+{% assign sc = page.summary_card | default: site.data.summary_cards[page.path] %}{% if sc %}{% capture nl_indent %}
       {% endcapture %}{% capture sp %} {% endcapture %}  <div class="summary-row">
     <span class="summary-label">제목</span>
     <span class="summary-value">{{ sc.title | escape }}</span>

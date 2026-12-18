@@ -5,8 +5,8 @@ date: 2026-11-16 12:54:48 +0900
 last_modified_at: 2026-11-16T12:54:48+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, DeFi]
-excerpt: "‘이탈리아, Facebook의 명시적 동의 없는 Android 갤러리’ 소식 · ‘Cursor, 도난당한 Fireworks AI 키가 트로이 목마화된’ 소식을 비롯한 2026년 11월 16일 보안/기술 동향 19건을 DevSecOps 시선으로 정리합니다. 본문 말미의 실무 체크리스트에 팀에서 바로 나눠 가질 점검 항목을 정리했습니다."
-description: "2026년 11월 16일 보안 뉴스 요약. The Hacker News, BleepingComputer, SecurityWeek 등 19건을 분석하고 이탈리아, Facebook의 명시적, Cursor 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
+excerpt: "‘이탈리아, Facebook의 명시적 동의 없는 Android 갤러리’ 소식 · ‘Cursor, 도난당한 Fireworks AI 키’ 소식을 비롯한 2026년 11월 16일 보안/기술 동향 19건을 DevSecOps 시선으로 정리합니다. 본문 말미의 실무 체크리스트에 팀에서 바로 나눠 가질 점검 항목을 정리했습니다."
+description: "2026년 11월 16일 보안 뉴스 요약. The Hacker News, BleepingComputer, SecurityWeek 등 19건을 분석하고 이탈리아, Facebook, Cursor 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, DeFi]
 author: Twodragon
 comments: true
@@ -26,8 +26,8 @@ summary_card:
     - "DeFi"
     - "2026"
   highlights:
-    - { source: "The Hacker News", title: "이탈리아, Facebook의 명시적 동의 없는 Android 갤러리 접근에 대해 Meta에 8억 500만" }
-    - { source: "The Hacker News", title: "Cursor, 도난당한 Fireworks AI 키가 트로이 목마화된 Claude Code 확장 사건으로" }
+    - { source: "The Hacker News", title: "이탈리아, Facebook의 동의 없는 Android 갤러리 접근으로 Meta에 8억 500만 유로 벌금" }
+    - { source: "The Hacker News", title: "Cursor, 도난당한 Fireworks AI 키로 인한 트로이 목마 Claude Code 확장 사건" }
     - { source: "BleepingComputer", title: "FBI, ARTEX AI 해킹 도구가 글로벌 사이버 공격에 악용되고 있다고 경고" }
     - { source: "AWS Korea Blog", title: "AWS Emulator 시작하기 – 계정 없이 AWS 애플리케이션을 로컬에서 테스트하는 방법과 활용 사례" }
 ---

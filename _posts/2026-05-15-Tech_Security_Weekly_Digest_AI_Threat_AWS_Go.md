@@ -28,9 +28,9 @@ summary_card:
     - "Go"
     - "2026"
   highlights:
-    - { source: "The Hacker News", title: "Cisco Catalyst SD-WAN Controller 인증 우회, 관리자 접근 권한 획득 위해" }
+    - { source: "The Hacker News", title: "Cisco Catalyst SD-WAN Controller 인증 우회, 관리자 접근 권한 획득 악용" }
     - { source: "The Hacker News", title: "Stealer Backdoor가 개발자 비밀을 노리는 3개 Node-IPC 버전에서 발견돼" }
-    - { source: "The Hacker News", title: "ThreatsDay 게시판: PAN-OS RCE, Mythos cURL 버그, AI 토크나이저 공격 및" }
+    - { source: "The Hacker News", title: "ThreatsDay 게시판: PAN-OS RCE, Mythos cURL 버그, AI 토크나이저 공격" }
     - { source: "Google Cloud Blog", title: "Cloud CISO Perspectives: Google과 Wiz의 결합이 CISO를 위한 멀티클라우드" }
 ---
 

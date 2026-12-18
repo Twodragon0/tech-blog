@@ -14,6 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
@@ -27,6 +28,49 @@ PROJECT_ROOT = Path(__file__).parent.parent
 POSTS_DIR = PROJECT_ROOT / "_posts"
 IMAGES_DIR = PROJECT_ROOT / "assets" / "images"
 GEMINI_GUIDE = PROJECT_ROOT / "GEMINI_IMAGE_GUIDE.md"
+IMAGE_EXTENSIONS = {".svg", ".png", ".webp", ".avif", ".jpg", ".jpeg"}
+SOURCE_EXTENSIONS = {
+    ".md",
+    ".html",
+    ".yml",
+    ".yaml",
+    ".json",
+    ".xml",
+    ".webmanifest",
+    ".css",
+    ".scss",
+    ".sass",
+    ".js",
+    ".mjs",
+    ".rb",
+    ".liquid",
+    ".svg",
+}
+REFERENCE_DIRS = (
+    "_posts",
+    "_drafts",
+    "_includes",
+    "_layouts",
+    "_data",
+    "_sass",
+    "_plugins",
+    "pages",
+    "assets",
+)
+_ASSET_REFERENCE_RE = re.compile(r"(?:/?assets/images/)([^\"'\s),}|<>]+)")
+_CSS_URL_RE = re.compile(r"url\(\s*['\"]?([^'\")\s]+)")
+
+
+def _normalize_reference(reference: str) -> str:
+    """Strip URL suffixes before decoding a literal image path."""
+    return unquote(reference.split("?", 1)[0].split("#", 1)[0])
+
+
+def _image_family(reference: str) -> str:
+    """Keep literal and generated OG/card variants in the same directory."""
+    path = Path(reference)
+    stem = re.sub(r"_(?:og|card)$", "", path.stem)
+    return str(path.parent / stem)
 
 
 def check_image_exists(image_path: str) -> Tuple[bool, Optional[Path]]:
@@ -152,65 +196,73 @@ def process_post_file(file_path: Path, generate_commands: bool = False) -> Dict:
 
 
 def collect_all_referenced_images() -> set:
-    """전체 프로젝트에서 참조되는 이미지 경로 수집 (assets/images 기준 상대경로)."""
+    """Collect literal site-source references, not proof of runtime non-use."""
     refs = set()
-    # _posts
-    for f in (PROJECT_ROOT / "_posts").glob("*.md"):
-        refs.update(extract_image_paths(f.read_text(encoding="utf-8")))
-    # _includes, _layouts
-    for d in ("_includes", "_layouts"):
-        dir_path = PROJECT_ROOT / d
+    sources = set(PROJECT_ROOT.iterdir())
+    for directory in REFERENCE_DIRS:
+        dir_path = PROJECT_ROOT / directory
         if dir_path.exists():
-            for f in dir_path.rglob("*.html"):
-                refs.update(extract_image_paths(f.read_text(encoding="utf-8")))
-    # README, _config
-    for name in ("README.md", "_config.yml"):
-        p = PROJECT_ROOT / name
-        if p.exists():
-            refs.update(extract_image_paths(p.read_text(encoding="utf-8")))
-    # sw.js, JS, HTML에서 /assets/images/xxx 또는 assets/images/xxx 패턴
-    extra_files = [
-        PROJECT_ROOT / "sw.js",
-        PROJECT_ROOT / "assets" / "js" / "main-post.js",
-        PROJECT_ROOT / "_includes" / "head.html",
-        PROJECT_ROOT / "_config.yml",
-    ]
-    for p in extra_files:
-        if p.exists():
-            content = p.read_text(encoding="utf-8")
-            for m in re.findall(r"/assets/images/([^\"')\s}\|]+)", content):
-                refs.add(m.strip("'\""))
-            for m in re.findall(r"assets/images/([^\"')\s}\|]+)", content):
-                refs.add(m.strip("'\""))
-    normalized = set()
-    for r in refs:
-        r = r.strip().split("|")[0].strip("'\"")
-        if not r or r.startswith("["):
+            sources.update(dir_path.rglob("*"))
+    for source in sorted(sources):
+        if not source.is_file() or source.suffix.lower() not in SOURCE_EXTENSIONS:
             continue
-        normalized.add(r)
-        if "/" in r:
-            normalized.add(Path(r).name)
+        if "_unused_archive" in source.relative_to(PROJECT_ROOT).parts:
+            continue
+        content = source.read_text(encoding="utf-8")
+        refs.update(extract_image_paths(content, include_attr_refs=True))
+        refs.update(_ASSET_REFERENCE_RE.findall(content))
+        # Cover spec YAMLs under _data/{l20,digest,rollup}_covers/<stem>.yml
+        # own assets/images/<stem>.svg via upgrade_l20_cover / drift gates.
+        rel_parts = source.relative_to(PROJECT_ROOT).parts
+        if (
+            len(rel_parts) >= 3
+            and rel_parts[0] == "_data"
+            and rel_parts[1] in {"l20_covers", "digest_covers", "rollup_covers"}
+            and source.suffix.lower() in {".yml", ".yaml"}
+        ):
+            refs.add(f"{source.stem}.svg")
+        # CSS/Sass can resolve images relative to the stylesheet itself.
+        if source.suffix.lower() in {".css", ".scss", ".sass"}:
+            for reference in _CSS_URL_RE.findall(content):
+                if reference.startswith(("/", "data:", "http:", "https:", "//")):
+                    continue
+                resolved = (source.parent / _normalize_reference(reference)).resolve()
+                if resolved.is_relative_to(IMAGES_DIR.resolve()):
+                    refs.add(str(resolved.relative_to(IMAGES_DIR.resolve())))
+    normalized = set()
+    for reference in refs:
+        reference = _normalize_reference(reference.strip().split("|")[0].strip("'\""))
+        if not reference or reference.startswith("["):
+            continue
+        normalized.add(reference)
     return normalized
 
 
 def list_all_image_files() -> set:
     """assets/images 하위 모든 이미지 파일 (assets/images 기준 상대경로)."""
-    exts = {".svg", ".png", ".webp", ".jpg", ".jpeg"}
     out = set()
     for f in IMAGES_DIR.rglob("*"):
-        if f.is_file() and f.suffix.lower() in exts:
+        if (
+            f.is_file()
+            and f.suffix.lower() in IMAGE_EXTENSIONS
+            and "_unused_archive" not in f.relative_to(IMAGES_DIR).parts
+        ):
             out.add(str(f.relative_to(IMAGES_DIR)))
     return out
 
 
 def run_unused_report() -> List[str]:
-    """미사용 이미지 목록 반환."""
+    """Return review candidates; dynamic/external references can still exist."""
     refs = collect_all_referenced_images()
+    families = {
+        _image_family(reference)
+        for reference in refs
+        if Path(reference).suffix.lower() in IMAGE_EXTENSIONS
+    }
     all_files = list_all_image_files()
     unused = []
     for rel in sorted(all_files):
-        name = Path(rel).name
-        if rel in refs or name in refs:
+        if rel in refs or _image_family(rel) in families:
             continue
         unused.append(rel)
     return unused
@@ -330,7 +382,7 @@ def main():
   # 이미지가 없는 포스팅만 표시
   python3 scripts/verify_images_unified.py --missing
 
-  # 미사용 이미지 목록 (참조 없는 파일)
+  # 소스에서 참조를 찾지 못한 이미지 검토 후보 (삭제 목록 아님)
   python3 scripts/verify_images_unified.py --unused
 
   # Gemini CLI 명령어 생성
@@ -343,7 +395,9 @@ def main():
         "--missing", action="store_true", help="이미지가 없는 포스팅만 표시"
     )
     parser.add_argument(
-        "--unused", action="store_true", help="참조되지 않는 이미지 파일 목록"
+        "--unused",
+        action="store_true",
+        help="소스에서 참조를 찾지 못한 검토 후보 (삭제 목록 아님)",
     )
     parser.add_argument(
         "--svg-validate",
@@ -358,7 +412,7 @@ def main():
     parser.add_argument(
         "--move-unused-to-archive",
         action="store_true",
-        help="미사용 이미지를 assets/images/_unused_archive/ 로 이동 (--unused와 함께 사용)",
+        help="검토 후보를 assets/images/_unused_archive/ 로 이동 (동적·외부 참조를 수동 검토한 뒤 사용)",
     )
     parser.add_argument("--recent", type=int, default=10, help="최근 N개 포스팅만 확인")
     parser.add_argument(
@@ -409,7 +463,12 @@ def main():
 
     if args.unused:
         unused = run_unused_report()
-        print(f"📊 미사용 이미지 (참조 없음): {len(unused)}개\n")
+        print(f"📊 이미지 검토 후보 (소스에서 참조를 찾지 못함): {len(unused)}개")
+        print("검사 범위: 루트 문서, " + ", ".join(REFERENCE_DIRS))
+        print("PNG/WebP/AVIF 및 OG·카드 변형은 참조된 이미지와 함께 보존합니다.")
+        print(
+            "동적 참조·외부 URL 사용은 판정하지 못합니다. 이 결과는 삭제 목록이 아닙니다.\n"
+        )
         for u in unused:
             print(u)
         if args.move_unused_to_archive and unused:

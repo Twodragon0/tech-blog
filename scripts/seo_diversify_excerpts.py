@@ -446,20 +446,78 @@ def _seed_from_filename(path: Path) -> int:
     return sum(ord(c) for c in path.stem)
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.lib.korean_text import (  # noqa: E402
+    normalize_verb_typos,
+    strip_governing_particle,
+)
+
+_DANGLING_ANCHOR_TAIL_RE = re.compile(
+    r"(?:\s+(?:및|또는|그리고|와|과|위해|위한|하는|하기|하여|통해|통한|대한|대해|따라|따른|인해|인한"
+    r"|을|를|의|에|에서|으로|로|이|가|은|는|한|된|할"
+    r"|모든|새로운|다양한|심각한|치명적|치명적인|명시적|이상의|다수의|같은|속|후|오늘|비롯한|기존|포함|수개월간)"
+    r"|\s+\d+(?:개|건|명|회)"
+    r"|\s+\S*(?:하게|가능케|도록|있게|없게|사용하여|활용하여|위하여|통하여|화된|염된|상된|용된|출된|견된|개된|포된|제된|록된|않은|없는|있는|되는|시키는|미치는))"
+    r"\s*[,.]?\s*$"
+)
+
+_CUT_ONLY_DANGLING_TOKEN_RE = re.compile(
+    r"\s+(?:트로이|인증되지|공격자가|사용자가|관리자가|해커가|연구자가|개발자가|범죄자가|행위자가|targeted)\s*[,.]?\s*$"
+)
+
+_CUT_ATTACHED_PARTICLE_RE = re.compile(
+    r"^(.+\s+[가-힣A-Za-z0-9]{1,})(?:을|를|의|에서|으로)\s*$"
+)
+
+_CUT_SUBJECT_PARTICLE_RE = re.compile(
+    r"^(.+\s+(?:키|버그|취약점|확장|앱|기업|조직|파일|계정|토큰))(?:가|이)\s*$"
+)
+
+
+def _trim_dangling_anchor_tail(
+    text: str, min_len: int = 6, *, was_cut: bool = False
+) -> str:
+    """Strip trailing Korean conjunctions/particles/adverbial endings from truncated anchors.
+
+    Anchored with leading whitespace so single-token anchors (e.g. ``SOC를``)
+    remain untouched while multi-word truncated fragments like ``…배포 및``,
+    ``…RCE 가능하게``, ``…방어 체계를``, or ``…트로이 목마화된`` are rewound cleanly.
+    """
+    if not text:
+        return text
+    text = normalize_verb_typos(text)
+    while len(text) > min_len:
+        stripped = text
+        if _DANGLING_ANCHOR_TAIL_RE.search(stripped):
+            stripped = strip_governing_particle(
+                _DANGLING_ANCHOR_TAIL_RE.sub("", stripped).rstrip(" ,.;·")
+            )
+        elif was_cut and _CUT_ONLY_DANGLING_TOKEN_RE.search(stripped):
+            stripped = _CUT_ONLY_DANGLING_TOKEN_RE.sub("", stripped).rstrip(" ,.;·")
+        elif was_cut and _CUT_SUBJECT_PARTICLE_RE.match(stripped):
+            stripped = _CUT_SUBJECT_PARTICLE_RE.sub(r"\1", stripped).rstrip(" ,.;·")
+        elif was_cut and _CUT_ATTACHED_PARTICLE_RE.match(stripped):
+            stripped = _CUT_ATTACHED_PARTICLE_RE.sub(r"\1", stripped).rstrip(" ,.;·")
+        if stripped == text or len(stripped) < min_len:
+            break
+        text = stripped
+    return text.rstrip(" ,.;·")
+
+
 def _truncate(text: str, max_len: int) -> str:
     """Truncate at a clause boundary (comma/space) before the limit.
 
-    Avoids cutting mid-word and avoids leaving a dangling "…" that the
-    particle-attachment logic would have to grammar-glue to.
+    Avoids cutting mid-word and avoids leaving a dangling "…" or trailing
+    conjunction/particle that the particle-attachment logic would grammar-glue to.
     """
     if len(text) <= max_len:
-        return text.rstrip(" ,.;·")
+        return _trim_dangling_anchor_tail(text.rstrip(" ,.;·"), was_cut=False)
     cut = text[:max_len]
     for sep in (", ", ", ", " · ", "·", " "):
         idx = cut.rfind(sep)
         if idx > max_len // 2:
-            return cut[:idx].rstrip(" ,.;·")
-    return cut.rstrip(" ,.;·")
+            return _trim_dangling_anchor_tail(cut[:idx].rstrip(" ,.;·"), was_cut=True)
+    return _trim_dangling_anchor_tail(cut.rstrip(" ,.;·"), was_cut=True)
 
 
 def _count_from_existing_excerpt(existing: str) -> str:

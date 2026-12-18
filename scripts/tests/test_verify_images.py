@@ -272,3 +272,164 @@ def test_process_post_file_returns_error_issue_for_unreadable_file(tmp_path):
     missing = tmp_path / "ghost.md"
     result = process_post_file(missing)
     assert any("오류 발생" in issue or "Error" in issue for issue in result["issues"])
+
+
+# ---------------------------------------------------------------------------
+# Conservative unused-image audit
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture
+def image_audit_project(tmp_path, monkeypatch):
+    import verify_images_unified as verifier
+
+    images = tmp_path / "assets" / "images"
+    images.mkdir(parents=True)
+    (tmp_path / "_posts").mkdir()
+    monkeypatch.setattr(verifier, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(verifier, "POSTS_DIR", tmp_path / "_posts")
+    monkeypatch.setattr(verifier, "IMAGES_DIR", images)
+    return verifier, tmp_path, images
+
+
+@pytest.mark.parametrize(
+    ("source", "content"),
+    [
+        ("_data/covers.yml", "cover: /assets/images/referenced.avif\n"),
+        ("pages/about.md", "![cover](/assets/images/referenced.avif)"),
+        ("assets/js/gallery.js", 'const image = "/assets/images/referenced.avif";'),
+        (
+            "assets/css/theme.css",
+            "body { background: url('../images/referenced.avif'); }",
+        ),
+        (
+            "_sass/theme.scss",
+            "body { background: url('/assets/images/referenced.avif'); }",
+        ),
+        ("_plugins/gallery.rb", 'IMAGE = "/assets/images/referenced.avif"'),
+        ("index.html", '<link href="/assets/images/referenced.avif">'),
+        ("_drafts/future.md", "![cover](/assets/images/referenced.avif)"),
+    ],
+)
+def test_unused_audit_keeps_images_referenced_by_site_sources(
+    image_audit_project, source, content
+):
+    verifier, root, images = image_audit_project
+    file = root / source
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(content)
+    (images / "referenced.avif").write_bytes(b"image")
+    (images / "candidate.avif").write_bytes(b"image")
+
+    assert verifier.run_unused_report() == ["candidate.avif"]
+
+
+def test_unused_audit_normalizes_query_fragment_and_encoded_paths(image_audit_project):
+    verifier, root, images = image_audit_project
+    (root / "_posts" / "post.md").write_text(
+        "![image](/assets/images/diagram%20one.svg?v=2#preview)"
+    )
+    (images / "diagram one.svg").write_text("<svg/>")
+
+    assert verifier.run_unused_report() == []
+
+
+@pytest.mark.parametrize("reference", ["cover.svg", "cover_og.png", "cover_card.webp"])
+def test_unused_audit_keeps_runtime_image_variant_family(
+    image_audit_project, reference
+):
+    verifier, root, images = image_audit_project
+    (root / "_posts" / "post.md").write_text(f"image: /assets/images/{reference}\n")
+    for name in [
+        "cover.svg",
+        "cover.png",
+        "cover.webp",
+        "cover.avif",
+        "cover_og.png",
+        "cover_og.webp",
+        "cover_og.avif",
+        "cover_card.webp",
+        "cover_card.avif",
+        "unrelated.png",
+    ]:
+        (images / name).write_bytes(b"image")
+
+    assert verifier.run_unused_report() == ["unrelated.png"]
+
+
+def test_unused_audit_does_not_match_variant_families_across_directories(
+    image_audit_project,
+):
+    verifier, root, images = image_audit_project
+    (root / "_posts" / "post.md").write_text(
+        "image: /assets/images/current/cover.svg\n"
+    )
+    for folder in ["current", "unrelated"]:
+        (images / folder).mkdir()
+        (images / folder / "cover_og.webp").write_bytes(b"image")
+    (images / "current" / "cover.svg").write_text("<svg/>")
+
+    assert verifier.run_unused_report() == ["unrelated/cover_og.webp"]
+
+
+def test_unused_audit_does_not_rearchive_existing_archive(image_audit_project):
+    verifier, _, images = image_audit_project
+    (images / "_unused_archive").mkdir()
+    (images / "_unused_archive" / "old.png").write_bytes(b"image")
+    (images / "review.png").write_bytes(b"image")
+
+    assert verifier.run_unused_report() == ["review.png"]
+
+
+def test_unused_cli_describes_candidates_and_stays_read_only(
+    image_audit_project, monkeypatch, capsys
+):
+    verifier, _, images = image_audit_project
+    candidate = images / "review.png"
+    candidate.write_bytes(b"image")
+    monkeypatch.setattr(sys, "argv", ["verify_images_unified.py", "--unused"])
+
+    verifier.main()
+
+    output = capsys.readouterr().out
+    assert "검토 후보" in output
+    assert "동적 참조" in output
+    assert candidate.read_bytes() == b"image"
+    assert not (images / "_unused_archive").exists()
+
+
+def test_explicit_archive_keeps_referenced_variants(image_audit_project, monkeypatch):
+    verifier, root, images = image_audit_project
+    (root / "_posts" / "post.md").write_text("image: /assets/images/cover.svg\n")
+    for name in ["cover.svg", "cover_og.png", "cover_card.avif", "review.png"]:
+        (images / name).write_bytes(b"image")
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["verify_images_unified.py", "--unused", "--move-unused-to-archive"],
+    )
+
+    verifier.main()
+
+    assert (images / "cover_og.png").exists()
+    assert (images / "cover_card.avif").exists()
+    assert not (images / "review.png").exists()
+    assert (images / "_unused_archive" / "review.png").read_bytes() == b"image"
+
+
+def test_unused_audit_fails_instead_of_ignoring_unreadable_source(
+    image_audit_project, monkeypatch
+):
+    verifier, root, _ = image_audit_project
+    source = root / "_config.yml"
+    source.write_text("image: /assets/images/cover.svg\n")
+    read_text = Path.read_text
+
+    def deny_source(path, *args, **kwargs):
+        if path == source:
+            raise PermissionError("source unreadable")
+        return read_text(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", deny_source)
+    with pytest.raises(PermissionError, match="source unreadable"):
+        verifier.run_unused_report()

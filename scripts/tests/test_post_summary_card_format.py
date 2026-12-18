@@ -1,6 +1,5 @@
 """Regression guard: every _posts/ file with an ai-summary-card include must
-use the bare include form and carry a `summary_card:` block in frontmatter
-(Option A, post-2026-05-08).
+use the bare include form and have one card in front matter or site data.
 
 Prevents reintroducing the legacy include-with-attributes form (which split
 between two render branches in _includes/ai-summary-card.html and forced the
@@ -49,28 +48,36 @@ def test_all_summary_card_includes_use_bare_form():
     assert not violations, "Legacy include attrs detected:\n" + "\n".join(violations)
 
 
-def test_every_post_with_card_include_has_summary_card_frontmatter():
-    """If a post uses the include, it must have summary_card: in frontmatter."""
-    violations: list[str] = []
+@pytest.fixture(scope="module")
+def site_cards() -> dict:
+    source = POSTS_DIR.parent / "_data" / "summary_cards.yml"
+    return yaml.safe_load(source.read_text(encoding="utf-8"))
+
+
+def test_every_card_include_has_exactly_one_source(site_cards):
+    unused = set(site_cards)
     for path in _all_posts():
         text = path.read_text(encoding="utf-8")
         if not _INCLUDE_BLOCK_RE.search(text):
             continue
-        front = _parse_frontmatter(text)
-        if "summary_card" not in front:
-            violations.append(f"{path.name}: include present but no summary_card in FM")
-    assert not violations, "Missing summary_card frontmatter:\n" + "\n".join(violations)
+        key = path.relative_to(POSTS_DIR.parent).as_posix()
+        inline = "summary_card" in _parse_frontmatter(text)
+        assert inline != (key in site_cards), f"{key}: missing or duplicate card"
+        unused.discard(key)
+    assert not unused, f"Site cards without a matching post include: {sorted(unused)}"
 
 
-def test_summary_card_blocks_have_required_keys():
-    """summary_card block must have title and either categories or tags or highlights."""
+def test_summary_card_blocks_have_required_keys(site_cards):
+    """Apply the same schema to inline and external cards."""
     violations: list[str] = []
     for path in _all_posts():
         text = path.read_text(encoding="utf-8")
         front = _parse_frontmatter(text)
-        sc = front.get("summary_card")
-        if not isinstance(sc, dict):
+        key = path.relative_to(POSTS_DIR.parent).as_posix()
+        if "summary_card" not in front and key not in site_cards:
             continue
+        sc = front.get("summary_card", site_cards.get(key))
+        assert isinstance(sc, dict), f"{key}: expected a card mapping"
         if not sc.get("title"):
             violations.append(f"{path.name}: summary_card.title is empty")
         if not any(sc.get(k) for k in ("categories", "tags", "highlights")):

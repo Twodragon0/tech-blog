@@ -5,7 +5,7 @@ date: 2026-09-03 10:00:00 +0900
 last_modified_at: 2026-09-03T10:00:00+09:00
 categories: [kubernetes, security]
 tags: [eBPF, Tetragon, Kubernetes, RuntimeSecurity, DevSecOps, Cilium]
-excerpt: "리눅스 커널 내부에서 시스템 콜을 가로채 0ms 지연 시간으로 비인가 프로세스를 즉시 종료(SIGKILL)하는 eBPF 기반 Tetragon 런타임 보안 아키텍처와 TracingPolicy 실무 구현 가이드를 제시합니다."
+excerpt: "리눅스 커널 내부에서 시스템 콜을 가로채 정책에 맞는 프로세스를 종료(SIGKILL)하는 eBPF 기반 Tetragon 런타임 보안 아키텍처와 TracingPolicy 실무 구현 가이드를 제시합니다."
 description: "eBPF 기반 Tetragon 런타임 보안 엔진 가이드. kprobe 실시간 감지, 리버스 쉘 차단, 네임스페이스 탈옥 방어 및 Falco 비교 분석을 다룹니다."
 keywords: [eBPF, Tetragon, Kubernetes, RuntimeSecurity]
 author: Twodragon
@@ -27,9 +27,9 @@ summary_card:
 
 ## Executive Summary
 
-- **배경 및 과제**: 전통적인 컨테이너 런타임 보안 도구(Auditd, Sysdig, Falco)는 유저스페이스 데몬으로 이벤트를 전달한 후 사후 경고(Alert)를 발송하므로, 공격자가 수 밀리초(ms) 내에 메모리 덤프나 권한 상승을 수행하는 타임 투 콤프로마이즈(TTC)를 능동적으로 차단하기 어려웠습니다.
+- **배경 및 과제**: 전통적인 컨테이너 런타임 보안 도구(Auditd, Sysdig, Falco)는 유저스페이스 데몬으로 이벤트를 전달한 후 사후 경고(Alert)를 발송하므로, 공격자가 경고 전달 전에 메모리 덤프나 권한 상승을 수행하는 타임 투 콤프로마이즈(TTC)를 능동적으로 차단하기 어려웠습니다.
 - **핵심 아키텍처 전략**: eBPF(extended Berkeley Packet Filter) 기반 인커널(In-Kernel) 엔진인 Cilium Tetragon을 도입하여, 커널 계층에서 kprobe 및 LSM 훅을 통해 시스템 콜 실행 즉시 정책을 검증하고 악성 프로세스를 `SIGKILL`로 즉각 종료합니다.
-- **도입 기대 효과**: 호스트 오버헤드를 1% 미만으로 유지하면서 컨테이너 탈옥(Escape), 리버스 쉘(Reverse Shell), 민감 파일 접근을 0ms 레이턴시로 차단하고, 쿠버네티스 CRD(`TracingPolicy`) 기반의 선언적 보안 파이프라인을 완성합니다.
+- **도입 기대 효과**: 컨테이너 탈옥, 리버스 쉘, 민감 파일 접근에 대응하는 규칙을 구성하고, 쿠버네티스 CRD(`TracingPolicy`) 기반의 선언적 보안 파이프라인을 완성합니다.
 
 ---
 
@@ -51,7 +51,7 @@ summary_card:
 쿠버네티스 환경에서 파드와 컨테이너는 기본적으로 리눅스 네임스페이스와 cgroups를 통해 격리되지만, 호스트 OS의 **단일 리눅스 커널을 공유**합니다. 컨테이너 내부에서 실행되는 모든 바이너리는 결국 커널 시스템 콜(syscall)을 호출하므로, 런타임 보안의 성패는 시스템 콜을 얼마나 빠르고 안전하게 감시하느냐에 달려 있습니다.
 
 전통적인 감시 방식은 다음과 같은 치명적 단점을 가졌습니다:
-1. **ptrace / LD_PRELOAD**: 디버거 메커니즘을 사용하므로 프로세스 실행 속도가 50% 이상 저하되며, 정교한 공격자에 의해 손쉽게 우회(Bypass)됩니다.
+1. **ptrace / LD_PRELOAD**: 호출을 추적하거나 라이브러리 함수를 가로채는 방식으로, 추적 범위와 호출 빈도에 따라 실행 비용이 달라집니다.
 2. **Auditd / Falco (Ring Buffer 통신)**: 커널에서 이벤트를 캡처하여 유저스페이스 데몬으로 전송한 후 정책을 평가합니다. 이벤트 큐가 밀릴 경우 패킷 드롭이 발생하며, 탐지 시점에는 이미 공격 스크립트가 실행을 완료한 상태입니다.
 3. **커널 모듈(LKM) 직접 로드**: 커널 패닉(Kernel Panic) 시 전체 노드가 다운되는 고위험성을 내포합니다.
 
@@ -71,21 +71,13 @@ Cilium 프로젝트에서 개발한 **Tetragon**은 eBPF의 능력을 극대화�
 sequenceDiagram
     autonumber
     actor Attacker as Malicious Actor
-    participant Container as Compromised Pod (bash)
-    participant Kernel as Linux Kernel (eBPF / LSM)
-    participant Tetra as Tetragon Agent (DaemonSet)
-    participant SIEM as SIEM / Prometheus
-
-    Attacker->>Container: 1. Exploit Vulnerability & Run Reverse Shell
-    Container->>Kernel: 2. Invoke Syscall (sys_execve / sys_connect)
-    Note over Kernel: eBPF Hook intercepts syscall<br/>Evaluate TracingPolicy in-kernel (< 1ms)
-    alt Violation Detected (e.g. Reverse Shell or Token Access)
-        Kernel-->>Container: 3a. In-Kernel SIGKILL (Process Terminated Instantly)
-        Kernel->>Tetra: 3b. Send Audit Event via BPF Ring Buffer
-        Tetra->>SIEM: 3c. JSON Audit Log (Pod, Namespace, Threat Type)
-    else Legitimate System Call
-        Kernel-->>Container: 4a. Allow Execution
-    end
+    participant Container as Compromised Pod
+    participant Kernel as Linux Kernel (eBPF)
+    participant Tetra as Tetragon DaemonSet
+    Attacker->>Container: 1. Exploit & Spawn Reverse Shell
+    Container->>Kernel: 2. Invoke Syscall (sys_execve / sys_openat)
+    Kernel-->>Container: 3. Match TracingPolicy -> Inline SIGKILL
+    Kernel->>Tetra: 4. Emit K8s-Enriched Audit Event via RingBuf
 ```
 
 ### 2.1 kprobes, tracepoints, LSM 훅 기반 정밀 감지
@@ -108,22 +100,13 @@ Tetragon은 리눅스 커널의 다양한 진입점에 eBPF 프로그램을 부�
 # https://tetragon.io/docs/concepts/tracing-policy/
 apiVersion: cilium.io/v1alpha1
 kind: TracingPolicy
-metadata:
-  name: "block-k8s-token-theft"
+metadata: { name: "block-k8s-token-theft" }
 spec:
   kprobes:
     - call: "sys_openat"
       syscall: true
-      args:
-        - index: 1
-          type: "string"
-      selectors:
-        - matchArgs:
-            - index: 1
-              operator: "Prefix"
-              values: ["/var/run/secrets/kubernetes.io/serviceaccount/token"]
-          matchActions:
-            - action: Sigkill
+      args: [{ index: 1, type: "string" }]
+      selectors: [{ matchArgs: [{ index: 1, operator: "Prefix", values: ["/var/run/secrets/kubernetes.io/serviceaccount/token"] }], matchActions: [{ action: Sigkill }] }]
 ```
 
 ### 3.2 레시피 2: 리버스 쉘 및 비인가 대화형 쉘 실행 차단
@@ -133,23 +116,13 @@ spec:
 # https://tetragon.io/docs/concepts/tracing-policy/
 apiVersion: cilium.io/v1alpha1
 kind: TracingPolicyNamespaced
-metadata:
-  name: "block-interactive-shell"
-  namespace: "production"
+metadata: { name: "block-interactive-shell", namespace: "production" }
 spec:
   kprobes:
     - call: "sys_execve"
       syscall: true
-      args:
-        - index: 0
-          type: "string"
-      selectors:
-        - matchArgs:
-            - index: 0
-              operator: "Postfix"
-              values: ["/sh", "/bash", "/nc", "/zsh"]
-          matchActions:
-            - action: Sigkill
+      args: [{ index: 0, type: "string" }]
+      selectors: [{ matchArgs: [{ index: 0, operator: "Postfix", values: ["/sh", "/bash", "/nc", "/zsh"] }], matchActions: [{ action: Sigkill }] }]
 ```
 
 ### 3.3 레시피 3: 커널 네임스페이스 탈옥(unshare, setns) 차단
@@ -159,20 +132,11 @@ spec:
 # https://tetragon.io/docs/concepts/tracing-policy/
 apiVersion: cilium.io/v1alpha1
 kind: TracingPolicy
-metadata:
-  name: "prevent-namespace-escape"
+metadata: { name: "prevent-namespace-escape" }
 spec:
   kprobes:
-    - call: "sys_setns"
-      syscall: true
-      selectors:
-        - matchActions:
-            - action: Sigkill
-    - call: "sys_unshare"
-      syscall: true
-      selectors:
-        - matchActions:
-            - action: Sigkill
+    - { call: "sys_setns", syscall: true, selectors: [{ matchActions: [{ action: Sigkill }] }] }
+    - { call: "sys_unshare", syscall: true, selectors: [{ matchActions: [{ action: Sigkill }] }] }
 ```
 
 ---
@@ -184,10 +148,10 @@ spec:
 | 평가 지표 | Falco (eBPF / Kernel Module) | AppArmor / SELinux | Cilium Tetragon (eBPF LSM) | 엔터프라이즈 권장 가이드 |
 |---|---|---|---|---|
 | **차단 방식** | 사후 경고 중심 (Audit-First) | 사전 차단 (Inline MAC) | **인커널 즉시 사살 (SIGKILL Enforcement)** | **Tetragon 권장** |
-| **차단 레이턴시** | 5ms ~ 100ms (유저스페이스 지연) | 0ms (커널 인라인) | **0ms (eBPF 즉각 중단)** | **Tetragon / AppArmor** |
+| **차단 레이턴시** | 이벤트 전달과 후속 대응에 따라 달라짐 | 커널에서 정책 평가 | 커널 훅에서 조건 평가 후 신호 전달 | 동일한 부하에서 지연 분포 측정 |
 | **쿠버네티스 컨텍스트 인지** | 유저스페이스 데몬에서 비동기 매핑 | 쿠버네티스 메타데이터 인지 불가 | **eBPF 맵 기반 실시간 인커널 매핑** | **Tetragon 압도적 우위** |
 | **정책 정의 방식** | YAML / 자체 룰 문법 | 호스트 프로파일 텍스트 파일 | **Kubernetes CRD (`TracingPolicy`)** | **GitOps 일원화 지원** |
-| **CPU/메모리 오버헤드** | 이벤트 폭주 시 10~25% 증가 | 1% 미만 | **1~3% (최소화된 커널 훅)** | **대규모 클러스터 최적** |
+| **CPU/메모리 오버헤드** | 이벤트량과 규칙 수에 따라 변동 | 프로파일과 접근 빈도에 따라 변동 | 훅 호출 빈도와 필터에 따라 변동 | 정책 적용 전후의 자원 사용량 비교 |
 | **시스템 콜 인자 필터링** | 지원 (문자열 정합) | 파일 경로 기반 한정 | **시스템 콜 진입/반환 정밀 인자 검증** | **심층 방어 적합** |
 
 ### 4.2 계층별 심층 런타임 방어 모델

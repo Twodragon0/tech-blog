@@ -1,526 +1,526 @@
 {
   "2024-08-30-AWS_IAM_And_IRSA_Basics.md": {
-    "total": 25,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 0
+      "cross_refs": 5,
+      "length": 1
     }
   },
   "2024-09-01-EKS_Pod_Restart_Temporary_Credentials_And_Token_Refresh.md": {
-    "total": 24,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
-      "code_blocks": 8,
-      "cross_refs": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
+      "code_blocks": 10,
+      "cross_refs": 5,
       "length": 1
     }
   },
   "2024-10-04-AWS_vs_Azure_vs_GCP_Cloud_Comparison.md": {
-    "total": 25,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 0
+      "cross_refs": 5,
+      "length": 1
     }
   },
   "2024-10-05-AWS_Core_Services_EC2_S3_IAM_EKS_RDS_CloudTrail_GuardDuty.md": {
-    "total": 32,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 0
+      "cross_refs": 5,
+      "length": 1
     }
   },
   "2024-10-19-AWS_Organizations_And_IAM_Policy_Complete_Guide.md": {
-    "total": 25,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 0
+      "cross_refs": 5,
+      "length": 1
     }
   },
   "2024-10-26-AWS_EC2_And_Network_Architecture_Summary.md": {
-    "total": 26,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 1
     }
   },
   "2024-11-02-AWS_Cloud_Security_Checklist_And_ISMS-P_Compliance_Guide.md": {
-    "total": 25,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 0
-    }
-  },
-  "2024-11-04-Ransomware-as-a-Service_RaaS_And_Big_Game_Hunting.md": {
-    "total": 26,
-    "scores": {
-      "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
-      "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 1
     }
   },
-  "2024-11-13-Bitcoin_Blockchain_How_It_Works.md": {
-    "total": 33,
+  "2024-11-04-Ransomware-as-a-Service_RaaS_And_Big_Game_Hunting.md": {
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
+      "length": 2
+    }
+  },
+  "2024-11-13-Bitcoin_Blockchain_How_It_Works.md": {
+    "total": 96,
+    "scores": {
+      "front_matter": 15,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
+      "code_blocks": 10,
+      "cross_refs": 5,
       "length": 1
     }
   },
   "2024-11-14-Bitcoin_Source_Code_Structure_Analysis.md": {
-    "total": 24,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
-      "code_blocks": 7,
-      "cross_refs": 0,
-      "length": 2
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
+      "code_blocks": 8,
+      "cross_refs": 5,
+      "length": 3
     }
   },
   "2024-11-15-Ethereum_Blockchain_Internal_Structure.md": {
-    "total": 26,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 1
     }
   },
   "2024-12-24-Shared_PC_Privacy_And_Security_Guide.md": {
-    "total": 33,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 1
     }
   },
   "2024-12-25-Privacy_Protection_And_Passkey_Setup_Guide.md": {
-    "total": 25,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 0
+      "cross_refs": 5,
+      "length": 1
     }
   },
   "2025-01-15-AI_Based_Security_Threats_And_Response_Strategies.md": {
-    "total": 25,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 0
+      "cross_refs": 5,
+      "length": 1
     }
   },
   "2025-01-16-FBI_PlugX_Malware_Removal_Operation.md": {
-    "total": 25,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 0
+      "cross_refs": 5,
+      "length": 1
     }
   },
   "2025-01-31-Apple_M_Series_SLAP_And_FLOP_Vulnerabilities.md": {
-    "total": 34,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 8,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 1
     }
   },
   "2025-02-16-EKS_Cluster_Upgrade_1_32_Zero_Downtime_Strategy.md": {
-    "total": 26,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 1
+      "cross_refs": 5,
+      "length": 2
     }
   },
   "2025-02-22-QR_Code_Scan_And_Signal_Security.md": {
-    "total": 25,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 0
+      "cross_refs": 5,
+      "length": 1
     }
   },
   "2025-03-13-GitHub_Features_And_DevSecOps_Guide.md": {
-    "total": 33,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 1
+      "cross_refs": 5,
+      "length": 2
     }
   },
   "2025-03-14-Datadog_Features_DevSecOps_Cloud_SIEM_APM.md": {
-    "total": 33,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 1
+      "cross_refs": 5,
+      "length": 2
     }
   },
   "2025-03-17-Google_Workspace_Enterprise_Security_And_Collaboration.md": {
-    "total": 41,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
       "sections": 15,
-      "checklists": 0,
-      "tables": 0,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 1
     }
   },
   "2025-03-18-2025_Unicorn_Day_AI_Cloud_Innovation_And_Security_Strategy.md": {
-    "total": 33,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 1
+      "cross_refs": 5,
+      "length": 2
     }
   },
   "2025-03-21-Elasticsearch_S3_Snapshot_Keystore_Troubleshooting.md": {
-    "total": 33,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 1
+      "cross_refs": 5,
+      "length": 2
     }
   },
   "2025-03-22-On-Premises_vs_VM_Virtualization_vs_Cloud.md": {
-    "total": 44,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
       "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 2
     }
   },
   "2025-03-23-Security_Strategy_By_Company_Size_And_CISO_Role.md": {
-    "total": 43,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
       "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 1
     }
   },
   "2025-03-24-SentinelOne_Next_Generation_Endpoint_Security.md": {
-    "total": 34,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 8,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 1
+      "cross_refs": 5,
+      "length": 2
     }
   },
   "2025-03-25-Amazon_EKS_nginx-ingress_Vulnerability_Response_Guide.md": {
-    "total": 33,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 1
+      "cross_refs": 5,
+      "length": 2
     }
   },
   "2025-03-28-Cloudflare_CloudFront_S3_CORS_And_Security_Optimization.md": {
-    "total": 44,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
       "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 2
     }
   },
   "2025-03-31-AWS_Site-to-Site_VPN_EKS_Cluster_Access_Architecture.md": {
-    "total": 44,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 8,
-      "checklists": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
       "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 1
+      "cross_refs": 5,
+      "length": 2
     }
   },
   "2025-04-04-Diagrams_as_Code_Cloud_Architecture_Guide.md": {
-    "total": 33,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 7,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 9,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 2
     }
   },
   "2025-04-09-MCP_Model_Context_Protocol_Security_Risks_And_Mitigations.md": {
-    "total": 53,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
       "risk_scorecard": 10,
-      "sections": 7,
-      "checklists": 0,
+      "sections": 15,
+      "checklists": 10,
       "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 1
+      "cross_refs": 5,
+      "length": 2
     }
   },
   "2025-04-22-Amazon_Bedrock_Slack_AIOps_Chatbot_AWS_Security_Architecture.md": {
-    "total": 51,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
       "sections": 15,
-      "checklists": 0,
+      "checklists": 10,
       "tables": 10,
       "code_blocks": 8,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 3
     }
   },
   "2025-04-25-SKT_BPFDoor_And_SIM_Swapping_Threat_Analysis.md": {
-    "total": 37,
+    "total": 97,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
       "risk_scorecard": 10,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 2
     }
   },
   "2025-04-28-KS_Korea_Employment_Information_Data_Leak_LummaC2_Infostealer.md": {
-    "total": 26,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 1
     }
   },
   "2025-04-28-SKT_USIM_Data_Breach_Summary_April_2025.md": {
-    "total": 26,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 1
     }
   },
@@ -540,11 +540,11 @@
     }
   },
   "2025-04-30-Public_PCEven_in_Safely_Passkey_OTP_Strong_Password_Management_Usage.md": {
-    "total": 90,
+    "total": 100,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
-      "executive_summary": 0,
+      "executive_summary": 10,
       "risk_scorecard": 10,
       "sections": 15,
       "checklists": 10,
@@ -645,9 +645,9 @@
     }
   },
   "2025-05-30-Cloud_Security_Course_7Batch_-_7Week_Docker_And_Kubernetes_Understanding.md": {
-    "total": 99,
+    "total": 100,
     "scores": {
-      "front_matter": 14,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -720,18 +720,18 @@
     }
   },
   "2025-07-29-US_AI_Action_Plan_Innovation_And_Security.md": {
-    "total": 25,
+    "total": 96,
     "scores": {
       "front_matter": 15,
-      "ai_summary": 0,
-      "executive_summary": 0,
-      "risk_scorecard": 0,
-      "sections": 0,
-      "checklists": 0,
-      "tables": 0,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
       "code_blocks": 10,
-      "cross_refs": 0,
-      "length": 0
+      "cross_refs": 5,
+      "length": 1
     }
   },
   "2025-09-10-npm_Ecosystem_Large_scale_Security_Breach_20_Download_Package_Malware_Infection.md": {
@@ -930,9 +930,9 @@
     }
   },
   "2025-12-19-Cloud_Security_8Batch_4Week_Integration_Security_Vulnerability_Inspection_And_ISMS-P_Certification_Response.md": {
-    "total": 99,
+    "total": 100,
     "scores": {
-      "front_matter": 14,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -990,9 +990,9 @@
     }
   },
   "2026-01-06-DevSecOps_Viewing_Automotive_Security_Complete_Guide.md": {
-    "total": 99,
+    "total": 100,
     "scores": {
-      "front_matter": 14,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -1005,9 +1005,9 @@
     }
   },
   "2026-01-08-Blockchain_Cryptocurrency_Security_Complete_Guide_DevSecOps_From_Perspective_View_GitHub_Security_Tools_And_Best_Practice.md": {
-    "total": 97,
+    "total": 98,
     "scores": {
-      "front_matter": 14,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -1035,9 +1035,9 @@
     }
   },
   "2026-01-10-2026_DevSecOps_Roadmap_Complete_Guide_Analysis.md": {
-    "total": 96,
+    "total": 100,
     "scores": {
-      "front_matter": 11,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -1065,9 +1065,9 @@
     }
   },
   "2026-01-14-2025_ISMS-P_Certification_Complete_Guide_AWS_In_Environment_Management_System_Establishment_And_Protection_Measures_Implementation.md": {
-    "total": 97,
+    "total": 98,
     "scores": {
-      "front_matter": 14,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -1125,9 +1125,9 @@
     }
   },
   "2026-01-15-Cloud_Security_Course_8Batch_7Week_Docker_Kubernetes_Security_Practical_Guide.md": {
-    "total": 93,
+    "total": 95,
     "scores": {
-      "front_matter": 13,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -1185,9 +1185,9 @@
     }
   },
   "2026-01-22-Cloud_Security_Course_8Batch_8Week_CI_CD_Kubernetes_Security_Practical_Guide.md": {
-    "total": 95,
+    "total": 98,
     "scores": {
-      "front_matter": 12,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -1275,11 +1275,11 @@
     }
   },
   "2026-01-24-Tech_Security_Weekly_Digest_BitLocker_FBI_Cloudflare_Route_Leak_Agentic_Enterprise_Docker.md": {
-    "total": 90,
+    "total": 100,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
-      "executive_summary": 0,
+      "executive_summary": 10,
       "risk_scorecard": 10,
       "sections": 15,
       "checklists": 10,
@@ -1290,9 +1290,9 @@
     }
   },
   "2026-01-25-Tech_Security_Weekly_Digest_VMware_vCenter_Fortinet_SSO_Sandworm_DynoWiper_AI_Agents.md": {
-    "total": 97,
+    "total": 99,
     "scores": {
-      "front_matter": 13,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -1305,9 +1305,9 @@
     }
   },
   "2026-01-26-Tech_Security_Weekly_Digest_Zero_Trust_Agentic_AI_Chrome_Tech_Support_Scam_Terraform_Stacks.md": {
-    "total": 90,
+    "total": 93,
     "scores": {
-      "front_matter": 12,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -1320,9 +1320,9 @@
     }
   },
   "2026-01-27-Tech_Security_Weekly_Digest_MS_Office_Zero_Day_Kimi_K25_Kimwolf_Botnet_AWS_G7e.md": {
-    "total": 91,
+    "total": 93,
     "scores": {
-      "front_matter": 13,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -1421,9 +1421,9 @@
     }
   },
   "2026-02-01-Agentic_AI_Security_2026_Attack_Vectors_Defense_Architecture.md": {
-    "total": 97,
+    "total": 99,
     "scores": {
-      "front_matter": 13,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -1526,7 +1526,7 @@
     }
   },
   "2026-02-05-AI_Content_Creator_Workflow_2026_Blog_Video_Music_Animation.md": {
-    "total": 91,
+    "total": 96,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -1536,7 +1536,7 @@
       "checklists": 10,
       "tables": 10,
       "code_blocks": 6,
-      "cross_refs": 0,
+      "cross_refs": 5,
       "length": 5
     }
   },
@@ -1721,9 +1721,9 @@
     }
   },
   "2026-02-14-Weekly_Security_Digest_Microsoft_Zero_Day_Apple_Ivanti_EPMM.md": {
-    "total": 97,
+    "total": 100,
     "scores": {
-      "front_matter": 12,
+      "front_matter": 15,
       "ai_summary": 10,
       "executive_summary": 10,
       "risk_scorecard": 10,
@@ -4758,7 +4758,7 @@
     }
   },
   "2026-08-31-AWS_IAM_Identity_Center_ABAC_Zero_Trust_Governance.md": {
-    "total": 93,
+    "total": 95,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -4767,13 +4767,13 @@
       "sections": 15,
       "checklists": 10,
       "tables": 10,
-      "code_blocks": 6,
+      "code_blocks": 9,
       "cross_refs": 5,
-      "length": 2
+      "length": 1
     }
   },
   "2026-08-31-Kubernetes_Validating_Admission_Policy_CEL_Security_Guide.md": {
-    "total": 93,
+    "total": 95,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -4782,9 +4782,9 @@
       "sections": 15,
       "checklists": 10,
       "tables": 10,
-      "code_blocks": 6,
+      "code_blocks": 9,
       "cross_refs": 5,
-      "length": 2
+      "length": 1
     }
   },
   "2026-08-31-Tech_Security_Weekly_Digest_Cloud_AI_Data_Malware.md": {
@@ -4857,9 +4857,9 @@
       "sections": 15,
       "checklists": 10,
       "tables": 10,
-      "code_blocks": 6,
+      "code_blocks": 7,
       "cross_refs": 5,
-      "length": 2
+      "length": 1
     }
   },
   "2026-09-04-Tech_Security_Weekly_Digest_AI_Malware_Rust.md": {
@@ -5373,7 +5373,7 @@
     }
   },
   "2026-10-12-AI_Agent_MCP_Zero_Trust_Sandboxing_mTLS_Runtime_Security.md": {
-    "total": 94,
+    "total": 97,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -5382,7 +5382,7 @@
       "sections": 15,
       "checklists": 10,
       "tables": 10,
-      "code_blocks": 7,
+      "code_blocks": 10,
       "cross_refs": 5,
       "length": 2
     }
@@ -5403,6 +5403,21 @@
     }
   },
   "2026-10-13-Cilium_Tetragon_Kernel_Level_Runtime_Enforcement_SIGKILL_Playbook.md": {
+    "total": 97,
+    "scores": {
+      "front_matter": 15,
+      "ai_summary": 10,
+      "executive_summary": 10,
+      "risk_scorecard": 10,
+      "sections": 15,
+      "checklists": 10,
+      "tables": 10,
+      "code_blocks": 10,
+      "cross_refs": 5,
+      "length": 2
+    }
+  },
+  "2026-10-13-Istio_Ambient_Mesh_ztunnel_L4_mTLS_Waypoint_Proxy_Architecture.md": {
     "total": 96,
     "scores": {
       "front_matter": 15,
@@ -5412,28 +5427,13 @@
       "sections": 15,
       "checklists": 10,
       "tables": 10,
-      "code_blocks": 9,
+      "code_blocks": 10,
       "cross_refs": 5,
-      "length": 2
-    }
-  },
-  "2026-10-13-Istio_Ambient_Mesh_ztunnel_L4_mTLS_Waypoint_Proxy_Architecture.md": {
-    "total": 94,
-    "scores": {
-      "front_matter": 15,
-      "ai_summary": 10,
-      "executive_summary": 10,
-      "risk_scorecard": 10,
-      "sections": 15,
-      "checklists": 10,
-      "tables": 10,
-      "code_blocks": 7,
-      "cross_refs": 5,
-      "length": 2
+      "length": 1
     }
   },
   "2026-10-13-Sigstore_Cosign_v3_Keyless_OIDC_Signing_SLSA_Level_3_Supply_Chain_Security.md": {
-    "total": 94,
+    "total": 97,
     "scores": {
       "front_matter": 15,
       "ai_summary": 10,
@@ -5442,7 +5442,7 @@
       "sections": 15,
       "checklists": 10,
       "tables": 10,
-      "code_blocks": 7,
+      "code_blocks": 10,
       "cross_refs": 5,
       "length": 2
     }

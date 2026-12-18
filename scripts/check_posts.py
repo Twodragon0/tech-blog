@@ -139,6 +139,8 @@ _TITLE_DANGLING_TOKEN_SET = {
     "는",
     "은",
     "및",
+    "또는",
+    "그리고",
     "와",
     "과",
     "위해",
@@ -147,7 +149,13 @@ _TITLE_DANGLING_TOKEN_SET = {
     "하기",
     "하여",
     "통해",
+    "통한",
     "대한",
+    "대해",
+    "따라",
+    "따른",
+    "인해",
+    "인한",
     "하지",
     "한",
     "된",
@@ -163,6 +171,7 @@ _TITLE_DANGLING_TOKEN_SET = {
     "라고",
     "처럼",
 }
+_TITLE_DANGLING_ADVERBIAL_SUFFIX_RE = re.compile(r"(?:하게|가능케|도록|있게|없게)$")
 # Trailing bare number/count that usually means the next noun got cut off.
 # Compound Korean units (5천만 = 50 million) are matched greedily so the
 # full unit is consumed rather than leaving "만" dangling at the end.
@@ -185,6 +194,9 @@ def _is_high_quality_cover_svg(raw_svg: str) -> bool:
         "SEVERITY DISTRIBUTION",
         "SEVERITY INDEX",
         "TECH SECURITY",
+        # Single-topic deep-dive architecture covers
+        "SINGLE-TOPIC DEEP DIVE",
+        "<!-- Left Hero Panel -->",
     )
     return any(marker in raw_svg for marker in markers)
 
@@ -236,12 +248,19 @@ def check_title_truncation(title: str) -> List[str]:
         return issues
 
     segments = [s.strip() for s in title.split(",")]
-    for segment in segments:
+    for index, segment in enumerate(segments):
         if not segment or len(segment) < 3:
             continue
         normalized = segment.rstrip(" ,.")
         last_token = normalized.split()[-1] if normalized.split() else ""
-        if last_token in _TITLE_DANGLING_TOKEN_SET:
+        # An adverbial ending (하게/도록) closes a title on purpose ("…를 더
+        # 안전하게"); it only signals a cut keyword when more keywords follow.
+        is_final = index == len(segments) - 1
+        if last_token in _TITLE_DANGLING_TOKEN_SET or (
+            not is_final
+            and len(last_token) >= 3
+            and _TITLE_DANGLING_ADVERBIAL_SUFFIX_RE.search(last_token)
+        ):
             issues.append(
                 f'⚠️ Title segment ends in dangling Korean particle/ending: "{segment[-40:]}"'
             )

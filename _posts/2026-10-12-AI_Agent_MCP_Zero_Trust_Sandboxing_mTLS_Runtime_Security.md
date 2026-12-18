@@ -111,8 +111,6 @@ services:
     read_only: true
     volumes: ["./workspace:/workspace:rw"]
     networks: [mcp-internal-net]
-networks:
-  mcp-internal-net: { internal: true }
 ```
 
 ### 3.2 제한적 seccomp JSON 프로파일
@@ -122,12 +120,10 @@ networks:
 {
   "defaultAction": "SCMP_ACT_ERRNO",
   "architectures": ["SCMP_ARCH_X86_64", "SCMP_ARCH_AARCH64"],
-  "syscalls": [
-    {
-      "names": ["read", "write", "openat", "close", "stat", "fstat", "lseek", "mmap", "exit_group"],
-      "action": "SCMP_ACT_ALLOW"
-    }
-  ]
+  "syscalls": [{
+    "names": ["read", "write", "openat", "close", "stat", "fstat", "lseek", "mmap", "exit_group"],
+    "action": "SCMP_ACT_ALLOW"
+  }]
 }
 ```
 
@@ -143,9 +139,7 @@ static_resources:
         - transport_socket:
             typed_config:
               common_tls_context:
-                validation_context:
-                  match_typed_subject_alt_names:
-                    - matcher: { exact: "spiffe://prod.internal/ns/ai/sa/agent-core" }
+                validation_context: { match_typed_subject_alt_names: [{ matcher: { exact: "spiffe://prod.internal/ns/ai/sa/agent-core" } }] }
 ```
 
 ### 3.4 SPIRE 워크로드 엔트리 등록 스크립트

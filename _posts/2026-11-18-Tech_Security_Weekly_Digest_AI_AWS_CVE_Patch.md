@@ -5,7 +5,7 @@ date: 2026-11-18 09:30:16 +0900
 last_modified_at: 2026-11-18T09:30:16+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, AWS, CVE, Patch]
-excerpt: "‘연구진, Telegram의 새로운 Android 방어 체계를’ 소식 · ‘AWS WAF Bot Control의 targeted’ 소식이 부각된 2026년 11월 18일 보안 다이제스트 — 30건의 이슈와 실행 가능한 대응 액션을 정리합니다. 실무 체크리스트에 패치 적용 항목을 함께 정리했습니다."
+excerpt: "‘연구진, Telegram의 새로운 Android 방어 체계’ 소식 · ‘AWS WAF Bot Control’ 소식이 부각된 2026년 11월 18일 보안 다이제스트 — 30건의 이슈와 실행 가능한 대응 액션을 정리합니다. 실무 체크리스트에 패치 적용 항목을 함께 정리했습니다."
 description: "2026년 11월 18일 보안 뉴스 요약. The Hacker News, AWS Security Blog 등 30건을 분석하고 연구진, Telegram의 새로운 Android, AWS WAF Bot 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, AWS, CVE]
 author: Twodragon
@@ -30,7 +30,7 @@ summary_card:
   highlights:
     - { source: "The Hacker News", title: "연구진, Telegram의 새로운 Android 방어 체계를 우회하는 두 가지 RCE 익스플로잇 주장" }
     - { source: "AWS Security Blog", title: "AWS WAF Bot Control의 targeted inspection 레벨에 간소화된 온보딩 도입" }
-    - { source: "The Hacker News", title: "Oracle, 치명적 OpenJDK RCE(CVE-2026-114938) 보고서 등장 속 오늘 Java" }
+    - { source: "The Hacker News", title: "Oracle, 치명적 OpenJDK RCE(CVE-2026-114938) 관련 Java 긴급 패치" }
     - { source: "Google Cloud Blog", title: "Google Antigravity로 내구성 있는 에이전트 시스템 구축하는 방법: 지침에서 루프까지" }
 ---
 

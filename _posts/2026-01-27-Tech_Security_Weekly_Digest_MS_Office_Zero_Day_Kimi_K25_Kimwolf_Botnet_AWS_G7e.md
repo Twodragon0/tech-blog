@@ -10,9 +10,11 @@ last_modified_at: 2026-04-24T21:30:07+09:00
 description: '2026년 1월 27일 주요 기술/보안 뉴스: Microsoft Office CVE-2026-21509 Zero-Day 긴급 패치, Kimi K2.5 오픈소스 비주얼 에이전트 AI, Kimwolf/Badbox 2.0 IoT 봇넷 200만 기기 감염, AWS EC2 G7e...'
 excerpt: "2026년 01월 27일 수집한 15건의 보안 이슈 중 CVSS 7.8 긴급 패치 - 보안 기능 우회 취약점 실제 악용 중 · 비주얼 에이전트 AI - HLE 벤치마크 50.2% SOTA를 중심으로 영향 범위와 패치 우선순위를 분석합니다. 각 항목의 원문 링크를 함께 실어 1차 출처에서 바로 확인할 수 있습니다."
 image: /assets/images/2026-01-27-Tech_Security_Weekly_Digest_MS_Office_Zero_Day_Kimi_K25_Kimwolf_Botnet_AWS_G7e.svg
-image_alt: Tech and Security Weekly Digest January 27 2026 - MS Office Zero Day, Kimi
-  K2.5, Kimwolf Botnet, AWS G7e
 layout: post
+image_alt: "Tech and Security Weekly Digest January 27 2026 - MS Office Zero Day, Kimi K2.5, Kimwolf Botnet, AWS G7e"
+keywords: [Security-Weekly, Zero-Day, Microsoft-Office, Kimi-K25, AI-Agents, Kimwolf-Botnet, AWS-G7e, NVIDIA-Blackwell]
+title: "2026년 01월 27일 주간 보안 다이제스트: 제로데이·BYOVD EDR·DNS 유출 (5건)"
+toc: true
 tags:
 - Security-Weekly
 - Zero-Day
@@ -26,9 +28,6 @@ tags:
 - ChatGPT-Containers
 - DevSecOps
 - '2026'
-keywords: [Security-Weekly, Zero-Day, Microsoft-Office, Kimi-K25, AI-Agents, Kimwolf-Botnet, AWS-G7e, NVIDIA-Blackwell]
-title: "2026년 01월 27일 주간 보안 다이제스트: 제로데이·BYOVD EDR·DNS 유출 (5건)"
-toc: true
 redirect_from:
   - /posts/2026/01/Tech_Security_Weekly_Digest_MS_Office_Zero_Day_Kimi_K25_Kimwolf_Botnet_AWS_G7e/
   - /posts/2026-01-27-Tech_Security_Weekly_Digest_MS_Office_Zero_Day_Kimi_K25_Kimwolf_Botnet_AWS_G7e/

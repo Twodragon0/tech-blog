@@ -10,9 +10,11 @@ last_modified_at: 2026-04-24T21:30:07+09:00
 description: '2026년 1월 25일 주요 기술/보안 뉴스: CISA KEV 추가 VMware vCenter CVE-2024-37079 활성 익스플로잇 긴급 패치, Fortinet FortiGate 완전 패치 환경 FortiCloud SSO 우회 제로데이, Sandworm APT 폴란드 전력망...'
 excerpt: "VMware vCenter CVE-2024-37079 활성 · FortiGate 완전 패치 환경에서도 FortiCloud SSO가 부각된 2026년 01월 25일 보안 다이제스트 — 15건의 이슈와 실행 가능한 대응 액션을 정리합니다. 각 항목의 원문 링크를 함께 실어 1차 출처에서 바로 확인할 수 있습니다."
 image: /assets/images/2026-01-25-Tech_Security_Weekly_Digest_VMware_vCenter_Fortinet_SSO_Sandworm_DynoWiper_AI_Agents.svg
-image_alt: Tech and Security Weekly Digest January 2026 - VMware vCenter KEV, Fortinet
-  SSO Bypass, Sandworm DynoWiper
 layout: post
+image_alt: "Tech and Security Weekly Digest January 2026 - VMware vCenter KEV, Fortinet SSO Bypass, Sandworm DynoWiper"
+keywords: [Security-Weekly, VMware, vCenter, CISA-KEV, Fortinet, FortiGate, SSO-Bypass, Sandworm]
+title: "2026년 01월 25일 주간 보안 다이제스트: 제로데이·랜섬웨어·악성코드 (5건)"
+toc: true
 tags:
 - Security-Weekly
 - VMware
@@ -30,9 +32,6 @@ tags:
 - Airflow
 - Platform-Engineering
 - '2026'
-keywords: [Security-Weekly, VMware, vCenter, CISA-KEV, Fortinet, FortiGate, SSO-Bypass, Sandworm]
-title: "2026년 01월 25일 주간 보안 다이제스트: 제로데이·랜섬웨어·악성코드 (5건)"
-toc: true
 redirect_from:
   - /posts/2026/01/Tech_Security_Weekly_Digest_VMware_vCenter_Fortinet_SSO_Sandworm_DynoWiper_AI_Agents/
   - /posts/2026-01-25-Tech_Security_Weekly_Digest_VMware_vCenter_Fortinet_SSO_Sandworm_DynoWiper_AI_Agents/

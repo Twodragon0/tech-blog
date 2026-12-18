@@ -2,18 +2,18 @@
 
 layout: post
 title: "2026년 2월 2주차: Microsoft Zero-Day 6건, Apple 패치, Ivanti EPMM"
+keywords: [Security-Weekly, DevSecOps, Zero-Day, Patch-Tuesday, CVE-2026-21510, Ivanti-EPMM]
+image_alt: "Microsoft zero day, Apple patch, and Ivanti EPMM attack digest"
+toc: true
 date: 2026-02-14 09:00:00 +0900
 last_modified_at: 2026-04-02T09:15:16+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, Zero-Day, Patch-Tuesday, CVE-2026-21510, CVE-2026-20700, Ivanti-EPMM, Ransomware, AI-Security, Supply-Chain, Kubernetes, "2026"]
-keywords: [Security-Weekly,  DevSecOps,  Cloud-Security,  Weekly-Digest,  Zero-Day,  Patch-Tuesday,  CVE-2026-21510,  CVE-2026-20700,  Ivanti-EPMM,  Ransomware,  AI-Security,  Supply-Chain,  Kubernetes,  "2026"]
 excerpt: "Microsoft Patch Tuesday 6건 Zero-Day 긴급 패치, Apple CVE-2026-20700 표적 공격, Ivanti EPMM 대규모 익스플로잇, SAP CVSS 9.9 SQL Injection, 랜섬웨어 $74B 피해 전망 등 2026년 2월 14일 보안 뉴스 종합 분석 및 DevSecOps 실무 대응 가이드입니다."
 description: "2026년 2월 14일 보안 주간 다이제스트: Microsoft 6건 Zero-Day (CVE-2026-21510, CVE-2026-21513), Apple dyld Zero-Day (CVE-2026-20700), Ivanti EPMM RCE (CVE-2026-1281), SAP..."
 author: Twodragon
 comments: true
 image: /assets/images/2026-02-14-Weekly_Security_Digest_Microsoft_Zero_Day_Apple_Ivanti_EPMM.svg
-image_alt: "Microsoft zero day, Apple patch, and Ivanti EPMM attack digest"
-toc: true
 redirect_from:
   - /posts/2026/02/Weekly_Security_Digest_Microsoft_Zero_Day_Apple_Ivanti_EPMM/
   - /posts/2026-02-14-Weekly_Security_Digest_Microsoft_Zero_Day_Apple_Ivanti_EPMM/

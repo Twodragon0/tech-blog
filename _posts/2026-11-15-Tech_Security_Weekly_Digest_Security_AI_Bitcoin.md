@@ -6,12 +6,12 @@ last_modified_at: 2026-11-15T12:54:15+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Security, AI, Bitcoin]
 excerpt: "‘공격자들이 서버 수준 명령 주입을 가능하게 하는 UnrealIRCd’ 소식 · ‘Cursor, 보안 침해로 악성 Claude Code 확장 프로그램’ 소식 등 2026년 11월 15일 보고된 15건의 보안/기술 이슈를 운영 관점에서 점검합니다. 실무 체크리스트에 패치 적용 항목을 함께 정리했습니다."
-description: "2026년 11월 15일 보안 뉴스 요약. The Hacker News, BleepingComputer, TechCrunch Security 등 15건을 분석하고 공격자들이 서버 수준 명령 주입을 가능하게, Cursor, 보안 침해로 악성 Claude 등 DevSecOps 대응 포인트를 정리합니다."
+description: "2026년 11월 15일 보안 뉴스 요약. The Hacker News, BleepingComputer, TechCrunch Security 등 15건을 분석하고 UnrealIRCd 명령 주입, Cursor, 보안 침해로 악성 Claude 등 DevSecOps 대응 포인트를 정리합니다."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Security, AI, Bitcoin]
 author: Twodragon
 comments: true
 image: /assets/images/2026-11-15-Tech_Security_Weekly_Digest_Security_AI_Bitcoin.svg
-image_alt: "Cursor, Claude, 4 - security digest overview"
+image_alt: "Cursor, Claude - security digest overview"
 toc: true
 summary_card:
   title: "2026년 11월 15일 주간 보안 다이제스트: 제로데이·북한 위협·AI 에이전트 (15건)"

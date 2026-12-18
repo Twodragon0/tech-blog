@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Targeted tests for SVG cover/banner generation helpers."""
 
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from scripts.generate_post_images import (
+    _DEFAULT_SINGLE_TOPIC_BLUEPRINT,
+    _SINGLE_TOPIC_BLUEPRINTS,
     _compose_cover_headline,
     _detect_digest_nodes,
     _extract_visual_tokens,
+    _select_single_topic_blueprint,
     generate_fallback_svg,
     generate_section_banner_svg,
 )
@@ -93,3 +97,32 @@ def test_generate_fallback_svg_writes_modernized_cover(tmp_path):
     assert 'width="None" height="None"' not in svg
     assert "VISUAL SYSTEM" in svg
     assert "CATEGORY" in svg
+    assert "SINGLE-TOPIC DEEP DIVE" in svg
+    assert "SECURITY CONTROLS &amp; RUNTIME BEHAVIOR" in svg
+    assert (
+        "Clean technical cover with stronger depth, hierarchy, and category-specific structure."
+        not in svg
+    )
+
+    from scripts.lint_svg_compliance import lint_file
+
+    assert lint_file(str(output_path.with_suffix(".svg"))) == []
+
+
+def test_keyword_blueprints_do_not_promise_measured_performance():
+    unsupported = re.compile(
+        r"\b\d+(?:\.\d+)?\s*(?:%|ms\b|s\b)|sub-second|zero[- ]latency",
+        re.IGNORECASE,
+    )
+    for _, blueprint in [
+        *_SINGLE_TOPIC_BLUEPRINTS,
+        ("", _DEFAULT_SINGLE_TOPIC_BLUEPRINT),
+    ]:
+        assert not unsupported.search(str(blueprint)), blueprint["arch_title"]
+
+
+def test_falco_keyword_alone_does_not_imply_automatic_quarantine():
+    blueprint = _select_single_topic_blueprint({"title": "Falco 설치 가이드"}, [])
+    assert "Falco" in str(blueprint)
+    assert "Auto-Isolate" not in str(blueprint)
+    assert "Quarantine" not in str(blueprint)
