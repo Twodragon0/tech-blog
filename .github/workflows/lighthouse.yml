@@ -44,7 +44,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v6
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38  # v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973  # v1
         with:
           ruby-version: '3.3'
           bundler-cache: true
@@ -69,7 +69,7 @@ jobs:
 
       - name: Run Lighthouse CI on local build
         id: lighthouse
-        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18  # v12
+        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1  # v13.8.0
         with:
           urls: |
             http://localhost:4000/

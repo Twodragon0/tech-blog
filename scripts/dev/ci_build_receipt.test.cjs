@@ -116,7 +116,7 @@ test('workflow pins established actions, runtime, build controller and exact art
   assert.deepEqual(uses, [
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
     'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce',
-    'ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38',
+    'ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973',
     'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9',
   ]);
   assert.match(workflow, /node-version: '22'/);
