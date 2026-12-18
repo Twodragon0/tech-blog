@@ -152,7 +152,7 @@ python3 scripts/collect_kisa_security.py --use-cache --generate-draft
 
 > **Moved to online-course**: Audio/video scripts have been migrated to `~/Desktop/personal/online-course/scripts/video/audio_video/` for centralized media production.
 >
-> See [AUDIO_VIDEO_MOVED.md](./AUDIO_VIDEO_MOVED.md) for details.
+> See [Audio/Video Generation (MOVED)](#audiovideo-generation-moved) for details.
 
 ```bash
 # From online-course directory
@@ -343,11 +343,11 @@ Complete reference of all 61 active Python scripts and 20 active shell scripts, 
 
 > **Migrated to online-course**: audio/video scripts moved to `~/Desktop/personal/online-course/scripts/video/audio_video/`
 >
-> See [AUDIO_VIDEO_MOVED.md](./AUDIO_VIDEO_MOVED.md) for full list and usage.
+> The full list and usage live in the (private) online-course project under `scripts/video/audio_video/`.
 
 | Location | Scripts | Purpose |
 |----------|---------|---------|
-| `personal/online-course/scripts/video/audio_video/` | see AUDIO_VIDEO_MOVED.md | TTS, video generation, segment images |
+| `personal/online-course/scripts/video/audio_video/` | See online-course `scripts/video/audio_video/` | TTS, video generation, segment images |
 | `_archive/` | Archived copies | Backup of original scripts |
 
 ### Content Improvement (4 scripts)
