@@ -212,6 +212,38 @@ def _ends_at_a_sentence(value: str) -> bool:
     return value.rstrip().removesuffix("...").rstrip().endswith((".", "!", "?"))
 
 
+def _unexpected_sentence_cut(value: str, trimmed: str, limit: int) -> bool:
+    """A word cut can coincide with punctuation. Flag a skipped later word break."""
+    if not _ends_at_a_sentence(trimmed):
+        return False
+    prefix = trimmed.rstrip().removesuffix("...").rstrip()
+    budget = value.strip()[: limit - len("...")]
+    last_space = budget.rfind(" ")
+    # A very early space (or none) makes the word trimmer use the full budget.
+    expected = budget[:last_space] if last_space > len(budget) // 2 else budget
+    return prefix != expected.rstrip()
+
+
+@pytest.mark.parametrize("limit", [150, 200])
+def test_incidental_sentence_boundary_is_distinct_from_sentence_aware_cut(limit):
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    from trim_front_matter import truncate_at_word
+
+    sentence = "가" * (limit - 20) + "."
+    aligned = sentence + " " + "나" * 25
+    partial = sentence + " 다음 문장을 끝까지 보존해야 합니다."
+    assert not _unexpected_sentence_cut(
+        aligned, truncate_at_word(aligned, limit), limit
+    )
+    assert not _unexpected_sentence_cut(
+        partial, truncate_at_word(partial, limit), limit
+    )
+    # A sentence-aware replacement must still trigger the guard at both limits.
+    assert _unexpected_sentence_cut(partial, sentence + "...", limit)
+    assert _unexpected_sentence_cut("끝. " + "나" * limit, "끝....", limit)
+    assert _unexpected_sentence_cut("끝." + "나" * limit, "끝....", limit)
+
+
 @pytest.mark.parametrize("limit", [150, 200])
 def test_trimming_an_excerpt_cuts_into_its_final_sentence(limit: int) -> None:
     """상한을 올려도 고쳐지지 않는다는 것이 이 검사의 요지다.
@@ -224,7 +256,7 @@ def test_trimming_an_excerpt_cuts_into_its_final_sentence(limit: int) -> None:
         before (204):  … 실무 대응 포인트를 주차 단위로 종합 정리합니다.
         after  (197):  … 실무 대응 포인트를 주차 단위로...
 
-    단언은 **출력이 문장 종결부호로 끝나는가** 다. 여기까지 두 번 고쳤다.
+    단언은 **더 자를 수 있는 어절을 두고 문장 경계에서 멈췄는가** 다.
 
     1. 서술어 어미를 접미사로 찾는 초안은 오탐을 냈다 — `남겼습니다. 다음...`
        에서 다음 어절의 `다` 를 서술어 끝으로 읽었다.
@@ -247,15 +279,15 @@ def test_trimming_an_excerpt_cuts_into_its_final_sentence(limit: int) -> None:
     over = [(n, v) for n, v in _excerpts() if len(v) > limit]
     assert over, f"{limit}자를 넘는 excerpt 가 없다 — 이 검사가 공허해졌다."
 
-    clean = [
+    early_stops = [
         n
         for n, v in over
-        if _ends_at_a_sentence(truncate_at_word(v, limit, suffix="..."))
+        if _unexpected_sentence_cut(v, truncate_at_word(v, limit, suffix="..."), limit)
     ]
-    assert not clean, (
-        f"{limit}자 절단이 {len(clean)}/{len(over)}건에서 문장 경계로 끝났다. "
+    assert not early_stops, (
+        f"{limit}자 절단이 {len(early_stops)}/{len(over)}건에서 문장 경계에 일찍 멈췄다. "
         "절단기가 문장을 알게 된 것이라면 trim_front_matter 의 재검토 조건이 "
-        f"충족됐다는 뜻이다 — docstring 과 이 검사를 함께 갱신하라: {clean[:3]}"
+        f"충족됐다는 뜻이다 — docstring 과 이 검사를 함께 갱신하라: {early_stops[:3]}"
     )
 
 
