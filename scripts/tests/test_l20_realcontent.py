@@ -2407,6 +2407,11 @@ class TestAiCompoundHeadline:
     narrow, corpus-vetted override. All titles below are REAL corpus highlight
     titles (see .omc/plans/fm2-ai-compound-adjective.md)."""
 
+    def test_servicenow_ai_platform_keeps_product_name(self):
+        title = "ServiceNow AI 플랫폼의 치명적 버그, 공격에 악용되어 인증 없이 코드 실행 가능"
+        assert build_lead_headline(title) == "ServiceNow AI"
+        assert build_lead_headline("ServiceNow 보안 업데이트") == "ServiceNow"
+
     def test_agentic_ai_real_titles_kept_as_bigram(self):
         for title in (
             "Agentic AI 시스템의 Zero Trust NHI(비인간 ID) 관리 가이드 발표",
@@ -2467,7 +2472,9 @@ class TestAiCompoundAdjectiveVetting:
     (mirrors TestGenericHeadlineWordVetting)."""
 
     def test_seed_membership(self):
-        assert _AI_COMPOUND_ADJECTIVES == frozenset({"agentic", "vertical"})
+        assert _AI_COMPOUND_ADJECTIVES == frozenset(
+            {"agentic", "vertical", "servicenow"}
+        )
 
     def test_each_member_produces_good_bigram(self):
         # Every allowlist member must yield an _is_good_headline bigram when joined

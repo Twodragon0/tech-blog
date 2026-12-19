@@ -1580,9 +1580,9 @@ _GENERIC_HEADLINE_WORDS: frozenset = frozenset({"show", "option", "command"})
 # the ONLY override, gated in build_lead_headline so arbitrary "<Foo> AI" still
 # strips (a generalized "<Cap> AI" join would wreck real proper-noun fragments —
 # "Ask Gordon AI" -> "Gordon AI", "Claude Mythos AI" -> "Mythos AI"). Each member
-# is corpus-vetted by TestAiCompoundAdjectiveVetting; the seed is the exact set of
-# lead-position "<adj> AI" highlight titles in the corpus (Agentic ×4, Vertical ×3).
-_AI_COMPOUND_ADJECTIVES: frozenset = frozenset({"agentic", "vertical"})
+# is vetted by TestAiCompoundAdjectiveVetting. ServiceNow AI is the product
+# name in the 2026-12-18 platform headline, not a generic trailing label.
+_AI_COMPOUND_ADJECTIVES: frozenset = frozenset({"agentic", "vertical", "servicenow"})
 
 # FM2 deferred — lone-"<word> AI" cases where the lone rendering is CORRECT and a
 # compound join would be WRONG, so the word must NOT go in _AI_COMPOUND_ADJECTIVES.
