@@ -1,186 +1,6 @@
 {
-  "updated_at": "2026-12-15T19:38:54.066500+00:00",
+  "updated_at": "2026-12-19T05:24:15.964590+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html",
-      "title": "Google Fixes Android Video Decoder and IMS Flaws That Could Allow RCE Without Us",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
-      "title": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Da",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
-      "title": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html",
-      "title": "Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should A",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
-      "title": "Autonomous AI attack targeted Perplexity to steal cloud credentials",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-      "title": "The demand for frontier intelligence",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
-      "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-      "title": "Bringing dots to more people in ChatGPT",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/",
-      "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/",
-      "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Age",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/networking/inside-googles-self-healing-global-network-for-the-ai-era/",
-      "title": "Built for enterprise reliability: Inside Google's self-healing global network fo",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/how-google-cloud-uses-ai-to-diagnose-and-repair-hardware-faster/",
-      "title": "How Google Cloud uses AI to diagnose and repair data center hardware faster",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud/",
-      "title": "Announcing Conversational Analytics for Bigtable and Firestore",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/identity-security/how-confidential-agents-can-help-you-achieve-continuous-compliance/",
-      "title": "How Confidential Agents can help you achieve continuous compliance",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/partners/how-google-cloud-partners-cut-demo-prep-to-minutes/",
-      "title": "How Google Cloud partners build live Gemini demos in under 15 minutes",
-      "published_date": "2026-12-03",
-      "expires_at": "2026-12-09T21:42:16.479461+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
-      "title": "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Craf",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
-      "title": "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + ",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
-      "title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Pa",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
-      "title": "8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malwa",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
-      "title": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing M",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
-      "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
-      "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Center",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-      "title": "Introducing mid-conversation instructions in the Gemini API",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
-      "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Break",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
-      "title": "The latest AI news we announced in November 2026",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/public-sector/how-state-health-agencies-can-tackle-complex-workflows-with-gemini/",
-      "title": "How state health agencies can tackle complex workflows with Gemini",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/startups/prescribing-innovation-lessons-from-myralis-ai-journey-with-cortex-framework/",
-      "title": "Prescribing innovation: Lessons from Myralis’ AI journey with Cortex Framework",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/containers-kubernetes/fast-self-service-gke-scaling-to-5000-nodes/",
-      "title": "Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/databases/alloydb-scann-index-automatic-vector-compression/",
-      "title": "Flattening PostgreSQL vector index memory with AlloyDB ScaNN",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
-    {
-      "url": "https://blog.github.com/changelog/2026-12-03-pull-request-overview-page-improvements-nov-16-30-public-preview/",
-      "title": "Pull request Overview updates for comments and reviews",
-      "published_date": "2026-12-04",
-      "expires_at": "2026-12-11T01:12:43.509967+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
       "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six ",
@@ -1254,6 +1074,96 @@
       "title": "Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI",
       "published_date": "2026-12-16",
       "expires_at": "2026-12-22T19:38:54.066280+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/",
+      "title": "How to detect and defend against ARTEX AI agent activity in your AWS environment",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/security/managing-vulnerabilities-across-the-software-lifecycle-on-aws/",
+      "title": "Managing vulnerabilities across the software lifecycle on AWS",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE B",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "title": "How we built Intelligent UI in ChatGPT",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+      "title": "Introducing GLM 5.4 on Amazon Bedrock",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
+      "title": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/startups/how-10-cybersecurity-startups-are-turning-autonomous-defense-into-a-growth-engine/",
+      "title": "How 10 cybersecurity startups are turning autonomous defense into a growth engin",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/",
+      "title": "How our field engineers fixed production issues faster with real-time agent eval",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/top-gen-ai-how-to-guides-for-enterprise/",
+      "title": "88+ top gen AI how-to guides for enterprise",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/topics/public-sector/interoperability-and-choice-in-the-agentic-era/",
+      "title": "Interoperability and choice in the agentic era",
+      "published_date": "2026-12-19",
+      "expires_at": "2026-12-26T05:24:15.964356+00:00"
     }
   ]
 }
