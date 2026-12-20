@@ -312,6 +312,22 @@ jobs:
             --manifest .blogwatcher-publish.json \
             --github-output "$GITHUB_OUTPUT"
 
+      - name: L20 render pre-flight
+        if: steps.check_post.outputs.post_created == 'true' && env.RUN_CHECKS == 'true' && env.DRY_RUN != 'true'
+        shell: bash
+        run: |
+          # Catch renderer drift before any QR repair or the full corpus suite.
+          version=$(python3 -c 'from importlib.metadata import version; print(version("qrcode"))')
+          if ! grep -Fxq "qrcode[pil]==$version" requirements-blogwatcher.txt; then
+            echo "::error::Installed qrcode does not match the reviewed BlogWatcher pin."
+            exit 1
+          fi
+          if ! compgen -G '_data/l20_covers/*.yml' >/dev/null || [[ ! -f scripts/l20_drift_baseline.txt ]]; then
+            echo "::error::Missing L20 specs or drift baseline."
+            exit 1
+          fi
+          python3 scripts/upgrade_l20_cover.py --all --check --baseline scripts/l20_drift_baseline.txt
+
       - name: Verify L20 cover (QR block present)
         if: steps.check_post.outputs.post_created == 'true' && env.DRY_RUN != 'true'
         run: |
