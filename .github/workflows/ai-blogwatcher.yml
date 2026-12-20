@@ -4,11 +4,9 @@ on:
   repository_dispatch:
     types: [ai_blogwatcher]
   schedule:
-    # Off the top of the hour: the 00:00 UTC slot ran 3-5 h late and once 19 h
-    # (the 11-17 digest landed as 11-18). The retry is a no-op once the day's
-    # post exists (same_day_exists). Keep both inside 00:00-14:59 UTC so the
-    # KST filename date and the UTC permalink date agree.
-    - cron: "23 0 * * *"  # 09:23 KST
+    # The morning trigger falls on the previous UTC date. Use the KST
+    # manifest and pre-09:00 redirect. The retry skips an existing digest.
+    - cron: "23 21 * * *"  # 06:23 KST
     - cron: "17 6 * * *"  # 15:17 KST retry
   workflow_dispatch:
     inputs:
