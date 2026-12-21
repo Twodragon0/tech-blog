@@ -32,4 +32,4 @@ qrcode[pil]==8.2
 # this list — the local environment has more packages and hides the difference.
 fonttools[woff]>=4.69.1
 python-dotenv>=1.2.4
-ruff>=0.17.7
+ruff>=0.17.8
