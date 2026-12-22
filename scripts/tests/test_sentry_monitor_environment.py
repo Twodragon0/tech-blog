@@ -15,6 +15,11 @@ SHARED_EXPR = (
     "${{ (vars.SENTRY_MONITOR_MODE == '' || vars.SENTRY_MONITOR_MODE == 'shared')"
     " && secrets.SENTRY_AUTH_TOKEN || '' }}"
 )
+DEDICATED_EXPR = "${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && secrets.SENTRY_MONITOR_ENV_TOKEN || '' }}"
+ENVIRONMENT_EXPR = (
+    "${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && github.ref == 'refs/heads/main'"
+    " && 'sentry-monitor' || '' }}"
+)
 
 # workflow file -> jobs that read the dedicated token behind a conditional environment
 CONDITIONAL_JOBS = {
@@ -66,24 +71,22 @@ def test_dedicated_check_environment_is_unconditional() -> None:
     ("name", "job"), [(n, j) for n, js in CONDITIONAL_JOBS.items() for j in js]
 )
 def test_conditional_environment_expression(name: str, job: str) -> None:
-    expr = jobs_of(name)[job]["environment"]
-    assert isinstance(expr, str)
-    assert "vars.SENTRY_MONITOR_MODE == 'dedicated'" in expr
-    assert "github.ref == 'refs/heads/main'" in expr
-    assert "'sentry-monitor'" in expr
-    assert expr.rstrip(" }").endswith("|| ''")
+    assert jobs_of(name)[job]["environment"] == ENVIRONMENT_EXPR
 
 
 @pytest.mark.parametrize(
     ("name", "job"), [(n, j) for n, js in CONDITIONAL_JOBS.items() for j in js]
 )
-def test_shared_mode_expression_unchanged(name: str, job: str) -> None:
-    text = dump(jobs_of(name)[job])
-    assert SHARED_EXPR in text
-    assert (
-        "${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && secrets.SENTRY_MONITOR_ENV_TOKEN || '' }}"
-        in text
-    )
+def test_every_sentry_step_maps_both_tokens(name: str, job: str) -> None:
+    steps = [
+        s.get("env", {})
+        for s in jobs_of(name)[job]["steps"]
+        if "SENTRY_MONITOR_MODE" in s.get("env", {})
+    ]
+    assert steps, f"{name}:{job} has no Sentry step"
+    for env in steps:
+        assert env["SENTRY_AUTH_TOKEN"] == SHARED_EXPR
+        assert env["SENTRY_MONITOR_AUTH_TOKEN"] == DEDICATED_EXPR
 
 
 @pytest.mark.parametrize(("name", "job"), NO_SENTRY_JOBS)
