@@ -58,9 +58,16 @@ jobs:
               raise SystemExit("project: invalid response")
           if project not in (str(info["id"]), info.get("slug")):
               raise SystemExit("project: target mismatch")
+          organization = info.get("organization")
+          if not isinstance(organization, dict):
+              raise SystemExit("project: invalid organization")
+          org_id = str(organization.get("id", ""))
+          if organization.get("slug") != org and not (org.isdigit() and org_id == org):
+              raise SystemExit("project: organization mismatch")
           print("project: HTTP 200")
           query = urllib.parse.urlencode({"project": info["id"], "query": "is:unresolved", "limit": 1})
           issues = fetch("issues", f"organizations/{org}/issues/?{query}")
+          # An empty list also confirms read access when no unresolved issues match.
           if not isinstance(issues, list) or not all(isinstance(i, dict) for i in issues):
               raise SystemExit("issues: invalid response")
           print("issues: HTTP 200")
