@@ -98,6 +98,9 @@ jobs:
       (github.event_name == 'schedule' && github.event.schedule == '0 */6 * * *' && vars.OPS_MULTI_AGENT_SCHEDULE != 'false')
       || (github.event_name == 'workflow_dispatch' && (github.event.inputs.profile == 'full' || github.event.inputs.profile == 'multi-agent'))
     runs-on: ubuntu-latest
+    # Request the sentry-monitor environment only in dedicated mode on main (shared mode is unaffected).
+    # Non-main refs get no environment, so the token is empty and load_config fails explicitly.
+    environment: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && github.ref == 'refs/heads/main' && 'sentry-monitor' || '' }}
     timeout-minutes: 25
     permissions:
       contents: read
@@ -152,7 +155,7 @@ jobs:
           AUTO_RECOVER_GHA: ${{ github.event.inputs.auto_recover_gha || 'true' }}
           SENTRY_MONITOR_MODE: ${{ vars.SENTRY_MONITOR_MODE || 'shared' }}
           SENTRY_AUTH_TOKEN: ${{ (vars.SENTRY_MONITOR_MODE == '' || vars.SENTRY_MONITOR_MODE == 'shared') && secrets.SENTRY_AUTH_TOKEN || '' }}
-          SENTRY_MONITOR_AUTH_TOKEN: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && secrets.SENTRY_MONITOR_AUTH_TOKEN || '' }}
+          SENTRY_MONITOR_AUTH_TOKEN: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && secrets.SENTRY_MONITOR_ENV_TOKEN || '' }}
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
         run: |
@@ -368,6 +371,9 @@ jobs:
       github.event_name == 'repository_dispatch'
       || (github.event_name == 'workflow_dispatch' && github.event.inputs.profile == 'full')
     runs-on: ubuntu-latest
+    # Request the sentry-monitor environment only in dedicated mode on main (shared mode is unaffected).
+    # Non-main refs get no environment, so the token is empty and load_config fails explicitly.
+    environment: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && github.ref == 'refs/heads/main' && 'sentry-monitor' || '' }}
     timeout-minutes: 15
     permissions:
       contents: read
@@ -408,7 +414,7 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           SENTRY_MONITOR_MODE: ${{ vars.SENTRY_MONITOR_MODE || 'shared' }}
           SENTRY_AUTH_TOKEN: ${{ (vars.SENTRY_MONITOR_MODE == '' || vars.SENTRY_MONITOR_MODE == 'shared') && secrets.SENTRY_AUTH_TOKEN || '' }}
-          SENTRY_MONITOR_AUTH_TOKEN: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && secrets.SENTRY_MONITOR_AUTH_TOKEN || '' }}
+          SENTRY_MONITOR_AUTH_TOKEN: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && secrets.SENTRY_MONITOR_ENV_TOKEN || '' }}
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

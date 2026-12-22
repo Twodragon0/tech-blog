@@ -8,12 +8,14 @@ permissions: {}
 jobs:
   check:
     if: github.repository == 'Twodragon0/tech-blog' && github.ref == 'refs/heads/main' && github.ref_protected
+    # The token exists only as a secret of the sentry-monitor environment.
+    environment: sentry-monitor
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       - name: Check dedicated project and issue access
         env:
-          TOKEN: ${{ secrets.SENTRY_MONITOR_AUTH_TOKEN }}
+          TOKEN: ${{ secrets.SENTRY_MONITOR_ENV_TOKEN }}
           ORG: ${{ secrets.SENTRY_ORG }}
           PROJECT: ${{ secrets.SENTRY_PROJECT }}
         shell: bash

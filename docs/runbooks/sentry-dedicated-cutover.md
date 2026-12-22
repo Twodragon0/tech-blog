@@ -9,7 +9,7 @@
 기록했지만 issues API HTTP 403, `issues_ok=false`로 실패했다.
 프로젝트 API 성공은 issues 접근 성공이 아니다.
 
-저장소 메타데이터에는 `SENTRY_MONITOR_AUTH_TOKEN` Secret과 `SENTRY_MONITOR_MODE` 변수가 없다.
+저장소 메타데이터에는 `SENTRY_MONITOR_ENV_TOKEN` Environment Secret과 `SENTRY_MONITOR_MODE` 변수가 없다.
 현재는 기본 shared 모드이며 기존 공유 자격도 issues API 접근에 실패한다.
 이 실행 환경에는 Sentry 전용 도구·브라우저와 로컬 Sentry 환경 자격이 없다.
 토큰 원문을 읽지 않았고, 실제 주체·personal/integration 유형·활성/만료 상태·scope 목록·
@@ -31,7 +31,7 @@
 ## 전환 순서
 
 1. 승인된 담당자가 위 메타데이터와 읽기 권한을 확인하고 전용 자격을 준비한다.
-2. 전용 자격을 Actions Secret `SENTRY_MONITOR_AUTH_TOKEN`에 먼저 등록한다.
+2. 전용 자격을 환경 `sentry-monitor`의 Environment Secret `SENTRY_MONITOR_ENV_TOKEN`에 먼저 등록한다(저장소 수준 Secret 금지).
    토큰을 명령 인수·로그·문서·채팅에 복사하지 않는다.
    기존 `SENTRY_AUTH_TOKEN`과 릴리스·배포 소비 경로는 유지한다.
 3. 동시 모니터링 실행을 식별한 뒤 Actions 변수 `SENTRY_MONITOR_MODE=dedicated`로 전환한다.
