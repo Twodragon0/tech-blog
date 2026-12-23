@@ -1,186 +1,6 @@
 {
-  "updated_at": "2026-12-21T15:21:21.045305+00:00",
+  "updated_at": "2026-12-23T06:12:20.856750+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html",
-      "title": "HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI A",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html",
-      "title": "WhatsApp Rolls Out On-Device Scam Detection With End-to-End Encryption Preserved",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
-      "title": "CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target ",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/",
-      "title": "Australia Post discloses data breach affecting 5 million customers",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/",
-      "title": "Woolworths shuts down website, online shopping after new breach",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
-      "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
-      "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
-      "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/",
-      "title": "Meta Is Contributing Velox to the Linux Foundation",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
-      "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at ",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud/",
-      "title": "How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Goog",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/",
-      "title": "Automating CI/CD and AgentOps for BigQuery data agents",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://www.docker.com/blog/docker-sandboxes-claude-code-in-zed/",
-      "title": "How to use Docker Sandboxes with Zed and Claude Code",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://devblogs.microsoft.com/dotnet/jellyfin-semantic-search-dotnet-ai-stack/",
-      "title": "Add semantic search to Jellyfin with the .NET AI stack",
-      "published_date": "2026-12-08",
-      "expires_at": "2026-12-15T11:01:46.179548+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/security/2026-iso-and-csa-star-certificates-now-available-with-two-additional-services/",
-      "title": "2026 ISO and CSA STAR certificates now available with two additional services",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html",
-      "title": "5 AI Attacks of 2026: What to Test on Your Website Now",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
-      "title": "Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijack",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html",
-      "title": "Google Releases Android 18 Beta 1 With NFC Relay Attack Protections and Rust PNG",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/",
-      "title": "Nestlé investigates cyberattack claimed by two hacking groups",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
-      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
-      "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analyti",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
-      "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity ",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://openai.com/index/millennium-expands-openai-access",
-      "title": "Millennium expands access to OpenAI models and expertise",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/",
-      "title": "Introducing training, model deployment, and observability capabilities for SageM",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/media-entertainment/building-twist-multi-modal-video-understanding-at-scale/",
-      "title": "Building Twist, a multimodal content understanding platform",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/",
-      "title": "Building a bug-fixing agent that proves its patches and gets better as it learns",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3/",
-      "title": "Developer's guide to Nano Banana 3",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3/",
-      "title": "Introducing Nano Banana 3: Precision and control over every image, at enterprise",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/databases/how-airwallex-ships-real-time-ai-with-zipline-and-bigtable/",
-      "title": "How Airwallex ships real-time AI with Zipline and Bigtable",
-      "published_date": "2026-12-09",
-      "expires_at": "2026-12-15T18:26:55.674753+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
       "title": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campai",
@@ -1158,6 +978,96 @@
       "title": "Strive (ASST) Buys 40 Bitcoin for $1.8 Million, Lifting Holdings to 44,350 BTC",
       "published_date": "2026-12-22",
       "expires_at": "2026-12-28T15:21:21.045083+00:00"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+      "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Gr",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+      "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Ha",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MF",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/security/inside-the-new-architecture-behind-aws-continuum-for-penetration-testing/",
+      "title": "Inside the new architecture behind AWS Continuum for Penetration Testing",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "title": "Bringing real-time security oversight to AI agents",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/news/anthropics-claude-publishes-notes",
+      "title": "Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptogr",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/markets/bitcoin-price-soars-past-48000",
+      "title": "Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/ko/blogs/tech/awsops-chapter3/",
+      "title": "한화비전은 AWSops로 다계정 AWS 환경의 비용 개선점을 찾기 – 3부",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/",
+      "title": "Secret scanning adds a detector for Confluent",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/",
+      "title": "Public monitoring adds alerts for generic patterns",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://www.docker.com/blog/my-2026-in-agents/",
+      "title": "My 2026 in Agents",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "published_date": "2026-12-23",
+      "expires_at": "2026-12-30T06:12:20.856686+00:00"
     }
   ]
 }
