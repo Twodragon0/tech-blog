@@ -18,6 +18,9 @@ env:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    # dedicated 모드 + main 에서만 sentry-monitor 환경을 요청한다(shared 모드는 영향 없음).
+    # 비-main ref 는 환경을 요청하지 않아 토큰이 비게 되고 load_config 가 명시적으로 실패한다.
+    environment: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && github.ref == 'refs/heads/main' && 'sentry-monitor' || '' }}
     timeout-minutes: 15
     env:
       HAS_VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN != '' }}
@@ -53,7 +56,7 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           SENTRY_MONITOR_MODE: ${{ vars.SENTRY_MONITOR_MODE || 'shared' }}
           SENTRY_AUTH_TOKEN: ${{ (vars.SENTRY_MONITOR_MODE == '' || vars.SENTRY_MONITOR_MODE == 'shared') && secrets.SENTRY_AUTH_TOKEN || '' }}
-          SENTRY_MONITOR_AUTH_TOKEN: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && secrets.SENTRY_MONITOR_AUTH_TOKEN || '' }}
+          SENTRY_MONITOR_AUTH_TOKEN: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && secrets.SENTRY_MONITOR_ENV_TOKEN || '' }}
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
 

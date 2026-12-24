@@ -79,7 +79,7 @@ def test_guard_fails_visibly_outside_main(repo: str, ref: str, code: int) -> Non
     guard, check = job["steps"]
     assert guard["name"] == "Require main in this repository"
     assert "secrets." not in json.dumps(guard)
-    assert "SENTRY_MONITOR_AUTH_TOKEN" in check["env"]["TOKEN"]
+    assert "SENTRY_MONITOR_ENV_TOKEN" in check["env"]["TOKEN"]
     assert guard["env"] == {
         "REPO": "${{ github.repository }}",
         "REF": "${{ github.ref }}",
