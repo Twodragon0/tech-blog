@@ -51,7 +51,8 @@
      저장소·조직 수준 값이 있으면 환경 제한 없이 노출될 수 있으므로 등록을 멈추고 정리 승인을 받는다.
    - 기존 저장소 수준 `SENTRY_MONITOR_AUTH_TOKEN`은 워크플로가 더 이상 읽지 않는다.
      복구 경로를 확인하고 별도 승인을 받기 전에는 삭제하지 않는다.
-7. 보호 main에서 Actions → **Sentry dedicated credential check** → Run workflow를 실행한다.
+7. main에서 Actions → **Sentry dedicated credential check** → Run workflow를 실행한다.
+   main 밖에서 실행하면 첫 단계가 `::error::`로 실패한다. 보호 브랜치 여부와 무관하게 동작하므로, 다른 브랜치의 시크릿 접근은 3단계 배포 브랜치 제한이 막는다.
    project와 issues가 모두 HTTP 200이고 조직·프로젝트가 일치해야 한다.
    실행 기록의 job이 `sentry-monitor` 환경을 사용했는지, 승인 대기 없이 시작됐는지 함께 확인한다.
    실패하면 이 단계에서 멈추고 아래 전환 순서로 넘어가지 않는다.
