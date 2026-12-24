@@ -7,10 +7,20 @@ permissions: {}
 
 jobs:
   check:
-    if: github.repository == 'Twodragon0/tech-blog' && github.ref == 'refs/heads/main' && github.ref_protected
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
+      # Fail visibly instead of skipping: a skipped job reports success without checking anything.
+      - name: Require main in this repository
+        env:
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          if [ "$REPO" != "Twodragon0/tech-blog" ] || [ "$REF" != "refs/heads/main" ]; then
+            echo "::error::Run this check from main in Twodragon0/tech-blog."
+            exit 1
+          fi
       - name: Check dedicated project and issue access
         env:
           TOKEN: ${{ secrets.SENTRY_MONITOR_AUTH_TOKEN }}
