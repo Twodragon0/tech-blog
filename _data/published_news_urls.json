@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-23T06:12:20.856750+00:00",
+  "updated_at": "2026-12-24T06:19:07.982895+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
-      "title": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campai",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
-      "title": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu a",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html",
-      "title": "New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwel",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html",
-      "title": "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Ro",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html",
-      "title": "The Top 5 Predictions for AI Penetration Testing in 2027",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/",
-      "title": "Battery Life Engineering for AI Glasses",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
-      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent v",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
-      "title": "We’re co-designing an AI research assistant for policymakers.",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
-      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/claudes-frontier-ai-models-now-restricted-from-code-breaking-research?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Anthropic restricts frontier AI models from code-breaking research",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/databases/understanding-your-bigtable-traffic-with-bigtable-access-patterns/",
-      "title": "Deep dive Into Bigtable traffic: Troubleshoot latency and optimize queries",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/using-okf-with-apache-ossie-to-model-business-metrics/",
-      "title": "Accurate, trustworthy agents via OKF concepts and Apache Ossie models",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/continuous-change-data-synchronization-for-delta-lake/",
-      "title": "Synchronizing Data between Delta Lake and Borderless Lakehouse using Cloud Dataf",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/public-sector/one-year-of-gemini-on-genaimil/",
-      "title": "One year of Gemini on GenAI.mil",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month/",
-      "title": "The latest governance, cost efficiency, and platform updates in Gemini",
-      "published_date": "2026-12-10",
-      "expires_at": "2026-12-16T20:59:49.087419+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
       "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Expl",
@@ -1068,6 +978,96 @@
       "title": "What if your data analytics agent can learn in between requests?",
       "published_date": "2026-12-23",
       "expires_at": "2026-12-30T06:12:20.856686+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+      "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write F",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scan",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+      "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Pas",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Pas",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/news/independent-evaluator-says-anthropics",
+      "title": "Independent Evaluator Says Anthropic’s AI Agents Lied and Cheated More Than the ",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+      "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/",
+      "title": "How Hewlett Packard Enterprise (HPE) built multicloud financial management with ",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
+      "title": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
+      "title": "Centralize your dashboards in AWS Quick with agentic BI migration",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/",
+      "title": "Secret scanning adds CrowdStrike and GoDaddy detectors",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://www.cncf.io/blog/2026/12/23/fighting-maintainer-fatigue-in-kyverno-automation-first-ai-second-and-an-openshell-sandbox-around-it-all/",
+      "title": "Fighting maintainer fatigue in Kyverno: Automation first, AI second, and an Open",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/",
+      "title": "Remediating CVEs across the stack",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/",
+      "title": "Kubernetes v1.38: Per-Pod PID Limits in Alpha",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/videos/allen-helm-bitcoin-treasury-company-2027-outlook-mstr-asst-mtplf",
+      "title": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF",
+      "published_date": "2026-12-24",
+      "expires_at": "2026-12-31T06:19:07.982792+00:00"
     }
   ]
 }
