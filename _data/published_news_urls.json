@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-24T06:19:07.982895+00:00",
+  "updated_at": "2026-12-25T06:18:41.611430+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
-      "title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Expl",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
-      "title": "Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewall",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html",
-      "title": "ThreatsDay: NVIDIA Zero-Click RCE, Linux Backdoor Returns, Antivirus-Killing Dri",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
-      "title": "Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution F",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html",
-      "title": "Two New Linux TCP/IP Bugs Give a Low-Privilege Account Root Without a User Names",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
-      "title": "Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
-      "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI ",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
-      "title": "New updates to SynthID Detector",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
-      "title": "Playground is expanding to more countries and languages around the world.",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
-      "title": "Search Live adds new visual responses for your voice conversations.",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-cortex-framework-ground-gemini-agents-faster/",
-      "title": "What's new with Cortex Framework: Build Gemini agents faster with ERP, CRM and e",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/dataflow-in-2026-new-ai-streaming-compute-and-lakehouse-tools/",
-      "title": "Dataflow in 2026: Scaling AI inference, resilient streaming, and open lakehouse ",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin/",
-      "title": "Build and query Looker from Antigravity",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/public-sector/securing-the-agentic-era-against-complex-threats/",
-      "title": "Securing the agentic era against complex threats",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-google-data-cloud/",
-      "title": "What’s new with Google Data Cloud",
-      "published_date": "2026-12-11",
-      "expires_at": "2026-12-17T22:44:10.111960+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
       "title": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,20",
@@ -1068,6 +978,96 @@
       "title": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF",
       "published_date": "2026-12-24",
       "expires_at": "2026-12-31T06:19:07.982792+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Fa",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Soc",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
+      "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet a",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "title": "Singapore healthcare data breach impacts 1.1 million people",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+      "title": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Inf",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "title": "Automations cron trigger and more in Copilot for JetBrains",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/",
+      "title": "How to build your own DBaaS",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/videos/how-to-talk-bitcoin-to-your-relatives-over-the-holidays",
+      "title": "How to Talk Bitcoin to Your Relatives Over the Holidays",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/videos/shawn-owen-next-fed-print-inevitable-bitcoin-investing-outlook-2027",
+      "title": "Shawn Owen: Next Fed Print “Inevitable” — Bitcoin Investing Outlook 2027",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "6 of the biggest crypto security questions this year",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/magazine/ai-advances-banks-quantum-security-plans-2027-fast-track-danny-ryan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/russia-sberbank-bitcoin-trading-live?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Russia’s largest bank Sberbank rolls out crypto trading",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://d2.naver.com/news/8635019",
+      "title": "AI 에이전트와 함께 한 2026년, D2 연말결산",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://medium.com/daangn/how-we-monitor-and-optimize-50-000-spark-applications-a-day-8d8cce79f2e7?source=rss----4505f82a2dbd---4",
+      "title": "How We Monitor and Optimize 50,000 Spark Applications a Day",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://medium.com/daangn/%ED%95%98%EB%A3%A8-5%EB%A7%8C-%EA%B0%9C%EC%9D%98-spark-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%84-%EA%B4%80%EC%B8%A1%ED%95%98%EA%B3%A0-%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EA%B8%B0-16ecf72037a4?source=rss----4505f82a2dbd---4",
+      "title": "하루 5만 개의 Spark 애플리케이션을 관측하고 최적화하기",
+      "published_date": "2026-12-25",
+      "expires_at": "2027-01-01T06:18:41.611356+00:00"
     }
   ]
 }
