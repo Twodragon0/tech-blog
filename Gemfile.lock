@@ -136,6 +136,7 @@ DEPENDENCIES
   jekyll (~> 4.4.1)
   jekyll-feed (~> 0.18)
   jekyll-redirect-from (~> 0.17)
+  jekyll-sass-converter (~> 3.1)
   jekyll-seo-tag (~> 2.9)
   jekyll-sitemap (~> 1.4)
   logger

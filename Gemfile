@@ -26,5 +26,8 @@ gem "logger"
 # Security: CVE fix for protobuf DoS (Dependabot alert #8)
 gem "google-protobuf", ">= 3.25.5"
 
+# Keep Dart Sass for @use in post-page.scss. Converter 2.x uses LibSass.
+gem "jekyll-sass-converter", "~> 3.1"
+
 # Fix: sass-embedded 1.58.3 breaks on Ruby 3.3+ (FileUtils::URI error)
 gem "sass-embedded", "~> 1.109"
