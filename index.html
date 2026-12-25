@@ -195,7 +195,7 @@ title: Home
                 <source srcset="{{ card_webp }}" type="image/webp" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px">
                   {% endif %}
                 {% endif %}
-                <img src="{{ card_img }}" alt="{{ post.title | escape }}" loading="lazy" decoding="async" width="400" height="225" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" data-fallback="{{ '/assets/images/og-default.png' | relative_url }}">
+                <img src="{{ card_img }}" alt="{{ post.title | escape }}" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" width="400" height="225" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" data-fallback="{{ '/assets/images/og-default.png' | relative_url }}">
               </picture>
             </div>
             {% endif %}
