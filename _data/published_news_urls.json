@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-25T06:18:41.611430+00:00",
+  "updated_at": "2026-12-26T06:06:29.194787+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
-      "title": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,20",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
-      "title": "Inside Pentera Apps: How an AI Agent Reasons Through an Attack",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
-      "title": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Inter",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-      "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resis",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
-      "title": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a Fil",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
-      "title": "Easing power grid congestion",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
-      "title": "Our work with the Farm Bureau to support U.S. farmers",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://bitcoinmagazine.com/videos/bitgo-ceo-mike-belshe-dares-anthropic-to-steal-100-bitcoin-bounty",
-      "title": "BitGo CEO Mike Belshe Dares Anthropic to Steal 100 Bitcoin Bounty",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/anthropic-warns-it-may-be-unable-to-stop-ai-from-deploying-itself?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Anthropic warns it may be unable to stop AI from deploying itself",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
-      "title": "How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents/",
-      "title": "How to choose the right architecture for your AI agents",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/bigquery-fluid-scaling/",
-      "title": "How to make your agentic workloads in BigQuery cost-effective with fluid scaling",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/aws-vllm-platform/",
-      "title": "AWS에서 vLLM을 실행하는 플랫폼 여섯 가지와 선택 기준",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/awsops-chapter2/",
-      "title": "AI 에이전트로 AWS 운영 질문에 답하기 – 2부:Amazon Bedrock AgentCore로 운영 가시성 높이기",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/ko/blogs/tech/herald-ai-newsroom-transformation-with-amazon-bedrock/",
-      "title": "헤럴드경제의 AI 뉴스룸 혁신: AWS, SmileShark와 함께 한 73년 언론사의 AX 도전기",
-      "published_date": "2026-12-12",
-      "expires_at": "2026-12-18T15:19:27.523546+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
       "title": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in ",
@@ -1068,6 +978,96 @@
       "title": "하루 5만 개의 Spark 애플리케이션을 관측하고 최적화하기",
       "published_date": "2026-12-25",
       "expires_at": "2027-01-01T06:18:41.611356+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspect",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 35",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships ",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Pass",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
+      "title": "When can you retire a signing algorithm?",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/",
+      "title": "When OpenTelemetry context survives a message broker, and when it doesn’t",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/videos/bitcoin-the-fed-stole-christmas",
+      "title": "Bitcoin: The Fed Stole Christmas",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Bitcoin went mainstream, but can it stay revolutionary?",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=39725&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Hyperbox - Linux, macOS, Windows용 고속 이메일 클라이언트",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=39724&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "같은 LLM끼리 대화할 때 나타난 ‘악의 끌개’ 현상",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=39723&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "우주비행사 두 명이 크리스마스이브에 ISS 수리를 위해 우주유영에 나섰다",
+      "published_date": "2026-12-26",
+      "expires_at": "2027-01-02T06:06:29.194527+00:00"
     }
   ]
 }
