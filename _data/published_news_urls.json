@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-26T06:06:29.194787+00:00",
+  "updated_at": "2026-12-27T05:55:50.902061+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
-      "title": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in ",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
-      "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Of",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
-      "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
-      "title": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Mem",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
-      "title": "EVE Online data breach exposes players' real-world identities",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
-      "title": "Decision models in GitHub Copilot",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
-      "title": "GPT-6.3 Astra in GitHub Copilot",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
-      "title": "Improvements to GitHub Copilot usage reporting",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://bitcoinmagazine.com/videos/shinobi-bitcoins-post-quantum-tripwire-design-coercive-users-must-be-free-to-choose",
-      "title": "Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free ",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "ECB considering adaptable digital euro protected by ‘cryptoagility,’ report says",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://www.coindesk.com/business/2026/12/12/a-bitcoin-miner-scoops-up-usd1-1-million-in-misplaced-btc-after-apparent-transfer-error",
-      "title": "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer ",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38869&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "수백 편의 논문이 난수로 생성한 숫자를 데이터로 보고함",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38868&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "전류가 흐르는 전력선에 착륙해 자기장으로 충전하는 드론",
-      "published_date": "2026-12-13",
-      "expires_at": "2026-12-19T22:12:03.972151+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
       "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Tar",
@@ -1068,6 +978,96 @@
       "title": "우주비행사 두 명이 크리스마스이브에 ISS 수리를 위해 우주유영에 나섰다",
       "published_date": "2026-12-26",
       "expires_at": "2027-01-02T06:06:29.194527+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVV",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+      "title": "Secret scanning adds Anthropic and Baseten detectors",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "US crypto regulation: The year in review and what’s at stake in 2027",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
+      "title": "AI models built to catch bitcoin criminals look far better on paper than they ar",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
+      "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=39775&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Show GN: 여긴안전 - 재난문자 끄고, 당일 내역만 확인하는 아이폰 앱",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=39774&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "UK Pirate Radio - 영국 해적 라디오 방송국 1,400곳의 기록",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=39773&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Show GN: KYRA AI Guardrail – AI 프롬프트의 개인정보·API 키 유출을 방지하는 오픈소스 Chrome 확장 프로그램",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=39772&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Project Skymetal: Bazel의 Java 코드를 Rust로 단계적으로 옮긴다",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=39769&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Show GN: ViewShelf – 꿀뷰·반디뷰 대안, 설치 없이 exe 하나로 쓰는 이미지 컬렉션 및 문서 뷰어 (오픈소스, Rus...",
+      "published_date": "2026-12-27",
+      "expires_at": "2027-01-03T05:55:50.901825+00:00"
     }
   ]
 }
