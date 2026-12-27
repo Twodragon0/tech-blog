@@ -20,6 +20,24 @@ ENVIRONMENT_EXPR = (
     "${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && github.ref == 'refs/heads/main'"
     " && 'sentry-monitor' || '' }}"
 )
+# on_demand can switch Sentry off; then it must neither request the environment nor receive a token.
+SENTRY_ENABLED = (
+    'contains(fromJSON(\'["1","true","yes","on"]\'), format(\'{0}\','
+    " github.event.inputs.run_sentry_checks || github.event.client_payload.run_sentry_checks || 'true'))"
+)
+GATED = {("ops-orchestrator.yml", "on_demand")}
+GATED_ENVIRONMENT_EXPR = (
+    "${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && github.ref == 'refs/heads/main'"
+    f" && {SENTRY_ENABLED} && 'sentry-monitor' || '' }}}}"
+)
+GATED_SHARED_EXPR = (
+    f"${{{{ {SENTRY_ENABLED} && (vars.SENTRY_MONITOR_MODE == '' || vars.SENTRY_MONITOR_MODE == 'shared')"
+    " && secrets.SENTRY_AUTH_TOKEN || '' }}"
+)
+GATED_DEDICATED_EXPR = (
+    f"${{{{ {SENTRY_ENABLED} && vars.SENTRY_MONITOR_MODE == 'dedicated'"
+    " && secrets.SENTRY_MONITOR_ENV_TOKEN || '' }}"
+)
 
 # workflow file -> jobs that read the dedicated token behind a conditional environment
 CONDITIONAL_JOBS = {
@@ -71,7 +89,8 @@ def test_dedicated_check_environment_is_unconditional() -> None:
     ("name", "job"), [(n, j) for n, js in CONDITIONAL_JOBS.items() for j in js]
 )
 def test_conditional_environment_expression(name: str, job: str) -> None:
-    assert jobs_of(name)[job]["environment"] == ENVIRONMENT_EXPR
+    expected = GATED_ENVIRONMENT_EXPR if (name, job) in GATED else ENVIRONMENT_EXPR
+    assert jobs_of(name)[job]["environment"] == expected
 
 
 @pytest.mark.parametrize(
@@ -84,9 +103,26 @@ def test_every_sentry_step_maps_both_tokens(name: str, job: str) -> None:
         if "SENTRY_MONITOR_MODE" in s.get("env", {})
     ]
     assert steps, f"{name}:{job} has no Sentry step"
+    gated = (name, job) in GATED
     for env in steps:
-        assert env["SENTRY_AUTH_TOKEN"] == SHARED_EXPR
-        assert env["SENTRY_MONITOR_AUTH_TOKEN"] == DEDICATED_EXPR
+        assert env["SENTRY_AUTH_TOKEN"] == (GATED_SHARED_EXPR if gated else SHARED_EXPR)
+        assert env["SENTRY_MONITOR_AUTH_TOKEN"] == (
+            GATED_DEDICATED_EXPR if gated else DEDICATED_EXPR
+        )
+
+
+def test_on_demand_sentry_gate_matches_its_toggle() -> None:
+    job = jobs_of("ops-orchestrator.yml")["on_demand"]
+    toggle = job["env"]["RUN_SENTRY_CHECKS"]
+    assert toggle == (
+        "${{ github.event.inputs.run_sentry_checks"
+        " || github.event.client_payload.run_sentry_checks || 'true' }}"
+    )
+    # The gate reads the same inputs as RUN_SENTRY_CHECKS and the truthy set of env_enabled.
+    assert (
+        "run_sentry_checks || github.event.client_payload.run_sentry_checks || 'true'"
+        in SENTRY_ENABLED
+    )
 
 
 @pytest.mark.parametrize(("name", "job"), NO_SENTRY_JOBS)
