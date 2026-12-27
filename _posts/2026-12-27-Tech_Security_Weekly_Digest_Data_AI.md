@@ -6,12 +6,12 @@ last_modified_at: 2026-12-27T14:55:24+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Data, AI]
 excerpt: "2026년 12월 27일 수집한 15건의 보안 이슈 중 ‘Nexi 유출로 일부 CVV 포함 약 42,000건 거래의 카드’ 소식 · ‘WebRTC 스키머, Supré 고객 32,000명 이상의 신용카드’ 소식을 중심으로 영향 범위와 패치 우선순위를 분석합니다. 실무 체크리스트에 패치 적용 항목을 함께 정리했습니다."
-description: "2026년 12월 27일 보안 뉴스 요약. The Hacker News, BleepingComputer 등 15건을 분석하고 Nexi 유출로 일부 CVV 포함 약 42, WebRTC 스키머, Supré 고객 32 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
+description: "2026년 12월 27일 보안 뉴스 요약. The Hacker News, BleepingComputer 등 15건을 분석하고 Nexi 거래 약 42,000건의 카드 정보 노출, Supré 고객 32,000명 이상 WebRTC 스키머 피해 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Data, AI]
 author: Twodragon
 comments: true
 image: /assets/images/2026-12-27-Tech_Security_Weekly_Digest_Data_AI.svg
-image_alt: "보안 다이제스트 표지 (2026년 12월 27일): Nexi 유출로 일부 CVV 포함 약 42와 WebRTC 스키머 관련 주요 소식 요약 이미지"
+image_alt: "보안 다이제스트 표지 (2026년 12월 27일): Nexi 거래 약 42,000건 카드 정보 노출과 WebRTC 스키머 관련 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 12월 27일 주간 보안 다이제스트: 패치·AI 에이전트·보안 위협 (15건)"
