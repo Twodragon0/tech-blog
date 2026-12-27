@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -147,16 +148,16 @@ def test_jobs_without_sentry_have_no_environment(name: str, job: str) -> None:
     assert "environment" not in jobs_of(name)[job]
 
 
-@pytest.mark.parametrize(
-    "name",
-    [
-        "run_lint_checks",
-        "run_vercel_checks",
-        "run_github_actions_checks",
-        "run_sentry_checks",
-        "auto_recover_gha",
-    ],
+ON_DEMAND_TOGGLES = (
+    "run_lint_checks",
+    "run_vercel_checks",
+    "run_github_actions_checks",
+    "run_sentry_checks",
+    "auto_recover_gha",
 )
+
+
+@pytest.mark.parametrize("name", ON_DEMAND_TOGGLES)
 def test_on_demand_toggles_keep_explicit_false(name: str) -> None:
     # Every on_demand toggle formats both sources before ||, like TOGGLE above,
     # so a repository_dispatch payload of false or 0 is not replaced by 'true'.
@@ -166,3 +167,61 @@ def test_on_demand_toggles_keep_explicit_false(name: str) -> None:
         f"${{{{ format('{{0}}', github.event.inputs.{name})"
         f" || format('{{0}}', github.event.client_payload.{name}) || 'true' }}}}"
     )
+
+
+# Minimal evaluator for the toggle shape above, following the GitHub Actions
+# rules: format('{0}', x) renders null as '', booleans as 'true'/'false' and
+# numbers as digits; `a || b` returns the first truthy operand ('' / false / 0 /
+# null are falsy). Any other operand shape raises, so a reworded workflow line
+# fails here instead of being evaluated wrongly.
+_OPERAND = re.compile(r"format\('\{0\}', github\.event\.(\w+)\.(\w+)\)|'([^']*)'")
+
+
+def _format(value: object) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value)
+
+
+def _evaluate(expression: str, event: dict) -> object:
+    body = expression.removeprefix("${{").removesuffix("}}").strip()
+    for operand in (part.strip() for part in body.split("||")):
+        match = _OPERAND.fullmatch(operand)
+        if match is None:
+            raise ValueError(f"unsupported operand: {operand}")
+        section, key, literal = match.groups()
+        value = (
+            literal if literal is not None else _format(event.get(section, {}).get(key))
+        )
+        if value:
+            return value
+    return value
+
+
+@pytest.mark.parametrize("name", ON_DEMAND_TOGGLES)
+@pytest.mark.parametrize(
+    ("manual", "payload", "expected"),
+    [
+        (None, False, "false"),
+        (None, 0, "0"),
+        (None, "false", "false"),
+        (None, None, "true"),
+        (None, True, "true"),
+        ("false", True, "false"),
+        ("true", False, "true"),
+    ],
+)
+def test_on_demand_toggle_behaviour(
+    name: str, manual: object, payload: object, expected: str
+) -> None:
+    env = jobs_of("ops-orchestrator.yml")["on_demand"]["env"]
+    key = "AUTO_RECOVER_GHA" if name == "auto_recover_gha" else name.upper()
+    event = {"inputs": {name: manual}, "client_payload": {name: payload}}
+    assert _evaluate(env[key], event) == expected
+
+
+def test_evaluator_rejects_unformatted_operand() -> None:
+    with pytest.raises(ValueError):
+        _evaluate("${{ github.event.client_payload.run_lint_checks || 'true' }}", {})
