@@ -145,3 +145,24 @@ def test_sentry_toggle_fallback(manual, payload, enabled):
 @pytest.mark.parametrize(("name", "job"), NO_SENTRY_JOBS)
 def test_jobs_without_sentry_have_no_environment(name: str, job: str) -> None:
     assert "environment" not in jobs_of(name)[job]
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "run_lint_checks",
+        "run_vercel_checks",
+        "run_github_actions_checks",
+        "run_sentry_checks",
+        "auto_recover_gha",
+    ],
+)
+def test_on_demand_toggles_keep_explicit_false(name: str) -> None:
+    # Every on_demand toggle formats both sources before ||, like TOGGLE above,
+    # so a repository_dispatch payload of false or 0 is not replaced by 'true'.
+    env = jobs_of("ops-orchestrator.yml")["on_demand"]["env"]
+    key = "AUTO_RECOVER_GHA" if name == "auto_recover_gha" else name.upper()
+    assert env[key] == (
+        f"${{{{ format('{{0}}', github.event.inputs.{name})"
+        f" || format('{{0}}', github.event.client_payload.{name}) || 'true' }}}}"
+    )
