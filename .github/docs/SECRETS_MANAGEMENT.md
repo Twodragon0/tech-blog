@@ -16,7 +16,9 @@
     ```
   - 확인 방법: GitHub Repository → Settings → Secrets and variables → Actions → SENTRY_AUTH_TOKEN
 
-- `SENTRY_MONITOR_AUTH_TOKEN`: Sentry 읽기 전용 모니터링 자격
+- `SENTRY_MONITOR_ENV_TOKEN`: Sentry 읽기 전용 모니터링 자격 (구 `SENTRY_MONITOR_AUTH_TOKEN`)
+  - GitHub 환경 `sentry-monitor`의 Environment Secret으로만 등록합니다. 저장소 수준 Secret으로 두지 않습니다.
+  - dedicated 모드의 main 실행만 해당 환경을 요청하며, 그 외 ref에서는 토큰이 비어 명시적으로 실패합니다.
   - 저장소 Actions 변수 `SENTRY_MONITOR_MODE`가 `dedicated`일 때만 사용합니다.
   - 승인된 Sentry 주체에 대상 프로젝트 접근과 `project:read`·`event:read` 권한을 부여합니다.
   - Healthcheck, Ops Orchestrator, Production Monitoring의 조회 단계에 연결합니다.
