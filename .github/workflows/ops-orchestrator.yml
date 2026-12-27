@@ -371,9 +371,10 @@ jobs:
       github.event_name == 'repository_dispatch'
       || (github.event_name == 'workflow_dispatch' && github.event.inputs.profile == 'full')
     runs-on: ubuntu-latest
+    # Format each input before || so JSON false and 0 survive fallback as strings.
     # Request the sentry-monitor environment only in dedicated mode on main, and only when Sentry checks run
     # (same truthy values as env_enabled). Non-main refs get no environment, so load_config fails explicitly.
-    environment: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && github.ref == 'refs/heads/main' && contains(fromJSON('["1","true","yes","on"]'), format('{0}', github.event.inputs.run_sentry_checks || github.event.client_payload.run_sentry_checks || 'true')) && 'sentry-monitor' || '' }}
+    environment: ${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && github.ref == 'refs/heads/main' && contains(fromJSON('["1","true","yes","on"]'), format('{0}', github.event.inputs.run_sentry_checks) || format('{0}', github.event.client_payload.run_sentry_checks) || 'true') && 'sentry-monitor' || '' }}
     timeout-minutes: 15
     permissions:
       contents: read
@@ -385,7 +386,7 @@ jobs:
       RUN_LINT_CHECKS: ${{ github.event.inputs.run_lint_checks || github.event.client_payload.run_lint_checks || 'true' }}
       RUN_VERCEL_CHECKS: ${{ github.event.inputs.run_vercel_checks || github.event.client_payload.run_vercel_checks || 'true' }}
       RUN_GITHUB_ACTIONS_CHECKS: ${{ github.event.inputs.run_github_actions_checks || github.event.client_payload.run_github_actions_checks || 'true' }}
-      RUN_SENTRY_CHECKS: ${{ github.event.inputs.run_sentry_checks || github.event.client_payload.run_sentry_checks || 'true' }}
+      RUN_SENTRY_CHECKS: ${{ format('{0}', github.event.inputs.run_sentry_checks) || format('{0}', github.event.client_payload.run_sentry_checks) || 'true' }}
       AUTO_RECOVER_GHA: ${{ github.event.inputs.auto_recover_gha || github.event.client_payload.auto_recover_gha || 'true' }}
       # if: 조건용 boolean (시크릿 값이 아님 — 존재 여부만 노출).
 
@@ -413,8 +414,8 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           SENTRY_MONITOR_MODE: ${{ vars.SENTRY_MONITOR_MODE || 'shared' }}
-          SENTRY_AUTH_TOKEN: ${{ contains(fromJSON('["1","true","yes","on"]'), format('{0}', github.event.inputs.run_sentry_checks || github.event.client_payload.run_sentry_checks || 'true')) && (vars.SENTRY_MONITOR_MODE == '' || vars.SENTRY_MONITOR_MODE == 'shared') && secrets.SENTRY_AUTH_TOKEN || '' }}
-          SENTRY_MONITOR_AUTH_TOKEN: ${{ contains(fromJSON('["1","true","yes","on"]'), format('{0}', github.event.inputs.run_sentry_checks || github.event.client_payload.run_sentry_checks || 'true')) && vars.SENTRY_MONITOR_MODE == 'dedicated' && secrets.SENTRY_MONITOR_ENV_TOKEN || '' }}
+          SENTRY_AUTH_TOKEN: ${{ contains(fromJSON('["1","true","yes","on"]'), format('{0}', github.event.inputs.run_sentry_checks) || format('{0}', github.event.client_payload.run_sentry_checks) || 'true') && (vars.SENTRY_MONITOR_MODE == '' || vars.SENTRY_MONITOR_MODE == 'shared') && secrets.SENTRY_AUTH_TOKEN || '' }}
+          SENTRY_MONITOR_AUTH_TOKEN: ${{ contains(fromJSON('["1","true","yes","on"]'), format('{0}', github.event.inputs.run_sentry_checks) || format('{0}', github.event.client_payload.run_sentry_checks) || 'true') && vars.SENTRY_MONITOR_MODE == 'dedicated' && secrets.SENTRY_MONITOR_ENV_TOKEN || '' }}
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

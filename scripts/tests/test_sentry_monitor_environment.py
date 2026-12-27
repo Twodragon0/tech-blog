@@ -21,10 +21,11 @@ ENVIRONMENT_EXPR = (
     " && 'sentry-monitor' || '' }}"
 )
 # on_demand can switch Sentry off; then it must neither request the environment nor receive a token.
-SENTRY_ENABLED = (
-    'contains(fromJSON(\'["1","true","yes","on"]\'), format(\'{0}\','
-    " github.event.inputs.run_sentry_checks || github.event.client_payload.run_sentry_checks || 'true'))"
+TOGGLE = (
+    "format('{0}', github.event.inputs.run_sentry_checks)"
+    " || format('{0}', github.event.client_payload.run_sentry_checks) || 'true'"
 )
+SENTRY_ENABLED = """contains(fromJSON('["1","true","yes","on"]'), """ + TOGGLE + ")"
 GATED = {("ops-orchestrator.yml", "on_demand")}
 GATED_ENVIRONMENT_EXPR = (
     "${{ vars.SENTRY_MONITOR_MODE == 'dedicated' && github.ref == 'refs/heads/main'"
@@ -114,15 +115,31 @@ def test_every_sentry_step_maps_both_tokens(name: str, job: str) -> None:
 def test_on_demand_sentry_gate_matches_its_toggle() -> None:
     job = jobs_of("ops-orchestrator.yml")["on_demand"]
     toggle = job["env"]["RUN_SENTRY_CHECKS"]
-    assert toggle == (
-        "${{ github.event.inputs.run_sentry_checks"
-        " || github.event.client_payload.run_sentry_checks || 'true' }}"
-    )
-    # The gate reads the same inputs as RUN_SENTRY_CHECKS and the truthy set of env_enabled.
-    assert (
-        "run_sentry_checks || github.event.client_payload.run_sentry_checks || 'true'"
-        in SENTRY_ENABLED
-    )
+    assert toggle == "${{ " + TOGGLE + " }}"
+
+
+@pytest.mark.parametrize(
+    ("manual", "payload", "enabled"),
+    [
+        (None, False, False),
+        (None, 0, False),
+        (None, "false", False),
+        ("false", True, False),
+        (None, True, True),
+        (None, "yes", True),
+        (None, None, True),
+    ],
+)
+def test_sentry_toggle_fallback(manual, payload, enabled):
+    # Model the exact Actions format calls in TOGGLE. Formatting before ||
+    # preserves JSON false and zero as nonempty strings.
+    toggle = jobs_of("ops-orchestrator.yml")["on_demand"]["env"]["RUN_SENTRY_CHECKS"]
+    assert toggle == "${{ " + TOGGLE + " }}"
+    values = [
+        "" if value is None else str(value).lower() for value in (manual, payload)
+    ]
+    selected = values[0] or values[1] or "true"
+    assert (selected in ("1", "true", "yes", "on")) is enabled
 
 
 @pytest.mark.parametrize(("name", "job"), NO_SENTRY_JOBS)
