@@ -1,90 +1,6 @@
 {
-  "updated_at": "2026-12-27T05:55:50.902061+00:00",
+  "updated_at": "2026-12-28T06:50:57.252194+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
-      "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Tar",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
-      "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
-      "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/sports-betting-reportedly-linked-to-increases-in-us-bankruptcy-suicide?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Sports betting reportedly linked to increases in US bankruptcy, suicide",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/australian-pm-to-discuss-wave-of-cyberattacks-with-ai-chiefs-at-g-20?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Australian PM to discuss wave of cyberattacks with AI chiefs at G-20",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title": "Here’s what happened in crypto today",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://www.coindesk.com/policy/2026/12/13/kalshi-asks-scotus-not-to-step-in-yet-state-of-crypto",
-      "title": "Kalshi asks SCOTUS not to step in yet: State of Crypto",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://www.coindesk.com/business/2026/12/13/blockchain-based-bank-n3xt-bets-on-full-reserve-banking-as-ai-threatens-to-speed-up-bank-runs",
-      "title": "Blockchain-based bank N3XT bets on full-reserve banking as AI threatens to speed",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38929&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "Ptolemy - Apple Silicon용 3D 가속 Mac OS 9 및 Mac OS X 에뮬레이터",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38928&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "Show HN: 보정 설정이 잠긴 IKEA 공기질 측정기, 센서의 I²C 버스에 직접 값을 써서 고치기",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38927&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "샤누엘 추측을 증명했다는 OpenAI의 주장 [PDF]",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38926&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "realloc보다 나은 방법이 있다",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
-    {
-      "url": "https://news.hada.io/topic?id=38925&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
-      "title": "옛 인터넷은 어떤 모습이었고 왜 더 나았을까?",
-      "published_date": "2026-12-14",
-      "expires_at": "2026-12-20T21:36:56.160081+00:00"
-    },
     {
       "url": "https://asec.ahnlab.com/ko/97128/",
       "title": "2026년 11월 다크웹 이슈 동향 보고서",
@@ -1068,6 +984,96 @@
       "title": "Show GN: ViewShelf – 꿀뷰·반디뷰 대안, 설치 없이 exe 하나로 쓰는 이미지 컬렉션 및 문서 뷰어 (오픈소스, Rus...",
       "published_date": "2026-12-27",
       "expires_at": "2027-01-03T05:55:50.901825+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on S",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Sec",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "title": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSock",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "title": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for H",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Ch",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/ko/blogs/tech/amazon-bedrock-gateway-smart-routing-cost-optimization/",
+      "title": "Amazon Bedrock Gateway와 Smart routing으로 비용 최적화하기",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "The $10B question: Where is crypto safe after 2026?",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "The West is building walls. Build your plan B first",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Here’s what happened in crypto today",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://www.coindesk.com/markets/2026/12/28/it-s-almost-2027-and-xrp-bulls-still-haven-t-solved-the-2017-problem",
+      "title": "It's almost 2027, and XRP bulls still haven't solved the 2017 problem",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://toss.tech/article/paper-zero-6",
+      "title": "페이퍼 제로 #6: 서류를 읽고 옮겨 적는 OCR",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=39851&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "AI가 빼앗은 것은 ‘기술만 있으면 나도 만들 수 있다’는 마지막 핑계",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=39850&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Anthropic 엔지니어가 Claude에 조건부 살상 권한을 주자는 글을 삭제함",
+      "published_date": "2026-12-28",
+      "expires_at": "2027-01-04T06:50:57.251947+00:00"
     }
   ]
 }
