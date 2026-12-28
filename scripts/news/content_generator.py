@@ -686,12 +686,22 @@ _DANGLING_KEYWORD_SEGMENT_TAIL_RE = re.compile(
 )
 
 
+# A comma between a digit and exactly three digits is a thousands separator
+# (42,000), not a keyword boundary.
+_KEYWORD_SEGMENT_SPLIT_RE = re.compile(r"(?<!\d),|,(?!\d{3}(?!\d))")
+
+
+def _split_keyword_segments(text: str) -> list[str]:
+    """Split comma-separated keywords without breaking numbers like 42,000."""
+    return _KEYWORD_SEGMENT_SPLIT_RE.split(text)
+
+
 def _clean_title_keywords_segments(title_keywords: str) -> str:
     """Trim dangling connectives/adverbial endings from each comma-separated keyword segment."""
     if not title_keywords:
         return title_keywords
     cleaned_parts = []
-    for raw_part in title_keywords.split(","):
+    for raw_part in _split_keyword_segments(title_keywords):
         part = _normalize_korean_verb_endings(raw_part.strip())
         while len(part) > 4 and _DANGLING_KEYWORD_SEGMENT_TAIL_RE.search(part):
             next_part = _DANGLING_KEYWORD_SEGMENT_TAIL_RE.sub("", part).rstrip(" ,.")
@@ -776,7 +786,7 @@ def _build_clean_description(
     """품질 검증된 description 생성 - 단어 나열 방지"""
     title_keywords = _clean_title_keywords_segments(title_keywords)
     # title_keywords에서 핵심 구문 3개를 추출하여 자연스러운 문장 구성
-    parts = [p.strip() for p in title_keywords.split(",") if p.strip()]
+    parts = [p.strip() for p in _split_keyword_segments(title_keywords) if p.strip()]
     if len(parts) >= 3:
         keywords_text = f"{parts[0]}, {parts[1]}, {parts[2]}"
     elif len(parts) == 2:
@@ -829,7 +839,7 @@ def _build_clean_image_alt(
 ) -> str:
     """품질 검증된 image_alt 생성."""
     if mode == "security":
-        raw_topics = [part.strip() for part in title_keywords.split(",")]
+        raw_topics = [part.strip() for part in _split_keyword_segments(title_keywords)]
         cleaned_topics: List[str] = []
         seen: set[str] = set()
 
@@ -895,18 +905,18 @@ def _title_quality_score(title: str) -> int:
     """제목 품질 점수 (0-100). 낮을수록 나쁨."""
     score = 100
     # Dangling Korean particles at phrase boundaries (shared with trim helper)
-    for part in title.split(","):
+    for part in _split_keyword_segments(title):
         stripped = part.strip()
         if _DANGLING_SUFFIXES_RE.search(stripped):
             score -= 20
         elif _TRAILING_COUNT_RE.search(stripped):
             score -= 15
     # Too many commas = keyword soup
-    comma_count = title.count(",")
+    comma_count = len(_split_keyword_segments(title)) - 1
     if comma_count > 4:
         score -= 15
     # Very short phrases between commas
-    parts = [p.strip() for p in title.split(",")]
+    parts = [p.strip() for p in _split_keyword_segments(title)]
     short_parts = sum(1 for p in parts if len(p) < 4)
     score -= short_parts * 10
     # Repeated words
