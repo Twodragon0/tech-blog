@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T06:50:57.252194+00:00",
+  "updated_at": "2026-12-28T16:40:18.907612+00:00",
   "entries": [
     {
       "url": "https://asec.ahnlab.com/ko/97128/",
@@ -1074,6 +1074,96 @@
       "title": "Anthropic 엔지니어가 Claude에 조건부 살상 권한을 주자는 글을 삭제함",
       "published_date": "2026-12-28",
       "expires_at": "2027-01-04T06:50:57.251947+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Mill",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+      "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Unins",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+      "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Lo",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+      "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/",
+      "title": "28th December– Threat Intelligence Report",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+      "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/",
+      "title": "Celebrating our Google Intelligent Endpoints Champions and Partners",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
+      "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/news/strive-asst-buys-94-bitcoin-at-48344",
+      "title": "Strive (ASST) Buys 94 Bitcoin at $48,344, Lifting Holdings to 44,444 BTC",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/news/strategy-mstr-pauses-bitcoin-purchases",
+      "title": "Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Million Buying Back STRC",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/markets/bitcoin-price-slides-to-47646-strike",
+      "title": "Bitcoin Price Slides to $47,646 After U.S. Strike on Cuba and China Chip Curbs, ",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/strategy-skips-bitcoin-buy-243m-strc-repurchase?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Vietnam grants first crypto exchange license to SCEX",
+      "published_date": "2026-12-29",
+      "expires_at": "2027-01-04T16:40:18.907421+00:00"
     }
   ]
 }
