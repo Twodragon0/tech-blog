@@ -133,3 +133,19 @@ def test_short_tech_image_alt_with_count_is_kept():
 
 def test_too_short_tech_image_alt_still_falls_back():
     assert _build_clean_image_alt("AI 유출", "tech") == "Weekly tech digest overview"
+
+
+HTTP_429 = "클라우드 서비스 일시 장애 HTTP 429,5분간 접속 불가"
+
+
+def test_digit_comma_without_three_digits_is_a_boundary():
+    description = _build_clean_description(
+        HTTP_429, "The Hacker News", "2026년 12월 27일", 3, "security"
+    )
+    alt = _build_clean_image_alt(HTTP_429, "security", "2026-12-27")
+    assert "HTTP 429" in description
+    assert "HTTP 429" in alt
+
+
+def test_smart_truncate_cuts_at_non_thousands_digit_comma():
+    assert _smart_truncate_korean(HTTP_429, 26) == "클라우드 서비스 일시 장애 HTTP 429"

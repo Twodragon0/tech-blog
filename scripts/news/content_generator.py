@@ -411,14 +411,20 @@ def _drop_dangling_lone_syllable(text: str, min_len: int = 12) -> str:
         text = trimmed
 
 
+_THOUSANDS_TAIL_RE = re.compile(r"\d{3}(?!\d)")
+
+
 def _is_number_separator(text: str, idx: int) -> bool:
-    """True when text[idx] is a "," or "." between digits (42,000 or 1.5)."""
-    return (
-        text[idx] in ",."
-        and 0 < idx < len(text) - 1
-        and text[idx - 1].isdigit()
-        and text[idx + 1].isdigit()
-    )
+    """True for a thousands "," (42,000) or a decimal "." (1.5) at text[idx].
+
+    A comma needs exactly three digits after it, matching
+    _split_keyword_segments, so "429,5분간" stays a keyword boundary.
+    """
+    if not (0 < idx < len(text) - 1 and text[idx - 1].isdigit()):
+        return False
+    if text[idx] == ",":
+        return bool(_THOUSANDS_TAIL_RE.match(text, idx + 1))
+    return text[idx] == "." and text[idx + 1].isdigit()
 
 
 def _slice_keep_numbers(text: str, max_len: int) -> str:
