@@ -411,6 +411,33 @@ def _drop_dangling_lone_syllable(text: str, min_len: int = 12) -> str:
         text = trimmed
 
 
+def _is_number_separator(text: str, idx: int) -> bool:
+    """True when text[idx] is a "," or "." between digits (42,000 or 1.5)."""
+    return (
+        text[idx] in ",."
+        and 0 < idx < len(text) - 1
+        and text[idx - 1].isdigit()
+        and text[idx + 1].isdigit()
+    )
+
+
+def _slice_keep_numbers(text: str, max_len: int) -> str:
+    """text[:max_len], backing off when the cut would split a number."""
+    if len(text) <= max_len:
+        return text
+    head = text[:max_len]
+    if not head:
+        return head
+    last, nxt = head[-1], text[max_len]
+    cut_after_digit = last.isdigit() and (
+        nxt.isdigit() or _is_number_separator(text, max_len)
+    )
+    cut_after_separator = _is_number_separator(text, max_len - 1)
+    if cut_after_digit or cut_after_separator:
+        head = re.sub(r"\d[\d,.]*$", "", head)
+    return head
+
+
 def _smart_truncate_korean(text: str, max_len: int) -> str:
     """Truncate Korean text while preserving sentence/phrase boundaries.
 
@@ -427,13 +454,14 @@ def _smart_truncate_korean(text: str, max_len: int) -> str:
         return _trim_dangling_particles(text.rstrip(" ,.") if text else text)
 
     window = text[: max_len + 1]
-    # Prefer strong terminators
+    # Prefer strong terminators. Skip "," and "." inside numbers (42,000 / 1.5)
+    # so a count is never cut to its leading digits.
     for terminators in (".!?", ",;:—|"):
         cut = -1
-        for ch in terminators:
-            idx = window.rfind(ch)
-            if idx > cut:
+        for idx in range(len(window) - 1, -1, -1):
+            if window[idx] in terminators and not _is_number_separator(text, idx):
                 cut = idx
+                break
         if cut > max_len // 2:
             return _trim_dangling_particles(window[:cut].rstrip(" ,."))
 
@@ -441,7 +469,7 @@ def _smart_truncate_korean(text: str, max_len: int) -> str:
     if " " in window:
         return _trim_dangling_particles(window.rsplit(" ", 1)[0].rstrip(" ,."))
 
-    return _trim_dangling_particles(text[:max_len].rstrip(" ,."))
+    return _trim_dangling_particles(_slice_keep_numbers(text, max_len).rstrip(" ,."))
 
 
 def _extract_digest_title_phrases(
@@ -848,7 +876,7 @@ def _build_clean_image_alt(
             if not topic:
                 continue
             # 숫자만 있는 조각(예: "2026", "15건")은 제외하되, CVE-2026-1234 같은 고유명사는 유지.
-            if re.fullmatch(r"(?:#?\d+|#?\d+\s*건)", topic):
+            if re.fullmatch(r"#?\d[\d,]*(?:\s*건)?", topic):
                 continue
             if topic not in seen:
                 cleaned_topics.append(topic)
@@ -864,7 +892,7 @@ def _build_clean_image_alt(
                 " ,;:-()[]{}"
             )
             if context_topic and not re.fullmatch(
-                r"(?:#?\d+|#?\d+\s*건)", context_topic
+                r"#?\d[\d,]*(?:\s*건)?", context_topic
             ):
                 cleaned_topics.append(context_topic)
 
@@ -1001,13 +1029,13 @@ def _build_digest_title(news_items: List[Dict], mode: str = "security") -> str:
         if score < 50:
             label_title = ", ".join(_extract_digest_title_labels(news_items, mode=mode))
             if label_title:
-                fallback = label_title[:80].rstrip(" ,.")
+                fallback = _slice_keep_numbers(label_title, 80).rstrip(" ,.")
                 logging.warning(f"[Title QA] fallback={fallback!r} (score {score}<50)")
                 return fallback
         if len(title) <= 80:
             return title
         # Over 80 chars: trim at word boundary rather than silently falling through
-        trimmed = title[:77].rstrip(" ,.")
+        trimmed = _slice_keep_numbers(title, 77).rstrip(" ,.")
         logging.info(f"[Title QA] trimmed to 80 chars: {trimmed!r}")
         return trimmed
 

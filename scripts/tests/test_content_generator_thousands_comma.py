@@ -1,9 +1,14 @@
 """Thousands separators inside a keyword must not split it (2026-12-27 digest)."""
 
+import re
+
+import pytest
 from news.content_generator import (
     _build_clean_description,
     _build_clean_image_alt,
     _clean_title_keywords_segments,
+    _slice_keep_numbers,
+    _smart_truncate_korean,
     _split_keyword_segments,
 )
 from news.svg_generator import _to_english_svg_text
@@ -58,3 +63,40 @@ def test_tech_image_alt_keeps_full_counts():
     result = _build_clean_image_alt("Nexi 약 42,000건, WebRTC", "tech")
     assert "42,000" in result
     assert "42, 000" not in result
+
+
+NEXI = "Nexi 유출로 일부 CVV 포함 약 42,000건 거래의 카드 데이터 노출"
+SUPRE = "WebRTC 스키머, Supré 고객 32,000명 이상의 신용카드 데이터 탈취 가능성"
+
+
+def _no_partial_count(result: str) -> bool:
+    """Every number in result must appear as a whole token in the sources."""
+    for num in re.findall(r"\d[\d,]*", result):
+        if not re.search(rf"(?<![\d,]){re.escape(num)}(?![\d,])", NEXI + " " + SUPRE):
+            return False
+    return True
+
+
+@pytest.mark.parametrize("max_len", range(10, 60))
+def test_smart_truncate_never_cuts_a_count(max_len):
+    for text in (NEXI, SUPRE):
+        result = _smart_truncate_korean(text, max_len)
+        assert _no_partial_count(result), (max_len, result)
+
+
+def test_smart_truncate_dec27_headlines_at_title_length():
+    assert "약 42," not in _smart_truncate_korean(NEXI, 26) + ","
+    assert "고객 32" not in _smart_truncate_korean(SUPRE, 26).replace("32,000", "")
+
+
+@pytest.mark.parametrize("max_len", range(1, len(NEXI) + 1))
+def test_slice_keep_numbers_never_splits_a_count(max_len):
+    result = _slice_keep_numbers(NEXI, max_len)
+    assert NEXI.startswith(result)
+    assert _no_partial_count(result), (max_len, result)
+
+
+def test_numeric_only_grouped_topic_is_filtered():
+    result = _build_clean_image_alt("42,000건, 긴급 패치", "security", "2026-12-27")
+    assert "42,000건와" not in result
+    assert "긴급 패치" in result
