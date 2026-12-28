@@ -59,7 +59,8 @@ def _to_english_svg_text(text: str) -> str:
             result.append(" ")
     # Clean up multiple spaces and orphaned punctuation
     cleaned = "".join(result)
-    cleaned = re.sub(r"\s*,\s*", ", ", cleaned)  # normalize comma spacing
+    # normalize comma spacing, but keep thousands separators such as 42,000
+    cleaned = re.sub(r"\s*(?:(?<!\d),|,(?!\d{3}(?!\d)))\s*", ", ", cleaned)
     cleaned = re.sub(r"(,\s*){2,}", ", ", cleaned)  # collapse repeated commas
     cleaned = " ".join(cleaned.split())  # normalize whitespace
     cleaned = cleaned.strip(" ,;:-")  # strip leading/trailing punctuation
