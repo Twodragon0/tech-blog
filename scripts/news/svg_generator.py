@@ -48,6 +48,9 @@ def _escape_svg_text(text: str) -> str:
 
 def _to_english_svg_text(text: str) -> str:
     """SVG 텍스트에서 비영문 문자 제거 (SVG는 영문만 허용)"""
+    # Mark keyword commas before letters are stripped: once "2건,500명" loses
+    # its Korean units it would look like the single number 2,500.
+    text = re.sub(r"(?<!\d),|,(?!\d{3}(?!\d))", "\x1f", text)
     result = []
     for char in text:
         if ord(char) < 128:  # ASCII
@@ -59,8 +62,8 @@ def _to_english_svg_text(text: str) -> str:
             result.append(" ")
     # Clean up multiple spaces and orphaned punctuation
     cleaned = "".join(result)
-    # normalize comma spacing, but keep thousands separators such as 42,000
-    cleaned = re.sub(r"\s*(?:(?<!\d),|,(?!\d{3}(?!\d)))\s*", ", ", cleaned)
+    # normalize keyword-comma spacing; remaining "," are thousands separators
+    cleaned = re.sub(r"\s*\x1f\s*", ", ", cleaned)
     cleaned = re.sub(r"(,\s*){2,}", ", ", cleaned)  # collapse repeated commas
     cleaned = " ".join(cleaned.split())  # normalize whitespace
     cleaned = cleaned.strip(" ,;:-")  # strip leading/trailing punctuation

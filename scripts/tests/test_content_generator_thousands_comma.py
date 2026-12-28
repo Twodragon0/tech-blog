@@ -10,6 +10,7 @@ from news.content_generator import (
     _slice_keep_numbers,
     _smart_truncate_korean,
     _split_keyword_segments,
+    _trim_dangling_particles,
 )
 from news.svg_generator import _to_english_svg_text
 
@@ -100,3 +101,26 @@ def test_numeric_only_grouped_topic_is_filtered():
     result = _build_clean_image_alt("42,000건, 긴급 패치", "security", "2026-12-27")
     assert "42,000건와" not in result
     assert "긴급 패치" in result
+
+
+def test_svg_text_does_not_merge_separate_counts():
+    assert _to_english_svg_text("FastAPI 2건,500명 피해") == "FastAPI 2, 500"
+    assert _to_english_svg_text("Nexi 42,000건,500명 피해") == "Nexi 42,000, 500"
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("누적 유출량 기록 42,000GB", "누적 유출량 기록"),
+        ("누적 유출량 기록 1.5GB", "누적 유출량 기록"),
+        ("피해 규모 추정 5천만", "피해 규모 추정"),
+    ],
+)
+def test_trailing_count_removed_as_a_whole_number(text, expected):
+    assert _trim_dangling_particles(text) == expected
+
+
+def test_trailing_count_never_leaves_leading_digits():
+    for text in ("누적유출량42,000GB", "누적유출량1.5GB"):
+        result = _trim_dangling_particles(text)
+        assert not re.search(r"\d$", result), result

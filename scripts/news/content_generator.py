@@ -353,7 +353,7 @@ _DANGLING_SUFFIXES_RE = re.compile(
 # Compound Korean units (5천만 = 50 million, 2억 5천 등) are matched greedily
 # so "5천만" is consumed as a single unit rather than leaving "만" dangling.
 _TRAILING_COUNT_RE = re.compile(
-    r"(?:\d+(?:천만|백만|억|조|천|만|%|\s?[GMK]B))\s*[,]?\s*$"
+    r"(?:\d(?:[\d,.]*\d)?(?:천만|백만|억|조|천|만|%|\s?[GMK]B))\s*[,]?\s*$"
 )
 
 
