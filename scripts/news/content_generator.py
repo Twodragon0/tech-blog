@@ -353,7 +353,8 @@ _DANGLING_SUFFIXES_RE = re.compile(
 # Compound Korean units (5천만 = 50 million, 2억 5천 등) are matched greedily
 # so "5천만" is consumed as a single unit rather than leaving "만" dangling.
 _TRAILING_COUNT_RE = re.compile(
-    r"(?:(?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:천만|백만|억|조|천|만|%|\s?[GMK]B))"
+    r"(?:(?<![\d.])(?<!\d,)(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
+    r"(?:천만|백만|억|조|천|만|%|\s?[GMK]B))"
     r"\s*[,]?\s*$"
 )
 
@@ -441,7 +442,14 @@ def _slice_keep_numbers(text: str, max_len: int) -> str:
     )
     cut_after_separator = _is_number_separator(text, max_len - 1)
     if cut_after_digit or cut_after_separator:
-        head = re.sub(r"\d[\d,.]*$", "", head)
+        # Drop only the number being cut: walk back over its digits and its own
+        # separators, stopping at a keyword comma such as the one in 429,55.
+        start = len(head)
+        while start > 0 and (
+            head[start - 1].isdigit() or _is_number_separator(text, start - 1)
+        ):
+            start -= 1
+        head = head[:start]
     return head
 
 

@@ -154,3 +154,14 @@ def test_smart_truncate_cuts_at_non_thousands_digit_comma():
 @pytest.mark.parametrize("text", ["API오류HTTP429,5%", "서버오류율HTTP429,5%"])
 def test_trailing_percent_does_not_swallow_preceding_code(text):
     assert "HTTP429" in _trim_dangling_particles(text)
+
+
+def test_slice_keeps_number_before_keyword_comma():
+    assert _slice_keep_numbers("장애HTTP429,55분간지속", 11) == "장애HTTP429,"
+
+
+@pytest.mark.parametrize(
+    "text", ["누적유출량42,000.5GB", "누적유출량1.5GB", "누적유출량42,000GB"]
+)
+def test_trailing_count_with_decimal_group_removed_whole(text):
+    assert _trim_dangling_particles(text) == "누적유출량"
