@@ -124,3 +124,12 @@ def test_trailing_count_never_leaves_leading_digits():
     for text in ("누적유출량42,000GB", "누적유출량1.5GB"):
         result = _trim_dangling_particles(text)
         assert not re.search(r"\d$", result), result
+
+
+def test_short_tech_image_alt_with_count_is_kept():
+    result = _build_clean_image_alt("AI 42,000건 유출", "tech")
+    assert result == "AI 42,000 - tech digest overview"
+
+
+def test_too_short_tech_image_alt_still_falls_back():
+    assert _build_clean_image_alt("AI 유출", "tech") == "Weekly tech digest overview"

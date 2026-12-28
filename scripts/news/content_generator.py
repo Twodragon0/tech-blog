@@ -913,8 +913,11 @@ def _build_clean_image_alt(
     alt_text = re.sub(r"\s*,\s*,\s*", ", ", alt_text)
     alt_text = re.sub(r"\s{2,}", " ", alt_text)
     alt_text = alt_text.strip(" ,;:-")
-    # 너무 짧거나 폴백인 경우 mode 기반 기본값
-    if not alt_text or alt_text == "Security News Update" or len(alt_text) < 10:
+    # 너무 짧거나 폴백인 경우 mode 기반 기본값. Thousands separators used to be
+    # spaced ("42, 000"); count them that way so keeping 42,000 intact does not
+    # push a short alt text under the threshold.
+    measured_len = len(re.sub(r"(?<=\d),(?=\d{3})", ", ", alt_text))
+    if not alt_text or alt_text == "Security News Update" or measured_len < 10:
         suffix = "security" if mode == "security" else "tech"
         return f"Weekly {suffix} digest overview"
     suffix = "security" if mode == "security" else "tech"
