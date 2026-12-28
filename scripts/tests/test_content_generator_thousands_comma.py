@@ -149,3 +149,8 @@ def test_digit_comma_without_three_digits_is_a_boundary():
 
 def test_smart_truncate_cuts_at_non_thousands_digit_comma():
     assert _smart_truncate_korean(HTTP_429, 26) == "클라우드 서비스 일시 장애 HTTP 429"
+
+
+@pytest.mark.parametrize("text", ["API오류HTTP429,5%", "서버오류율HTTP429,5%"])
+def test_trailing_percent_does_not_swallow_preceding_code(text):
+    assert "HTTP429" in _trim_dangling_particles(text)
