@@ -359,8 +359,11 @@ _TRAILING_COUNT_RE = re.compile(
 )
 
 
-# Words that only qualify the number after them ("약 42,000건").
-_COUNT_QUALIFIER_TAIL_RE = re.compile(r"\s+(?:약|총|최대|최소|무려)\s*$")
+# Words that only qualify the number after them ("약 42,000건"). After 가짜 or
+# 위조, 약 is the noun "medicine" ("가짜 약 42,000정") and stays.
+_COUNT_QUALIFIER_TAIL_RE = re.compile(
+    r"(?:(?<!가짜)(?<!위조)\s+약|\s+(?:총|최대|최소|무려))\s*$"
+)
 
 
 def _trim_dangling_particles(text: str, min_len: int = 6) -> str:
@@ -377,11 +380,13 @@ def _trim_dangling_particles(text: str, min_len: int = 6) -> str:
     ):
         stripped = _DANGLING_SUFFIXES_RE.sub("", text)
         without_count = _TRAILING_COUNT_RE.sub("", stripped)
-        if without_count != stripped:
-            without_count = _COUNT_QUALIFIER_TAIL_RE.sub(" ", without_count)
+        lost_number = without_count != stripped
         stripped = without_count
         if " " in stripped:
-            stripped = stripped.rsplit(" ", 1)[0]
+            stripped, last = stripped.rsplit(" ", 1)
+            lost_number = lost_number or last[:1].isdigit()
+        if lost_number:
+            stripped = _COUNT_QUALIFIER_TAIL_RE.sub("", stripped)
         stripped = stripped.rstrip(" ,.")
         if stripped == text or not stripped:
             break
@@ -460,17 +465,20 @@ def _slice_keep_numbers(text: str, max_len: int) -> str:
     return head
 
 
-def _finish_cut(text: str, head: str) -> str:
-    """Clean up head, a prefix of text, after a length cut.
+def _drop_orphan_qualifier(text: str, head: str) -> str:
+    """Drop a qualifier that ends head when the cut removed its number.
 
-    When the cut removed the number a qualifier belongs to ("포함 약" from
-    "포함 약 42,000건"), the qualifier goes too. The next character decides, so
-    a real word such as "가짜 약" is kept.
+    head is a prefix of text: "포함 약" from "포함 약 42,000건" becomes "포함".
     """
     head = head.rstrip(" ,.")
     if text[len(head) :].lstrip()[:1].isdigit():
         head = _COUNT_QUALIFIER_TAIL_RE.sub("", head)
-    return _trim_dangling_particles(head)
+    return head
+
+
+def _finish_cut(text: str, head: str) -> str:
+    """Clean up head, a prefix of text, after a length cut."""
+    return _trim_dangling_particles(_drop_orphan_qualifier(text, head))
 
 
 def _smart_truncate_korean(text: str, max_len: int) -> str:
@@ -971,9 +979,15 @@ def _has_batchim(char: str) -> bool:
     return (code % 28) != 0
 
 
-# A keyword that is only a dotted token (".sl") is a piece of a list the length
-# cut broke up ("공격자들이 .gh, .sl, .as 레지스트리를 탈취해").
-_DOTTED_FRAGMENT_RE = re.compile(r"\.\w+")
+def _has_dotted_fragment(title: str) -> bool:
+    """True when a keyword is only a dotted token such as ".sl".
+
+    That is a piece of a list the length cut broke up ("공격자들이 .gh, .sl,
+    .as 레지스트리를 탈취해"), so the title reads as noise whatever its score.
+    """
+    return any(
+        re.fullmatch(r"\.\w+", part.strip()) for part in _split_keyword_segments(title)
+    )
 
 
 def _title_quality_score(title: str) -> int:
@@ -986,8 +1000,6 @@ def _title_quality_score(title: str) -> int:
             score -= 20
         elif _TRAILING_COUNT_RE.search(stripped):
             score -= 15
-        if _DOTTED_FRAGMENT_RE.fullmatch(stripped):
-            score -= 25
     # Too many commas = keyword soup
     comma_count = len(_split_keyword_segments(title)) - 1
     if comma_count > 4:
@@ -1075,16 +1087,18 @@ def _build_digest_title(news_items: List[Dict], mode: str = "security") -> str:
         score = _title_quality_score(title)
         logging.info(f"[Title QA] score={score} title={title!r}")
         # Quality gate: reject low-quality titles
-        if score < 50:
+        if score < 50 or _has_dotted_fragment(title):
             label_title = ", ".join(_extract_digest_title_labels(news_items, mode=mode))
             if label_title:
-                fallback = _slice_keep_numbers(label_title, 80).rstrip(" ,.")
-                logging.warning(f"[Title QA] fallback={fallback!r} (score {score}<50)")
+                fallback = _drop_orphan_qualifier(
+                    label_title, _slice_keep_numbers(label_title, 80)
+                )
+                logging.warning(f"[Title QA] fallback={fallback!r} (score {score})")
                 return fallback
         if len(title) <= 80:
             return title
         # Over 80 chars: trim at word boundary rather than silently falling through
-        trimmed = _slice_keep_numbers(title, 77).rstrip(" ,.")
+        trimmed = _drop_orphan_qualifier(title, _slice_keep_numbers(title, 77))
         logging.info(f"[Title QA] trimmed to 80 chars: {trimmed!r}")
         return trimmed
 

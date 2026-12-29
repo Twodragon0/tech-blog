@@ -3,6 +3,7 @@
 import re
 
 import pytest
+from news import content_generator
 from news.content_generator import (
     _build_clean_description,
     _build_clean_image_alt,
@@ -183,16 +184,27 @@ def test_cut_never_leaves_an_orphan_qualifier(max_len):
             16,
             "온라인에서 유통되는 가짜 약",
         ),
+        (
+            "온라인 쇼핑몰에서 유통되는 가짜 약 42,000정 판매 조직 적발",
+            26,
+            "온라인 쇼핑몰에서 유통되는 가짜 약",
+        ),
     ],
 )
 def test_qualifier_goes_only_with_its_number(text, max_len, expected):
     assert _smart_truncate_korean(text, max_len) == expected
 
 
-def test_trailing_count_takes_its_qualifier():
-    assert (
-        _trim_dangling_particles("누적 유출량 기록 약 42,000GB") == "누적 유출량 기록"
-    )
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("누적 유출량 기록 약 42,000GB", "누적 유출량 기록"),
+        ("누적 유출량 기록 약 5,000개의", "누적 유출량 기록"),  # particle path
+        ("온라인 유통 가짜 약 5천만", "온라인 유통 가짜 약"),
+    ],
+)
+def test_trailing_count_takes_its_qualifier(text, expected):
+    assert _trim_dangling_particles(text) == expected
 
 
 def _items(*titles):
@@ -202,12 +214,34 @@ def _items(*titles):
     ]
 
 
-def test_dotted_list_fragment_falls_back_to_labels():
+DOTTED = "공격자들이 .gh, .sl, .as 레지스트리를 탈취해 Google 도메인 인증서를 발급받아"
+
+
+@pytest.mark.parametrize(
+    "others",
+    [
+        (),
+        ("새로운 랜섬웨어 공격 발견", "클라우드 침해 사고 대응"),  # no other penalty
+    ],
+)
+def test_dotted_list_fragment_falls_back_to_labels(others):
+    title = _build_digest_title(_items(DOTTED, *others))
+    assert title and ".gh" not in title and ".sl" not in title
+
+
+def test_dotted_name_inside_a_phrase_is_kept():
     title = _build_digest_title(
-        _items(
-            "공격자들이 .gh, .sl, .as 레지스트리를 탈취해 Google 도메인 인증서를 발급받아",
-            "8개의 악성 npm 패키지, 40,767회 다운로드되어 Overlord RAT와 Stealer 유포",
-            "AI 취약점 하네스 구성하기, Part 2: 스티어링 파일",
-        )
+        _items("Microsoft .NET 긴급 패치 배포", "새로운 랜섬웨어 공격 발견")
     )
-    assert ".gh" not in title and ".sl" not in title
+    assert ".NET" in title
+
+
+@pytest.mark.parametrize("pad", range(0, 26))
+def test_whole_title_cut_leaves_no_orphan_qualifier(monkeypatch, pad):
+    long_title = "가" * (55 + pad) + " 피해 고객 약 42,000명 정보 유출과 추가 피해 확산"
+    monkeypatch.setattr(
+        content_generator, "_extract_digest_title_phrases", lambda *a, **k: [long_title]
+    )
+    title = _build_digest_title(_items("x"))
+    assert len(title) <= 80
+    assert not title.endswith("약")
