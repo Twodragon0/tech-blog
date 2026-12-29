@@ -979,15 +979,17 @@ def _has_batchim(char: str) -> bool:
     return (code % 28) != 0
 
 
-def _has_dotted_fragment(title: str) -> bool:
-    """True when a keyword is only a dotted token such as ".sl".
+# Two dotted tokens in a row, the second a whole keyword: ".gh, .sl".
+_BROKEN_DOTTED_LIST_RE = re.compile(r"(?<!\S)\.\w+\s*,\s*\.\w+\s*(?:,|$)")
 
-    That is a piece of a list the length cut broke up ("공격자들이 .gh, .sl,
-    .as 레지스트리를 탈취해"), so the title reads as noise whatever its score.
+
+def _has_dotted_fragment(title: str) -> bool:
+    """True when title holds a dotted list the length cut broke up.
+
+    "공격자들이 .gh, .sl" (from ".gh, .sl, .as 레지스트리를 탈취해") reads as noise
+    whatever its score. A lone ".NET" keyword is a product name and is fine.
     """
-    return any(
-        re.fullmatch(r"\.\w+", part.strip()) for part in _split_keyword_segments(title)
-    )
+    return bool(_BROKEN_DOTTED_LIST_RE.search(title))
 
 
 def _title_quality_score(title: str) -> int:
