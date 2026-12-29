@@ -1,0 +1,129 @@
+"""Digest summary cut gate: excerpt, summary cells and count heads in metadata."""
+
+from pathlib import Path
+
+import pytest
+import yaml
+
+from scripts.check_digest_summary_cut import (
+    _numbers,
+    check_summary,
+    main,
+    metadata_number_cuts,
+)
+
+EXCERPT_1227 = (
+    "2026년 12월 27일 수집한 15건의 보안 이슈 중 ‘Nexi 유출로 일부 CVV 포함 약 42,000건 거래의 카드’ "
+    "소식 · ‘WebRTC 스키머, Supré 고객 32,000명 이상의 신용카드’ 소식을 중심으로 분석합니다."
+)
+
+
+@pytest.mark.parametrize("limit", [150, 200])
+def test_actual_cut_vs_incidental_boundary(tmp_path: Path, limit: int) -> None:
+    post = tmp_path / "Weekly_Digest.md"
+
+    def check(value: str) -> list[str]:
+        post.write_text("---\nexcerpt: " + value + "\n---\n", encoding="utf-8")
+        return check_summary(post)
+
+    assert check("가" * (limit - 3) + "...") == ["excerpt_cut"]
+    assert check("가" * (limit - 1) + ".") == []
+    assert check("가" * (limit - 4) + "....") == []
+    assert check("가" * (limit - 5) + ". 다음 문장입니다.") == []
+    assert check("가" * (limit - 1) + "…") == ["excerpt_cut"]
+
+
+def test_table_and_broken_front_matter(tmp_path: Path) -> None:
+    post = tmp_path / "Weekly_Digest.md"
+    post.write_text("---\nexcerpt: 정상입니다.\n---\n| " + "가" * 42 + " 위한 |\n")
+    assert "TRUNCATED" in check_summary(post)
+    post.write_text("---\nexcerpt: [\n---\n")
+    with pytest.raises(ValueError):
+        check_summary(post)
+
+
+def test_numbers_keep_groups_and_split_keyword_commas() -> None:
+    assert _numbers("약 42,000건, 1,234,567명, 429,5분, 2026년") == {
+        "42,000",
+        "1,234,567",
+        "429",
+        "5",
+        "2026",
+    }
+
+
+def test_dec27_description_and_alt_are_flagged() -> None:
+    fields = {
+        "excerpt": EXCERPT_1227,
+        "description": "15건을 분석하고 Nexi 유출로 일부 CVV 포함 약 42, WebRTC 스키머, Supré 고객 32 등 DevSecOps 대응",
+        "image_alt": "보안 다이제스트 표지 (2026년 12월 27일): Nexi 유출로 일부 CVV 포함 약 42와 WebRTC 스키머 관련",
+    }
+    assert metadata_number_cuts(fields) == ["description", "image_alt"]
+
+
+def test_dec27_fixed_fields_pass() -> None:
+    fields = {
+        "excerpt": EXCERPT_1227,
+        "description": "Nexi 카드 거래 약 42,000건 노출, Supré 고객 32,000명 이상 피해 등",
+        "image_alt": "Nexi 거래 약 42,000건 카드 정보 노출과 WebRTC 스키머 관련 소식 이미지",
+    }
+    assert metadata_number_cuts(fields) == []
+
+
+def test_highlight_titles_are_a_source() -> None:
+    fields = {
+        "excerpt": "요약입니다.",
+        "summary_card": {"highlights": [{"title": "Kimsuky Botnet 24,650대 감염"}]},
+        "image_alt": "표지: Kimsuky Botnet, 24, 650 관련 이미지",
+    }
+    assert metadata_number_cuts(fields) == ["image_alt"]
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "2026년 1월 27일 보안 뉴스 요약",  # date digit equals the head of 1,500
+        "2026년 04월 14일 보안 뉴스",  # date digit equals the head of 14,739
+        "AWS 2025 SOC 1, System 보고서",  # same head after a different word
+        "Kimsuky 1,500대 감염과 기타",  # full number present
+    ],
+)
+def test_coincidental_heads_are_not_flagged(value: str) -> None:
+    fields = {
+        "excerpt": "Kimsuky 약 1,500대, 14,739건, 감사 대상 1,570개 확인.",
+        "description": value,
+    }
+    assert metadata_number_cuts(fields) == []
+
+
+def test_main_blocks_on_metadata_cut(tmp_path: Path, capsys) -> None:
+    post = tmp_path / "2026-12-27-X_Weekly_Digest.md"
+    post.write_text(
+        "---\n"
+        + yaml.safe_dump(
+            {
+                "excerpt": EXCERPT_1227,
+                "description": "Nexi 유출로 일부 CVV 포함 약 42, WebRTC 등",
+            },
+            allow_unicode=True,
+        )
+        + "---\nbody\n",
+        encoding="utf-8",
+    )
+    assert main(post) == 1
+    out = capsys.readouterr().out
+    assert "::error::description keeps only part of a count" in out
+    assert "42,000" not in out  # do not echo post text into the job log
+
+
+def test_gate_runs_after_prose_self_heals_and_before_baseline() -> None:
+    path = Path(__file__).resolve().parents[2] / ".github/workflows/ai-blogwatcher.yml"
+    steps = yaml.safe_load(path.read_text())["jobs"]["auto-publish"]["steps"]
+    names = [s["name"] for s in steps]
+    gate = [s for s in steps if "scripts.check_digest_summary_cut" in s.get("run", "")]
+    assert len(gate) == 1
+    i = steps.index(gate[0])
+    assert names.index("Untranslated-summary pre-flight (self-heal, then block)") < i
+    assert i < names.index("Quality baseline pre-flight (self-heal, then block)")
+    assert "post_created == 'true'" in gate[0]["if"] and "RUN_CHECKS" in gate[0]["if"]
+    assert gate[0]["env"]["POST_FILE"] == "${{ steps.check_post.outputs.post_file }}"

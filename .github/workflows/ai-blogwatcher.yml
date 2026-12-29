@@ -575,6 +575,22 @@ jobs:
           fi
           python3 scripts/check_digest_untranslated.py "$POST_FILE"
 
+      - name: Digest summary cut pre-flight (block)
+        if: env.RUN_CHECKS == 'true' && steps.check_post.outputs.post_created == 'true'
+        env:
+          POST_FILE: ${{ steps.check_post.outputs.post_file }}
+        run: |
+          # Runs after the prose self-heals above, so it judges the text that
+          # will ship. Blocks on a summary cell digest_quality_report marks
+          # TRUNCATED / MID-WORD / INCOMPLETE_HIGHLIGHT, and on a description or
+          # image_alt that keeps only the head of a count from the excerpt
+          # (2026-12-27 shipped "약 42," and "약 42와" for 42,000). Excerpt
+          # boundary hits stay warnings: a full sentence can land on 150/200.
+          # Measured on 321 digests: 0 table hits in the last 49, metadata rule
+          # 7 real cuts and 0 false hits. Like the duplicate-summary gate, no
+          # self-heal: a hit means the generator regressed.
+          python3 -m scripts.check_digest_summary_cut "$POST_FILE"
+
       - name: Quality baseline pre-flight (self-heal, then block)
         if: env.RUN_CHECKS == 'true' && steps.check_post.outputs.post_created == 'true'
         run: |
