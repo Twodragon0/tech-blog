@@ -6,12 +6,12 @@ last_modified_at: 2026-09-25T11:36:08+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Patch, AI, AWS, Threat]
 excerpt: "2026년 09월 25일 공개된 30건의 위협·취약점 가운데 OnePlus 미패치 취약점, 설치된 Android 앱의 권한 없는 · ThreatsDay: AI 서치 포이즈닝이 즉각 대응 우선순위에 올랐습니다. 실무 체크리스트에 패치 적용 항목을 함께 정리했습니다. 다음 회차 다이제스트도 같은 형식으로 이어집니다."
-description: "2026년 09월 25일 보안 뉴스 요약. The Hacker News 등 30건을 분석하고 OnePlus 미패치 취약점, ThreatsDay, 700개 이상 레포지토리에서 참조되던 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요."
+description: "2026년 09월 25일 보안 뉴스 요약. The Hacker News 등 30건을 분석하고 OnePlus 미패치 취약점, ThreatsDay, 1,700개 이상 저장소 참조 도메인 악성화 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 대응 방안을 확인하세요."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Patch, AI, AWS]
 author: Twodragon
 comments: true
 image: /assets/images/2026-09-25-Tech_Security_Weekly_Digest_Patch_AI_AWS_Threat.svg
-image_alt: "OnePlus, ThreatsDay, 1, 700 - security digest overview"
+image_alt: "OnePlus, ThreatsDay, 저장소 1,700개 - security digest overview"
 toc: true
 summary_card:
   title: "2026년 09월 25일 주간 보안 다이제스트: 클라우드·패치·클라우드 보안 (30건)"
