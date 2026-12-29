@@ -236,6 +236,7 @@ def test_dotted_list_fragment_falls_back_to_labels(others):
         ("윈도우, .NET, 오피스 보안 업데이트", ".NET"),
         ("차단 대상 .exe, .dll, .bat 확장자", ".bat 확장자"),
         ("메일 첨부 차단 대상 .exe, .dll", ".exe, .dll"),  # whole headline
+        ("차단 대상 .exe, .dll, 다음 달부터 전사 메일에 적용", ".exe, .dll"),
     ],
 )
 def test_complete_dotted_names_are_kept(headline, kept):

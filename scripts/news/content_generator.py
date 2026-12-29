@@ -986,8 +986,8 @@ def _cut_dotted_list(phrases: List[str], news_items: List[Dict]) -> bool:
     """True when a phrase stops in the middle of its headline's dotted list.
 
     "공격자들이 .gh, .sl" from "공격자들이 .gh, .sl, .as 레지스트리를 탈취해" reads as
-    noise whatever its score. The headline has to go on with a comma, so a whole
-    list (".exe, .dll, .bat 확장자") or a lone ".NET" is not affected.
+    noise whatever its score. The headline has to go on with another dotted
+    token, so a whole list (".exe, .dll, 다음 달부터 적용") or ".NET" is not affected.
     """
     cut = [p for p in phrases if _DOTTED_LIST_TAIL_RE.search(p)]
     if not cut:
@@ -997,7 +997,7 @@ def _cut_dotted_list(phrases: List[str], news_items: List[Dict]) -> bool:
         for item in news_items[:8]
     ]
     return any(
-        h.startswith(p) and h[len(p) :].lstrip().startswith(",")
+        h.startswith(p) and re.match(r"\s*,\s*\.\w", h[len(p) :])
         for p in cut
         for h in headlines
     )
