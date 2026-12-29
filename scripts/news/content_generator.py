@@ -359,6 +359,10 @@ _TRAILING_COUNT_RE = re.compile(
 )
 
 
+# Words that only qualify the number after them ("약 42,000건").
+_COUNT_QUALIFIER_TAIL_RE = re.compile(r"\s+(?:약|총|최대|최소|무려)\s*$")
+
+
 def _trim_dangling_particles(text: str, min_len: int = 6) -> str:
     """Strip Korean particles/endings that leave a phrase hanging mid-sentence.
 
@@ -372,7 +376,10 @@ def _trim_dangling_particles(text: str, min_len: int = 6) -> str:
         _DANGLING_SUFFIXES_RE.search(text) or _TRAILING_COUNT_RE.search(text)
     ):
         stripped = _DANGLING_SUFFIXES_RE.sub("", text)
-        stripped = _TRAILING_COUNT_RE.sub("", stripped)
+        without_count = _TRAILING_COUNT_RE.sub("", stripped)
+        if without_count != stripped:
+            without_count = _COUNT_QUALIFIER_TAIL_RE.sub(" ", without_count)
+        stripped = without_count
         if " " in stripped:
             stripped = stripped.rsplit(" ", 1)[0]
         stripped = stripped.rstrip(" ,.")
@@ -453,6 +460,19 @@ def _slice_keep_numbers(text: str, max_len: int) -> str:
     return head
 
 
+def _finish_cut(text: str, head: str) -> str:
+    """Clean up head, a prefix of text, after a length cut.
+
+    When the cut removed the number a qualifier belongs to ("포함 약" from
+    "포함 약 42,000건"), the qualifier goes too. The next character decides, so
+    a real word such as "가짜 약" is kept.
+    """
+    head = head.rstrip(" ,.")
+    if text[len(head) :].lstrip()[:1].isdigit():
+        head = _COUNT_QUALIFIER_TAIL_RE.sub("", head)
+    return _trim_dangling_particles(head)
+
+
 def _smart_truncate_korean(text: str, max_len: int) -> str:
     """Truncate Korean text while preserving sentence/phrase boundaries.
 
@@ -478,13 +498,17 @@ def _smart_truncate_korean(text: str, max_len: int) -> str:
                 cut = idx
                 break
         if cut > max_len // 2:
-            return _trim_dangling_particles(window[:cut].rstrip(" ,."))
+            return _finish_cut(text, window[:cut])
 
     # Fall back to last space
     if " " in window:
-        return _trim_dangling_particles(window.rsplit(" ", 1)[0].rstrip(" ,."))
+        return _finish_cut(text, window.rsplit(" ", 1)[0])
 
-    return _trim_dangling_particles(_slice_keep_numbers(text, max_len).rstrip(" ,."))
+    return _finish_cut(text, _slice_keep_numbers(text, max_len))
+
+
+# Longest headline fragment used in a digest title.
+_TITLE_PHRASE_MAX_LEN = 26
 
 
 def _extract_digest_title_phrases(
@@ -501,8 +525,8 @@ def _extract_digest_title_phrases(
 
         if len(candidate) < 8:
             candidate = raw_title.strip(" ,.")
-        if len(candidate) > 26:
-            candidate = _smart_truncate_korean(candidate, max_len=26)
+        if len(candidate) > _TITLE_PHRASE_MAX_LEN:
+            candidate = _smart_truncate_korean(candidate, _TITLE_PHRASE_MAX_LEN)
 
         # Trim dangling Korean particles (cut back to last noun)
         candidate = _trim_dangling_particles(candidate, min_len=6)
@@ -947,6 +971,11 @@ def _has_batchim(char: str) -> bool:
     return (code % 28) != 0
 
 
+# A keyword that is only a dotted token (".sl") is a piece of a list the length
+# cut broke up ("공격자들이 .gh, .sl, .as 레지스트리를 탈취해").
+_DOTTED_FRAGMENT_RE = re.compile(r"\.\w+")
+
+
 def _title_quality_score(title: str) -> int:
     """제목 품질 점수 (0-100). 낮을수록 나쁨."""
     score = 100
@@ -957,6 +986,8 @@ def _title_quality_score(title: str) -> int:
             score -= 20
         elif _TRAILING_COUNT_RE.search(stripped):
             score -= 15
+        if _DOTTED_FRAGMENT_RE.fullmatch(stripped):
+            score -= 25
     # Too many commas = keyword soup
     comma_count = len(_split_keyword_segments(title)) - 1
     if comma_count > 4:

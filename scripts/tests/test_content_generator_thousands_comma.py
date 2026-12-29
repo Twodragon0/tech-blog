@@ -6,6 +6,7 @@ import pytest
 from news.content_generator import (
     _build_clean_description,
     _build_clean_image_alt,
+    _build_digest_title,
     _clean_title_keywords_segments,
     _slice_keep_numbers,
     _smart_truncate_korean,
@@ -165,3 +166,48 @@ def test_slice_keeps_number_before_keyword_comma():
 )
 def test_trailing_count_with_decimal_group_removed_whole(text):
     assert _trim_dangling_particles(text) == "누적유출량"
+
+
+@pytest.mark.parametrize("max_len", range(10, len(NEXI)))
+def test_cut_never_leaves_an_orphan_qualifier(max_len):
+    assert not _smart_truncate_korean(NEXI, max_len).endswith("약")
+
+
+@pytest.mark.parametrize(
+    "text, max_len, expected",
+    [
+        (NEXI, 26, "Nexi 유출로 일부 CVV 포함"),
+        ("신규 침해 사고로 고객 총 32,000명 피해", 16, "신규 침해 사고로 고객"),
+        (
+            "온라인에서 유통되는 가짜 약 판매 조직 적발",
+            16,
+            "온라인에서 유통되는 가짜 약",
+        ),
+    ],
+)
+def test_qualifier_goes_only_with_its_number(text, max_len, expected):
+    assert _smart_truncate_korean(text, max_len) == expected
+
+
+def test_trailing_count_takes_its_qualifier():
+    assert (
+        _trim_dangling_particles("누적 유출량 기록 약 42,000GB") == "누적 유출량 기록"
+    )
+
+
+def _items(*titles):
+    return [
+        {"title": t, "title_ko": t, "source_name": "S", "category": "security"}
+        for t in titles
+    ]
+
+
+def test_dotted_list_fragment_falls_back_to_labels():
+    title = _build_digest_title(
+        _items(
+            "공격자들이 .gh, .sl, .as 레지스트리를 탈취해 Google 도메인 인증서를 발급받아",
+            "8개의 악성 npm 패키지, 40,767회 다운로드되어 Overlord RAT와 Stealer 유포",
+            "AI 취약점 하네스 구성하기, Part 2: 스티어링 파일",
+        )
+    )
+    assert ".gh" not in title and ".sl" not in title
