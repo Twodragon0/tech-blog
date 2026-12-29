@@ -80,12 +80,33 @@ def test_highlight_titles_are_a_source() -> None:
     assert metadata_number_cuts(fields) == ["image_alt"]
 
 
-def test_bare_head_as_a_keyword_item_is_flagged() -> None:
+@pytest.mark.parametrize(
+    ("value", "flagged"),
+    [
+        ("FakeGit, 7, WebDAV, Amazon GuardDuty - security digest overview", True),
+        ("FakeGit,7,WebDAV", True),
+        ("FakeGit, 7 , WebDAV", True),
+        ("WebDAV, FakeGit, 7", True),
+        ("FakeGit, 7,600개 저장소", False),  # whole count kept
+        ("7, WebDAV", False),  # first item: nothing ties it to the source
+        ("Windows, 7, Server 지원", False),  # item before is not in the source
+        ("FakeGit 6, 7, 8 버전", False),  # version list
+    ],
+)
+def test_bare_head_keyword_item(value: str, flagged: bool) -> None:
     fields = {
         "excerpt": "FakeGit 캠페인, 7,600개 GitHub 저장소 이용해",
-        "image_alt": "FakeGit, 7, WebDAV, Amazon GuardDuty - security digest overview",
+        "image_alt": value,
     }
-    assert metadata_number_cuts(fields) == ["image_alt"]
+    assert metadata_number_cuts(fields) == (["image_alt"] if flagged else [])
+
+
+def test_version_list_is_not_flagged() -> None:
+    fields = {
+        "excerpt": "Windows 10 사용자 피해 11,000건",
+        "description": "Windows 10, 11, Server 2022 지원",
+    }
+    assert metadata_number_cuts(fields) == []
 
 
 def test_alt_suffix_and_larger_number_do_not_hide_a_cut() -> None:

@@ -30,6 +30,23 @@ def _words_before(text: str, number: str) -> set[str]:
     return {w for m in re.finditer(pattern, text) if (w := m.group(1).strip(_PUNCT))}
 
 
+def _bare_head_item(value: str, head: str, source_words: set[str]) -> bool:
+    """True when head is a whole keyword item right after an item from the source.
+
+    "FakeGit, 7, WebDAV" for 7,600. The item before must come from the source
+    and not end in a digit, so version lists ("Windows 10, 11") stay clean. A
+    head in the first item has no such evidence and is left alone.
+    """
+    items = [item.strip() for item in _KEYWORD_COMMA_RE.split(value)]
+    return any(
+        item == head
+        and previous
+        and not previous[-1].isdigit()
+        and {w.strip(_PUNCT) for w in previous.split()} <= source_words
+        for previous, item in zip(items, items[1:])
+    )
+
+
 def metadata_number_cuts(fields: dict) -> list[str]:
     """Names of description/image_alt fields that keep only the head of a count.
 
@@ -38,7 +55,7 @@ def metadata_number_cuts(fields: dict) -> list[str]:
     count, the field lacks that whole number, and the field has its first group
     followed by a cut marker, and one of: the same word before it as in that
     source, the remaining digits after it ("24, 650"), or nothing else in its
-    comma-separated item ("FakeGit, 7, WebDAV" for 7,600).
+    keyword item (see _bare_head_item).
     """
     sources = [str(fields.get("excerpt") or "")]
     card = fields.get("summary_card")
@@ -48,27 +65,28 @@ def metadata_number_cuts(fields: dict) -> list[str]:
                 sources.append(str(item.get("title") or ""))
     grouped = {}
     for source in sources:
+        words = {w.strip(_PUNCT) for w in source.split()}
         for number in _numbers(source):
             if "," in number:
-                grouped.setdefault(number, set()).update(_words_before(source, number))
+                before, contexts = grouped.setdefault(number, (set(), []))
+                before.update(_words_before(source, number))
+                contexts.append(words)
     cut = []
     for name in ("description", "image_alt"):
         value = fields.get(name)
         if not isinstance(value, str):
             continue
         have = _numbers(value)
-        for number, before in sorted(grouped.items()):
+        for number, (before, contexts) in sorted(grouped.items()):
             if number in have:
                 continue
             head, rest = number.split(",", 1)
             marker = rf"(\S*)\s*(?<![\d,.]){head}{_CUT_MARKER}"
             if any(
                 m.group(1).strip(_PUNCT) in before
-                # A keyword item that is only the head: "FakeGit, 7, WebDAV".
-                or (m.group(1).endswith(",") and value[m.end() :][:1] in ("", ","))
                 or re.match(rf",\s*{rest.split(',', 1)[0]}(?!\d)", value[m.end() :])
                 for m in re.finditer(marker, value)
-            ):
+            ) or any(_bare_head_item(value, head, words) for words in contexts):
                 cut.append(name)
                 break
     return cut
