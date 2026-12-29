@@ -230,10 +230,16 @@ def test_dotted_list_fragment_falls_back_to_labels(others):
 
 
 @pytest.mark.parametrize(
-    "headline", ["Microsoft .NET 긴급 패치 배포", "윈도우, .NET, 오피스 보안 업데이트"]
+    "headline, kept",
+    [
+        ("Microsoft .NET 긴급 패치 배포", ".NET"),
+        ("윈도우, .NET, 오피스 보안 업데이트", ".NET"),
+        ("차단 대상 .exe, .dll, .bat 확장자", ".bat 확장자"),
+        ("메일 첨부 차단 대상 .exe, .dll", ".exe, .dll"),  # whole headline
+    ],
 )
-def test_dotted_product_name_is_kept(headline):
-    assert ".NET" in _build_digest_title(_items(headline, "새로운 랜섬웨어 공격 발견"))
+def test_complete_dotted_names_are_kept(headline, kept):
+    assert kept in _build_digest_title(_items(headline, "새로운 랜섬웨어 공격 발견"))
 
 
 @pytest.mark.parametrize("pad", range(0, 26))

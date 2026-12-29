@@ -979,17 +979,28 @@ def _has_batchim(char: str) -> bool:
     return (code % 28) != 0
 
 
-# Two dotted tokens in a row, the second a whole keyword: ".gh, .sl".
-_BROKEN_DOTTED_LIST_RE = re.compile(r"(?<!\S)\.\w+\s*,\s*\.\w+\s*(?:,|$)")
+_DOTTED_LIST_TAIL_RE = re.compile(r"(?<!\S)\.\w+\s*,\s*\.\w+$")
 
 
-def _has_dotted_fragment(title: str) -> bool:
-    """True when title holds a dotted list the length cut broke up.
+def _cut_dotted_list(phrases: List[str], news_items: List[Dict]) -> bool:
+    """True when a phrase stops in the middle of its headline's dotted list.
 
-    "공격자들이 .gh, .sl" (from ".gh, .sl, .as 레지스트리를 탈취해") reads as noise
-    whatever its score. A lone ".NET" keyword is a product name and is fine.
+    "공격자들이 .gh, .sl" from "공격자들이 .gh, .sl, .as 레지스트리를 탈취해" reads as
+    noise whatever its score. The headline has to go on with a comma, so a whole
+    list (".exe, .dll, .bat 확장자") or a lone ".NET" is not affected.
     """
-    return bool(_BROKEN_DOTTED_LIST_RE.search(title))
+    cut = [p for p in phrases if _DOTTED_LIST_TAIL_RE.search(p)]
+    if not cut:
+        return False
+    headlines = [
+        re.sub(r"\s+", " ", _korean_display_title(item, max_len=72)).strip()
+        for item in news_items[:8]
+    ]
+    return any(
+        h.startswith(p) and h[len(p) :].lstrip().startswith(",")
+        for p in cut
+        for h in headlines
+    )
 
 
 def _title_quality_score(title: str) -> int:
@@ -1089,7 +1100,7 @@ def _build_digest_title(news_items: List[Dict], mode: str = "security") -> str:
         score = _title_quality_score(title)
         logging.info(f"[Title QA] score={score} title={title!r}")
         # Quality gate: reject low-quality titles
-        if score < 50 or _has_dotted_fragment(title):
+        if score < 50 or _cut_dotted_list(headline_phrases, news_items):
             label_title = ", ".join(_extract_digest_title_labels(news_items, mode=mode))
             if label_title:
                 fallback = _drop_orphan_qualifier(
