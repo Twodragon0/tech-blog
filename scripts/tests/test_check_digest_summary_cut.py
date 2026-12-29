@@ -43,6 +43,7 @@ def test_table_and_broken_front_matter(tmp_path: Path) -> None:
 
 
 def test_numbers_keep_groups_and_split_keyword_commas() -> None:
+    assert _numbers("키워드,429건") == {"429"}
     assert _numbers("약 42,000건, 1,234,567명, 429,5분, 2026년") == {
         "42,000",
         "1,234,567",
@@ -79,6 +80,15 @@ def test_highlight_titles_are_a_source() -> None:
     assert metadata_number_cuts(fields) == ["image_alt"]
 
 
+def test_alt_suffix_and_larger_number_do_not_hide_a_cut() -> None:
+    fields = {
+        "excerpt": EXCERPT_1227,
+        # "142,000" contains "42,000" as a substring but is another count.
+        "image_alt": "표지: 142,000건 중 약 42 관련 주요 소식 요약 이미지",
+    }
+    assert metadata_number_cuts(fields) == ["image_alt"]
+
+
 @pytest.mark.parametrize(
     "value",
     [
@@ -86,17 +96,20 @@ def test_highlight_titles_are_a_source() -> None:
         "2026년 04월 14일 보안 뉴스",  # date digit equals the head of 14,739
         "AWS 2025 SOC 1, System 보고서",  # same head after a different word
         "Kimsuky 1,500대 감염과 기타",  # full number present
+        "AWS SOC 1, System 보고서",  # head with no matching word before it
+        "2026-12-14, 뉴스",  # date part equals the head of 14,739
+        "14 등급 안내",  # head followed by a list ending
     ],
 )
 def test_coincidental_heads_are_not_flagged(value: str) -> None:
     fields = {
-        "excerpt": "Kimsuky 약 1,500대, 14,739건, 감사 대상 1,570개 확인.",
+        "excerpt": "1,500명 대상, Kimsuky 약 1,500대, 14,739건, 감사 대상 1,570개 확인.",
         "description": value,
     }
     assert metadata_number_cuts(fields) == []
 
 
-def test_main_blocks_on_metadata_cut(tmp_path: Path, capsys) -> None:
+def test_main_warns_on_metadata_cut(tmp_path: Path, capsys) -> None:
     post = tmp_path / "2026-12-27-X_Weekly_Digest.md"
     post.write_text(
         "---\n"
@@ -110,9 +123,10 @@ def test_main_blocks_on_metadata_cut(tmp_path: Path, capsys) -> None:
         + "---\nbody\n",
         encoding="utf-8",
     )
-    assert main(post) == 1
+    assert main(post) == 0  # advisory until the generator fix ships
     out = capsys.readouterr().out
-    assert "::error::description keeps only part of a count" in out
+    assert "::warning::description keeps only part of a count" in out
+    assert "::error::" not in out
     assert "42,000" not in out  # do not echo post text into the job log
 
 

@@ -10,9 +10,14 @@ from scripts.digest_quality_report import check_file
 
 # A whole number: 42,000 / 1,234,567 / 15. A comma joins groups only before
 # exactly three digits; "429,5분" is two tokens.
-_KEYWORD_COMMA_RE = re.compile(r",(?!\d{3}(?!\d))")
+# A comma between a digit and exactly three digits groups a number (42,000);
+# any other comma separates keywords ("키워드,429건", "429,5분").
+_KEYWORD_COMMA_RE = re.compile(r"(?<!\d),|,(?!\d{3}(?!\d))")
 _NUMBER_RE = re.compile(r"(?<![\d,])\d{1,3}(?:,\d{3})+(?!\d)|(?<![\d,])\d+")
 _PUNCT = ",.:;()[]\"'‘’“”"
+# What follows a count head when the generator cut it: a keyword comma, a
+# joining particle, a list ending, the alt-text suffix, or the field end.
+_CUT_MARKER = r"(?=,(?!\d{3}(?!\d))|와|과| 등| 관련|$)"
 
 
 def _numbers(text: str) -> set[str]:
@@ -20,44 +25,45 @@ def _numbers(text: str) -> set[str]:
 
 
 def _words_before(text: str, number: str) -> set[str]:
-    """Words directly before each occurrence of number ("" at a phrase start)."""
-    pattern = rf"(\S*)\s*(?<![\d,]){re.escape(number)}(?!\d)"
-    return {m.group(1).strip(_PUNCT) for m in re.finditer(pattern, text)}
+    """Non-empty words directly before each occurrence of number in text."""
+    pattern = rf"(\S+)\s+(?<![\d,]){re.escape(number)}(?!\d)"
+    return {w for m in re.finditer(pattern, text) if (w := m.group(1).strip(_PUNCT))}
 
 
 def metadata_number_cuts(fields: dict) -> list[str]:
     """Names of description/image_alt fields that keep only the head of a count.
 
     The 2026-12-27 digest shipped "약 42," and "약 42와" for 42,000. A field is
-    flagged when the excerpt or a highlight title has a grouped count, the field
-    lacks it, and the field has its first group followed by a cut marker
-    (a keyword comma, 와/과, " 등" or the end) in the same spot: after the same
-    word as in the source, at a phrase start, or right before the remaining
-    digits ("24, 650"). Measured on 321 digests: 7 real cuts, 0 false hits.
+    flagged when a source (the excerpt or one highlight title) has a grouped
+    count, the field lacks that whole number, and the field has its first group
+    followed by a cut marker either after the same word as in that source or
+    right before the remaining digits ("24, 650").
     """
-    parts = [fields.get("excerpt") or ""]
+    sources = [str(fields.get("excerpt") or "")]
     card = fields.get("summary_card")
     if isinstance(card, dict):
         for item in card.get("highlights") or []:
             if isinstance(item, dict):
-                parts.append(str(item.get("title") or ""))
-    source = " ".join(str(p) for p in parts)
-    grouped = sorted(n for n in _numbers(source) if "," in n)
+                sources.append(str(item.get("title") or ""))
+    grouped = {}
+    for source in sources:
+        for number in _numbers(source):
+            if "," in number:
+                grouped.setdefault(number, set()).update(_words_before(source, number))
     cut = []
     for name in ("description", "image_alt"):
         value = fields.get(name)
         if not isinstance(value, str):
             continue
-        for number in grouped:
-            if number in value:
+        have = _numbers(value)
+        for number, before in sorted(grouped.items()):
+            if number in have:
                 continue
             head, rest = number.split(",", 1)
-            before = _words_before(source, number)
-            marker = rf"(\S*)\s*(?<![\d,.]){head}(?=,(?!\d{{3}}(?!\d))|와|과| 등|$)"
+            marker = rf"(\S*)\s*(?<![\d,.]){head}{_CUT_MARKER}"
             if any(
                 m.group(1).strip(_PUNCT) in before
-                or "" in before
-                or re.match(rf",\s*{rest.split(',', 1)[0]}", value[m.end() :])
+                or re.match(rf",\s*{rest.split(',', 1)[0]}(?!\d)", value[m.end() :])
                 for m in re.finditer(marker, value)
             ):
                 cut.append(name)
@@ -110,11 +116,18 @@ def main(post: Path) -> int:
         if flag.startswith("excerpt_"):
             print(f"::warning::Review possible summary cut ({flag}).")
         elif flag.startswith("metadata_number_cut:"):
+            # Advisory until the generator fix (#925) has shipped: a hit here
+            # is the known keyword-split defect, and blocking would drop the
+            # day's digest with no retry.
             field = flag.partition(":")[2]
-            print(f"::error::{field} keeps only part of a count from the excerpt.")
+            print(
+                f"::warning::{field} keeps only part of a count "
+                "from the excerpt or a highlight title."
+            )
         else:
             print(f"::error::Unresolved summary truncation ({flag}).")
-    return int(any(not flag.startswith("excerpt_") for flag in flags))
+    advisory = ("excerpt_", "metadata_number_cut:")
+    return int(any(not flag.startswith(advisory) for flag in flags))
 
 
 if __name__ == "__main__":
