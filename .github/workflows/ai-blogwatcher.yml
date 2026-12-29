@@ -588,7 +588,7 @@ jobs:
           # block skips the day's digest with no retry, so this stays advisory
           # until the generator fix ships. Excerpt boundary hits also warn: a
           # full sentence can land on 150/200. Measured on 321 digests: 0 table
-          # hits in the last 49, metadata rule 7 real cuts and 0 false hits.
+          # hits in the last 49, metadata rule 8 real cuts and 0 false hits.
           # No self-heal: a block means the generator regressed.
           python3 -m scripts.check_digest_summary_cut "$POST_FILE"
 

@@ -80,6 +80,14 @@ def test_highlight_titles_are_a_source() -> None:
     assert metadata_number_cuts(fields) == ["image_alt"]
 
 
+def test_bare_head_as_a_keyword_item_is_flagged() -> None:
+    fields = {
+        "excerpt": "FakeGit 캠페인, 7,600개 GitHub 저장소 이용해",
+        "image_alt": "FakeGit, 7, WebDAV, Amazon GuardDuty - security digest overview",
+    }
+    assert metadata_number_cuts(fields) == ["image_alt"]
+
+
 def test_alt_suffix_and_larger_number_do_not_hide_a_cut() -> None:
     fields = {
         "excerpt": EXCERPT_1227,
@@ -99,6 +107,8 @@ def test_alt_suffix_and_larger_number_do_not_hide_a_cut() -> None:
         "AWS SOC 1, System 보고서",  # head with no matching word before it
         "2026-12-14, 뉴스",  # date part equals the head of 14,739
         "14 등급 안내",  # head followed by a list ending
+        "보안 뉴스, 14건, WebDAV",  # item has a unit, so it is its own count
+        "보안 뉴스, 14 등 요약",  # item is more than the bare head
     ],
 )
 def test_coincidental_heads_are_not_flagged(value: str) -> None:

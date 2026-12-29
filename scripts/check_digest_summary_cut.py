@@ -36,8 +36,9 @@ def metadata_number_cuts(fields: dict) -> list[str]:
     The 2026-12-27 digest shipped "약 42," and "약 42와" for 42,000. A field is
     flagged when a source (the excerpt or one highlight title) has a grouped
     count, the field lacks that whole number, and the field has its first group
-    followed by a cut marker either after the same word as in that source or
-    right before the remaining digits ("24, 650").
+    followed by a cut marker, and one of: the same word before it as in that
+    source, the remaining digits after it ("24, 650"), or nothing else in its
+    comma-separated item ("FakeGit, 7, WebDAV" for 7,600).
     """
     sources = [str(fields.get("excerpt") or "")]
     card = fields.get("summary_card")
@@ -63,6 +64,8 @@ def metadata_number_cuts(fields: dict) -> list[str]:
             marker = rf"(\S*)\s*(?<![\d,.]){head}{_CUT_MARKER}"
             if any(
                 m.group(1).strip(_PUNCT) in before
+                # A keyword item that is only the head: "FakeGit, 7, WebDAV".
+                or (m.group(1).endswith(",") and value[m.end() :][:1] in ("", ","))
                 or re.match(rf",\s*{rest.split(',', 1)[0]}(?!\d)", value[m.end() :])
                 for m in re.finditer(marker, value)
             ):
