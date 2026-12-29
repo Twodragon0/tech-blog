@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-28T16:40:18.907612+00:00",
+  "updated_at": "2026-12-29T15:01:47.066060+00:00",
   "entries": [
-    {
-      "url": "https://asec.ahnlab.com/ko/97128/",
-      "title": "2026년 11월 다크웹 이슈 동향 보고서",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://asec.ahnlab.com/ko/97130/",
-      "title": "2026년 11월 다크웹 위협 행위자 동향 보고서",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://asec.ahnlab.com/ko/97129/",
-      "title": "2026년 11월 다크웹 침해사고 동향 보고서",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
-      "title": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authenti",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
-      "title": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedo",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://openai.com/index/norad-tracks-santa-2026",
-      "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://openai.com/index/meet-skydive",
-      "title": "Meet Skydive",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://openai.com/index/is-insurance-the-answer",
-      "title": "Is insurance the answer?",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
-      "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
-      "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/how-dataflow-streaming-engine-rebuilt-shuffle-and-state-commits/",
-      "title": "Under the hood of Dataflow Streaming: Rebuilding shuffle delivery and state comm",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/networking/gke-granular-nat/",
-      "title": "GKE granular NAT: Predictable egress IPs for every namespace, with no proxy flee",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent/",
-      "title": "How Pyl.Tech automated its project delivery governance with the Gemini agent",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/media-entertainment/why-fast-wrong-answers-break-autonomous-ai-and-the-right-approach-to-fix-it/",
-      "title": "Why “fast wrong answers” break autonomous AI — and the right approach to fix it",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/",
-      "title": "AWS Ops Agent for FinOps (preview): Analyze costs across your organization in AW",
-      "published_date": "2026-12-15",
-      "expires_at": "2026-12-22T01:44:12.521920+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
       "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
@@ -1164,6 +1074,96 @@
       "title": "Vietnam grants first crypto exchange license to SCEX",
       "published_date": "2026-12-29",
       "expires_at": "2027-01-04T16:40:18.907421+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+      "title": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IP",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+      "title": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers ",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+      "title": "A Defensive Framework to Mitigate Agentic Attacks",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+      "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type and Rocket Softw",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://feeds.fortinet.com/~/978196715/0/fortinet/blog/threat-research~Portuguese-PopUp-Campaign-Uses-Browser-Extensions-to-Steal-Financial-Data",
+      "title": "Portuguese Pop-Up Campaign Uses Browser Extensions to Steal Financial Data",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+      "title": "Astryx: Building a Design System With the Community",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
+      "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Cata",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+      "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Am",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://www.coindesk.com/tech/2026/12/29/crypto-mining-campaign-that-fooled-chatgpt-now-targets-claude-code-and-cursor-logins",
+      "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor lo",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
+      "title": "Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, l",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/business/how-bitcoin-backed-loans-and-sba-loans",
+      "title": "How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Of",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/news/vietnam-grants-scex-its-first-crypto-exchange-license-as-domestic-investors-face-six-month-deadline",
+      "title": "Vietnam Grants SCEX Its First Crypto Exchange License as Domestic Investors Face",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/news/putin-signs-law-making-illegal-crypto-min",
+      "title": "Putin Signs Law Making Illegal Crypto Mining in Russia a Crime, With Prison Term",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/news/south-koreas-nis-puts-north-koreas-2026",
+      "title": "North Korea Steals Record $6.96 Billion in Crypto in 2026, South Korean Intellig",
+      "published_date": "2026-12-30",
+      "expires_at": "2027-01-05T15:01:47.065988+00:00"
     }
   ]
 }
