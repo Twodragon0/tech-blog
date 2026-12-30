@@ -520,9 +520,19 @@ _TITLE_PHRASE_MAX_LEN = 26
 # Extra room, only to finish a grouped count that the limit would cut.
 _TITLE_COUNT_EXTRA_LEN = 10
 _GROUPED_COUNT_RE = re.compile(
-    r"(?<![\d,.])\d{1,3}(?:,\d{3})+"
+    r"(?<![\d,.])(?:\d+(?:조|억)\s?)?\d{1,3}(?:,\d{3})+"
     r"(?:(?:만|억|조)?\s?(?:달러|원)|건|명|개|곳|대|회|종|편)"
 )
+
+
+def _slice_title(title: str, max_len: int) -> str:
+    """title[:max_len] without a partial count: "3,300만 달러" never ends as "3,300"."""
+    head = _slice_keep_numbers(title, max_len)
+    for count in _GROUPED_COUNT_RE.finditer(title):
+        if count.start() < len(head) < count.end():
+            head = title[: count.start()]
+            break
+    return _drop_orphan_qualifier(title, head)
 
 
 def _truncate_title_phrase(text: str) -> str:
@@ -936,16 +946,19 @@ def _build_clean_description(
 def _join_with_and(topics: List[str]) -> str:
     """Join topics with 와/과 by the last sound of the word before.
 
-    Hangul and digits have a known reading. A Latin word does not (npm ends in a
-    consonant sound, Linux is read 리눅스), so it takes 및, which never changes.
+    Hangul, digits and % (퍼센트) have a known reading. A Latin word does not (npm
+    ends in a consonant sound, Linux is read 리눅스), so it and any other symbol
+    take 및, which never changes.
     """
     joined = topics[0]
     for topic in topics[1:]:
-        last = re.sub(r"[^0-9A-Za-z가-힣]+$", "", joined)[-1:]
+        last = re.sub(r"[\s'\"’”)\]}>」』]+$", "", joined)[-1:]
         if re.fullmatch(r"[가-힣]", last):
             joined += "과 " if _has_batchim(last) else "와 "
         elif last.isdigit():
             joined += "와 " if last in "2459" else "과 "
+        elif last == "%":
+            joined += "와 "
         else:
             joined += " 및 "
         joined += topic
@@ -1151,15 +1164,13 @@ def _build_digest_title(news_items: List[Dict], mode: str = "security") -> str:
         if score < 50 or _cut_dotted_list(headline_phrases, news_items):
             label_title = ", ".join(_extract_digest_title_labels(news_items, mode=mode))
             if label_title:
-                fallback = _drop_orphan_qualifier(
-                    label_title, _slice_keep_numbers(label_title, 80)
-                )
+                fallback = _slice_title(label_title, 80)
                 logging.warning(f"[Title QA] fallback={fallback!r} (score {score})")
                 return fallback
         if len(title) <= 80:
             return title
         # Over 80 chars: trim at word boundary rather than silently falling through
-        trimmed = _drop_orphan_qualifier(title, _slice_keep_numbers(title, 77))
+        trimmed = _slice_title(title, 77)
         logging.info(f"[Title QA] trimmed to 80 chars: {trimmed!r}")
         return trimmed
 
