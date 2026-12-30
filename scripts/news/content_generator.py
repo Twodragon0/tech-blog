@@ -525,6 +525,15 @@ _GROUPED_COUNT_RE = re.compile(
 )
 
 
+# What may follow a count that keeps its meaning when the phrase stops there:
+# nothing, 의, 이상, 규모, or a noun with 의 ("42,000건 거래의"). An allow list,
+# because "1,000건→2,500건", "1,000명 미만" or "1,000건 감소" would mislead.
+_COUNT_STANDS_ALONE_RE = re.compile(
+    r"$|의\s|\s?이상(?:의|\s|$)|\s?규모(?:의|\s|$)"
+    r"|\s(?!(?:미만|이하|이내|미달|안팎|내외|감소|증가)의)[가-힣]+의\s"
+)
+
+
 def _slice_title(title: str, max_len: int) -> str:
     """title[:max_len] without a partial count: "3,300만 달러" never ends as "3,300"."""
     head = _slice_keep_numbers(title, max_len)
@@ -540,8 +549,7 @@ def _truncate_title_phrase(text: str) -> str:
 
     "Nexi 유출로 일부 CVV 포함 약 42,000건" is 28 characters: the plain cut drops
     the number, which is the news. A count behind a keyword comma belongs to
-    another phrase, and one before 에서/부터 is the old value of a change
-    ("1,000만 달러에서 3,000만 달러로"); neither gets extra room.
+    another phrase and gets no extra room.
     """
     phrase = _smart_truncate_korean(text, _TITLE_PHRASE_MAX_LEN)
     if not text.startswith(phrase):
@@ -552,7 +560,7 @@ def _truncate_title_phrase(text: str) -> str:
         and count.start() <= _TITLE_PHRASE_MAX_LEN
         and count.end() <= _TITLE_PHRASE_MAX_LEN + _TITLE_COUNT_EXTRA_LEN
         and not re.search(r"[,;:—|.!?]", text[len(phrase) : count.start()])
-        and not re.match(r"에서|부터", text[count.end() :])
+        and _COUNT_STANDS_ALONE_RE.match(text, count.end())
     ):
         return text[: count.end()]
     return phrase

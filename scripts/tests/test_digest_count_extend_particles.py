@@ -32,11 +32,6 @@ from news.content_generator import (
             "8개의 악성 npm 패키지, 40,767회 다운로드되어 Overlord RAT 유포",
             "8개의 악성 npm 패키지",
         ),
-        # The old value of a change must not read as the current one.
-        (
-            "국내 기업 랜섬웨어 피해액 연간 1,000만 달러에서 3,000만 달러로 급증",
-            "국내 기업 랜섬웨어 피해액 연간",
-        ),
         # The count starts past the limit.
         (
             "투자 사기가 Android 루팅과 지갑 앱을 노리는 멀웨어로 15,000명 피해",
@@ -46,6 +41,32 @@ from news.content_generator import (
 )
 def test_phrase_finishes_a_count_at_the_limit(text, expected):
     assert _truncate_title_phrase(text) == expected
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "에서 3,000명으로 급증",
+        "→2,500명 급증",
+        "~5,000명 추정",
+        " 미만으로 확인",
+        " 미만의 소규모 사고",
+        " 감소",
+        " 중 절반만 통지",
+        "보다 적어",
+    ],
+)
+def test_no_extension_when_the_rest_changes_the_meaning(tail):
+    head = "국내 주요 금융기관 개인정보 유출 피해"
+    assert _truncate_title_phrase(f"{head} 1,000명{tail}") == head
+
+
+@pytest.mark.parametrize(
+    "tail", ["의 고객 정보 유출", " 이상의 신용카드", " 규모의 사고", " 고객의 정보"]
+)
+def test_extension_when_the_count_stands_alone(tail):
+    head = "국내 주요 금융기관 개인정보 유출 피해"
+    assert _truncate_title_phrase(f"{head} 1,000명{tail}") == f"{head} 1,000명"
 
 
 @pytest.mark.parametrize("pad", range(0, 40))
