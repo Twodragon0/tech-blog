@@ -517,6 +517,33 @@ def _smart_truncate_korean(text: str, max_len: int) -> str:
 
 # Longest headline fragment used in a digest title.
 _TITLE_PHRASE_MAX_LEN = 26
+# Extra room, only to finish a grouped count that the limit would cut.
+_TITLE_COUNT_EXTRA_LEN = 10
+_GROUPED_COUNT_RE = re.compile(
+    r"(?<![\d,.])\d{1,3}(?:,\d{3})+"
+    r"(?:(?:만|억|조)?\s?(?:달러|원)|건|명|개|곳|대|회|종|편)"
+)
+
+
+def _truncate_title_phrase(text: str) -> str:
+    """Cut a headline to the phrase limit, finishing a count at the boundary.
+
+    "Nexi 유출로 일부 CVV 포함 약 42,000건" is 28 characters: the plain cut drops
+    the number, which is the news. A count behind a keyword comma belongs to
+    another phrase and gets no extra room.
+    """
+    phrase = _smart_truncate_korean(text, _TITLE_PHRASE_MAX_LEN)
+    if not text.startswith(phrase):
+        return phrase
+    count = _GROUPED_COUNT_RE.search(text, len(phrase))
+    if (
+        count
+        and count.start() <= _TITLE_PHRASE_MAX_LEN
+        and count.end() <= _TITLE_PHRASE_MAX_LEN + _TITLE_COUNT_EXTRA_LEN
+        and not re.search(r"[,;:—|.!?]", text[len(phrase) : count.start()])
+    ):
+        return text[: count.end()]
+    return phrase
 
 
 def _extract_digest_title_phrases(
@@ -534,7 +561,7 @@ def _extract_digest_title_phrases(
         if len(candidate) < 8:
             candidate = raw_title.strip(" ,.")
         if len(candidate) > _TITLE_PHRASE_MAX_LEN:
-            candidate = _smart_truncate_korean(candidate, _TITLE_PHRASE_MAX_LEN)
+            candidate = _truncate_title_phrase(candidate)
 
         # Trim dangling Korean particles (cut back to last noun)
         candidate = _trim_dangling_particles(candidate, min_len=6)
@@ -906,6 +933,25 @@ def _build_clean_description(
     return _normalize_korean_verb_endings(desc[:300])
 
 
+def _join_with_and(topics: List[str]) -> str:
+    """Join topics with 와/과 by the last sound of the word before.
+
+    Hangul and digits have a known reading. A Latin word does not (npm ends in a
+    consonant sound, Linux is read 리눅스), so it takes 및, which never changes.
+    """
+    joined = topics[0]
+    for topic in topics[1:]:
+        last = re.sub(r"[^0-9A-Za-z가-힣]+$", "", joined)[-1:]
+        if re.fullmatch(r"[가-힣]", last):
+            joined += "과 " if _has_batchim(last) else "와 "
+        elif last.isdigit():
+            joined += "와 " if last in "2459" else "과 "
+        else:
+            joined += " 및 "
+        joined += topic
+    return joined
+
+
 def _build_clean_image_alt(
     title_keywords: str,
     mode: str,
@@ -943,7 +989,9 @@ def _build_clean_image_alt(
             ):
                 cleaned_topics.append(context_topic)
 
-        topics_text = "와 ".join(cleaned_topics) if cleaned_topics else "핵심 보안 이슈"
+        topics_text = (
+            _join_with_and(cleaned_topics) if cleaned_topics else "핵심 보안 이슈"
+        )
         date_text = date_str.strip() or "이번 주"
         date_match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", date_text)
         if date_match:
