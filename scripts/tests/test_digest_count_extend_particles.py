@@ -32,6 +32,11 @@ from news.content_generator import (
             "8개의 악성 npm 패키지, 40,767회 다운로드되어 Overlord RAT 유포",
             "8개의 악성 npm 패키지",
         ),
+        # The old value of a change must not read as the current one.
+        (
+            "국내 기업 랜섬웨어 피해액 연간 1,000만 달러에서 3,000만 달러로 급증",
+            "국내 기업 랜섬웨어 피해액 연간",
+        ),
         # The count starts past the limit.
         (
             "투자 사기가 Android 루팅과 지갑 앱을 노리는 멀웨어로 15,000명 피해",

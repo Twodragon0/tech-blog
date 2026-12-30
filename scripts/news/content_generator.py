@@ -540,7 +540,8 @@ def _truncate_title_phrase(text: str) -> str:
 
     "Nexi 유출로 일부 CVV 포함 약 42,000건" is 28 characters: the plain cut drops
     the number, which is the news. A count behind a keyword comma belongs to
-    another phrase and gets no extra room.
+    another phrase, and one before 에서/부터 is the old value of a change
+    ("1,000만 달러에서 3,000만 달러로"); neither gets extra room.
     """
     phrase = _smart_truncate_korean(text, _TITLE_PHRASE_MAX_LEN)
     if not text.startswith(phrase):
@@ -551,6 +552,7 @@ def _truncate_title_phrase(text: str) -> str:
         and count.start() <= _TITLE_PHRASE_MAX_LEN
         and count.end() <= _TITLE_PHRASE_MAX_LEN + _TITLE_COUNT_EXTRA_LEN
         and not re.search(r"[,;:—|.!?]", text[len(phrase) : count.start()])
+        and not re.match(r"에서|부터", text[count.end() :])
     ):
         return text[: count.end()]
     return phrase
