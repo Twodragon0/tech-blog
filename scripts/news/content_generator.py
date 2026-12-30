@@ -517,20 +517,10 @@ def _smart_truncate_korean(text: str, max_len: int) -> str:
 
 # Longest headline fragment used in a digest title.
 _TITLE_PHRASE_MAX_LEN = 26
-# Extra room, only to finish a grouped count that the limit would cut.
-_TITLE_COUNT_EXTRA_LEN = 10
+# A grouped count with its unit: "42,000건", "1억 3,300만 달러".
 _GROUPED_COUNT_RE = re.compile(
     r"(?<![\d,.])(?:\d+(?:조|억)\s?)?\d{1,3}(?:,\d{3})+"
     r"(?:(?:만|억|조)?\s?(?:달러|원)|건|명|개|곳|대|회|종|편)"
-)
-
-
-# What may follow a count that keeps its meaning when the phrase stops there:
-# nothing, 의, 이상, 규모, or a noun with 의 ("42,000건 거래의"). An allow list,
-# because "1,000건→2,500건", "1,000명 미만" or "1,000건 감소" would mislead.
-_COUNT_STANDS_ALONE_RE = re.compile(
-    r"$|의\s|\s?이상(?:의|\s|$)|\s?규모(?:의|\s|$)"
-    r"|\s(?!(?:미만|이하|이내|미달|안팎|내외|감소|증가)의)[가-힣]+의\s"
 )
 
 
@@ -542,28 +532,6 @@ def _slice_title(title: str, max_len: int) -> str:
             head = title[: count.start()]
             break
     return _drop_orphan_qualifier(title, head)
-
-
-def _truncate_title_phrase(text: str) -> str:
-    """Cut a headline to the phrase limit, finishing a count at the boundary.
-
-    "Nexi 유출로 일부 CVV 포함 약 42,000건" is 28 characters: the plain cut drops
-    the number, which is the news. A count behind a keyword comma belongs to
-    another phrase and gets no extra room.
-    """
-    phrase = _smart_truncate_korean(text, _TITLE_PHRASE_MAX_LEN)
-    if not text.startswith(phrase):
-        return phrase
-    count = _GROUPED_COUNT_RE.search(text, len(phrase))
-    if (
-        count
-        and count.start() <= _TITLE_PHRASE_MAX_LEN
-        and count.end() <= _TITLE_PHRASE_MAX_LEN + _TITLE_COUNT_EXTRA_LEN
-        and not re.search(r"[,;:—|.!?]", text[len(phrase) : count.start()])
-        and _COUNT_STANDS_ALONE_RE.match(text, count.end())
-    ):
-        return text[: count.end()]
-    return phrase
 
 
 def _extract_digest_title_phrases(
@@ -581,7 +549,7 @@ def _extract_digest_title_phrases(
         if len(candidate) < 8:
             candidate = raw_title.strip(" ,.")
         if len(candidate) > _TITLE_PHRASE_MAX_LEN:
-            candidate = _truncate_title_phrase(candidate)
+            candidate = _smart_truncate_korean(candidate, _TITLE_PHRASE_MAX_LEN)
 
         # Trim dangling Korean particles (cut back to last noun)
         candidate = _trim_dangling_particles(candidate, min_len=6)
