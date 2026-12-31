@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, 
 author: Twodragon
 comments: true
 image: /assets/images/2026-08-15-Tech_Security_Weekly_Digest_AI_Security_Go_Cloud.svg
-image_alt: "보안 다이제스트 표지 (2026년 08월 15일): Anthropic의 AI 생성 텍스트 워터마크 계획과 3천만 유로 은행 사기 해커 체포 관련 주요 소식 요약 이미지"
+image_alt: "보안 다이제스트 표지 (2026년 08월 15일): AI 워터마크와 은행 사기 해커 체포 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 08월 15일 주간 보안 다이제스트: 클라우드·패치·AI 에이전트 (24건)"
