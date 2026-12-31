@@ -43,8 +43,8 @@ def test_table_and_broken_front_matter(tmp_path: Path) -> None:
 
 
 def test_numbers_keep_groups_and_split_keyword_commas() -> None:
-    assert _numbers("키워드,429건") == {"429"}
-    assert _numbers("약 42,000건, 1,234,567명, 429,5분, 2026년") == {
+    assert {m[0] for m in _numbers("키워드,429건")} == {"429"}
+    assert {m[0] for m in _numbers("약 42,000건, 1,234,567명, 429,5분, 2026년")} == {
         "42,000",
         "1,234,567",
         "429",
@@ -99,6 +99,39 @@ def test_bare_head_keyword_item(value: str, flagged: bool) -> None:
         "image_alt": value,
     }
     assert metadata_number_cuts(fields) == (["image_alt"] if flagged else [])
+
+
+@pytest.mark.parametrize(
+    ("title", "value", "flagged"),
+    [
+        ("OpenAI $1,100억 투자 유치", "FreePBX 감염, OpenAI $1 등 정리", True),
+        ("OpenAI US$1,100억 투자 유치", "OpenAI US$1, WebDAV", True),
+        ("OpenAI 투자, $1,100억 유치", "OpenAI, $1, WebDAV", True),  # bare item
+        ("OpenAI 투자, $1,100억 유치", "OpenAI, 1, WebDAV", True),  # alt drops "$"
+        ("OpenAI $1,100억 투자 유치", "OpenAI $1 등, 채용 1,100명", True),
+        ("OpenAI $1,100억 투자 유치", "OpenAI $1,100억 등 정리", False),
+        ("OpenAI $1,100억 투자 유치", "OpenAI 1 등 정리", False),  # no sign
+        ("OpenAI 1,100명 채용", "OpenAI $1 등 정리", False),  # a price, not the count
+        ("OpenAI 투자, 1,100명 채용", "OpenAI, $1, WebDAV", False),
+        ("OpenAI 1,100명 채용", "월 요금 $1, 100 관련", False),  # tail after a price
+        (
+            "채용,1,100명 OpenAI",
+            "FreePBX, 채용 1 등 정리",
+            True,
+        ),  # no space after comma
+        ("OpenAI 1,100명 채용", "OpenAI 1 등, 채용,1,100명", False),
+        ("OpenAI $1,100억 투자 유치", "OpenAI $1 등, 총 $1,100억", False),
+        ("AWS S3,100개 버킷 점검", "AWS S3, WebDAV 관련", False),  # product name
+        ("OpenAI $1,100억 투자 유치", "월 요금 $1 등 정리", False),  # other word before
+    ],
+)
+def test_currency_amounts(title: str, value: str, flagged: bool) -> None:
+    fields = {
+        "excerpt": "요약입니다.",
+        "summary_card": {"highlights": [{"title": title}]},
+        "description": value,
+    }
+    assert metadata_number_cuts(fields) == (["description"] if flagged else [])
 
 
 def test_version_list_is_not_flagged() -> None:

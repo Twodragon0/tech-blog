@@ -2,6 +2,7 @@
 
 import re
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 import yaml
@@ -14,23 +15,33 @@ from scripts.digest_quality_report import check_file
 # any other comma separates keywords ("키워드,429건", "429,5분").
 _KEYWORD_COMMA_RE = re.compile(r"(?<!\d),|,(?!\d{3}(?!\d))")
 _NUMBER_RE = re.compile(r"(?<![\d,])\d{1,3}(?:,\d{3})+(?!\d)|(?<![\d,])\d+")
+# A currency sign written against the number: "$1,100억", "US$1,100".
+_CURRENCY = r"(?:(?<![A-Z])[A-Z]{0,3}[$€£¥₩])?"
 _PUNCT = ",.:;()[]\"'‘’“”"
 # What follows a count head when the generator cut it: a keyword comma, a
 # joining particle, a list ending, the alt-text suffix, or the field end.
 _CUT_MARKER = r"(?=,(?!\d{3}(?!\d))|와|과| 등| 관련|$)"
 
 
-def _numbers(text: str) -> set[str]:
-    return set(_NUMBER_RE.findall(_KEYWORD_COMMA_RE.sub(" ", text or "")))
+def _numbers(text: str) -> Iterator[re.Match[str]]:
+    # The replacement keeps the length, so match positions fit the original text.
+    return _NUMBER_RE.finditer(_KEYWORD_COMMA_RE.sub(" ", text))
 
 
-def _words_before(text: str, number: str) -> set[str]:
-    """Non-empty words directly before each occurrence of number in text."""
-    pattern = rf"(\S+)\s+(?<![\d,]){re.escape(number)}(?!\d)"
-    return {w for m in re.finditer(pattern, text) if (w := m.group(1).strip(_PUNCT))}
+def _sign_and_word(before: str) -> tuple[str, str]:
+    """Currency sign written against a number, and the word before it."""
+    match = re.search(_CURRENCY + "$", before)
+    sign = match[0] if match else ""
+    words = before.removesuffix(sign).split()
+    return sign, words[-1].strip(_PUNCT) if words else ""
 
 
-def _bare_head_item(value: str, head: str, source_words: set[str]) -> bool:
+def _is_head(item: str, sign: str, head: str) -> bool:
+    """True when item is only the head. Alt text can also drop the sign."""
+    return item in (head, sign + head)
+
+
+def _bare_head_item(value: str, sign: str, head: str, source_words: set[str]) -> bool:
     """True when head is a whole keyword item right after an item from the source.
 
     "FakeGit, 7, WebDAV" for 7,600. The item before must come from the source
@@ -39,7 +50,7 @@ def _bare_head_item(value: str, head: str, source_words: set[str]) -> bool:
     """
     items = [item.strip() for item in _KEYWORD_COMMA_RE.split(value)]
     return any(
-        item == head
+        _is_head(item, sign, head)
         and previous
         and not previous[-1].isdigit()
         and {w.strip(_PUNCT) for w in previous.split()} <= source_words
@@ -63,30 +74,35 @@ def metadata_number_cuts(fields: dict) -> list[str]:
         for item in card.get("highlights") or []:
             if isinstance(item, dict):
                 sources.append(str(item.get("title") or ""))
-    grouped = {}
+    # (currency sign, number) -> words before it, and all words of each source
+    grouped: dict[tuple[str, str], tuple[set[str], list[set[str]]]] = {}
     for source in sources:
         words = {w.strip(_PUNCT) for w in source.split()}
-        for number in _numbers(source):
-            if "," in number:
-                before, contexts = grouped.setdefault(number, (set(), []))
-                before.update(_words_before(source, number))
+        for match in _numbers(source):
+            if "," in match[0]:
+                sign, word = _sign_and_word(source[: match.start()])
+                before, contexts = grouped.setdefault((sign, match[0]), (set(), []))
+                # "S3,100" is one token, so "AWS S" is not a word before a count.
+                gap = source[: match.start()].removesuffix(sign)[-1:]
+                if word and (gap.isspace() or gap == ","):
+                    before.add(word)
                 contexts.append(words)
     cut = []
     for name in ("description", "image_alt"):
         value = fields.get(name)
         if not isinstance(value, str):
             continue
-        have = _numbers(value)
-        for number, (before, contexts) in sorted(grouped.items()):
-            if number in have:
+        have = {(_sign_and_word(value[: m.start()])[0], m[0]) for m in _numbers(value)}
+        for (sign, number), (before, contexts) in sorted(grouped.items()):
+            if (sign, number) in have:
                 continue
             head, rest = number.split(",", 1)
-            marker = rf"(\S*)\s*(?<![\d,.]){head}{_CUT_MARKER}"
+            tail = rf",\s*{rest.split(',', 1)[0]}(?!\d)"
             if any(
-                m.group(1).strip(_PUNCT) in before
-                or re.match(rf",\s*{rest.split(',', 1)[0]}(?!\d)", value[m.end() :])
-                for m in re.finditer(marker, value)
-            ) or any(_bare_head_item(value, head, words) for words in contexts):
+                found == sign and (word in before or re.match(tail, value[m.end() :]))
+                for m in re.finditer(rf"(?<![\d,.]){head}{_CUT_MARKER}", value)
+                for found, word in [_sign_and_word(value[: m.start()])]
+            ) or any(_bare_head_item(value, sign, head, words) for words in contexts):
                 cut.append(name)
                 break
     return cut
