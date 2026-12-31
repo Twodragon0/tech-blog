@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-29T15:01:47.066060+00:00",
+  "updated_at": "2026-12-31T23:08:16.321225+00:00",
   "entries": [
-    {
-      "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
-      "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
-      "title": "Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That ",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
-      "title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/security/introducing-the-landing-zone-accelerator-on-aws-universal-configuration-and-lza-compliance-workbook/",
-      "title": "Introducing the Landing Zone Accelerator on AWS Universal Configuration and LZA ",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
-      "title": "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-      "title": "A more helpful creative agent in Google Flow",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://openai.com/index/the-judgement-bubble",
-      "title": "The judgement bubble",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-      "title": "How Gemini 4 is helping scientists accelerate their research",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-      "title": "How scientists really use AI, according to new data",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
-      "title": "3 things we learned from 60 million AI interactions",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/networking/introducing-source-based-nat-rules/",
-      "title": "Introducing source-based NAT rules: Deterministic egress on one managed gateway",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/",
-      "title": "Optimizing token usage with semantic caching",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/networking/make-your-website-ai-crawler-ready-with-cloud-cdn/",
-      "title": "Is your website AI-crawler ready? How to optimize content so bots can read it",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud/",
-      "title": "Query Google Maps Platform Geospatial Analytics in BigQuery with AI agents and s",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
-      "title": "Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI",
-      "published_date": "2026-12-16",
-      "expires_at": "2026-12-22T19:38:54.066280+00:00"
-    },
     {
       "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/",
       "title": "How to detect and defend against ARTEX AI agent activity in your AWS environment",
@@ -1164,6 +1074,96 @@
       "title": "North Korea Steals Record $6.96 Billion in Crypto in 2026, South Korean Intellig",
       "published_date": "2026-12-30",
       "expires_at": "2027-01-05T15:01:47.065988+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate ",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+      "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+      "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Dis",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+      "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Co",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+      "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+      "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now avail",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://aws.amazon.com/ko/blogs/tech/cj-oliveyoung-ai-content-review-aidlc/",
+      "title": "AI-DLC 워크숍에서 운영까지, CJ올리브영 콘텐츠 AI 검수 도입기",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=40098&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "암호학의 ‘주인공 증후군’이 보안을 해치는 이유",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=40097&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "AI 공격 도구 ARTEX가 로그에 남기는 흔적과 대응법",
+      "published_date": "2027-01-01",
+      "expires_at": "2027-01-07T23:08:16.320855+00:00"
     }
   ]
 }
