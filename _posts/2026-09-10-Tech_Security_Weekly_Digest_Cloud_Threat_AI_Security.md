@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Clou
 author: Twodragon
 comments: true
 image: /assets/images/2026-09-10-Tech_Security_Weekly_Digest_Cloud_Threat_AI_Security.svg
-image_alt: "U.S., Xinbi Guarantee Scam, 4, Threat matrix - security digest overview"
+image_alt: "보안 다이제스트 표지 (2026년 09월 10일): Xinbi Guarantee 사기 마켓플레이스 무력화와 4개 스파이 그룹의 동일 익스플로잇 키트 사용 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 09월 10일 주간 보안 다이제스트: 쿠버네티스·클라우드·AI 에이전트 (30건)"

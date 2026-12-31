@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Thre
 author: Twodragon
 comments: true
 image: /assets/images/2026-09-22-Tech_Security_Weekly_Digest_Threat_AI_Data_Go.svg
-image_alt: "9 21, LastPass Authenticator, 3 - security digest overview"
+image_alt: "보안 다이제스트 표지 (2026년 09월 22일): 9월 21일 위협 인텔리전스 보고서와 가짜 LastPass Authenticator 설치 프로그램 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 09월 22일 주간 보안 다이제스트: BYOVD EDR·북한 위협·제로데이 (29건)"

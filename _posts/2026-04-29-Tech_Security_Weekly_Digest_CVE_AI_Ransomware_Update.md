@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, CVE,
 author: Twodragon
 comments: true
 image: /assets/images/2026-04-29-Tech_Security_Weekly_Digest_CVE_AI_Ransomware_Update.svg
-image_alt: "Git Push, LofyGang, 3, VECT 2.0 - security digest overview"
+image_alt: "보안 다이제스트 표지 (2026년 04월 29일): 단일 Git Push로 악용 가능한 GitHub 취약점과 3년 만에 재등장한 LofyGang 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 04월 29일 주간 보안 다이제스트: 제로데이·랜섬웨어·BYOVD EDR (15건)"
