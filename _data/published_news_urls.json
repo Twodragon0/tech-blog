@@ -1,96 +1,6 @@
 {
-  "updated_at": "2026-12-31T23:08:16.321225+00:00",
+  "updated_at": "2027-01-02T06:38:17.747861+00:00",
   "entries": [
-    {
-      "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/",
-      "title": "How to detect and defend against ARTEX AI agent activity in your AWS environment",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/security/managing-vulnerabilities-across-the-software-lifecycle-on-aws/",
-      "title": "Managing vulnerabilities across the software lifecycle on AWS",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
-      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE B",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
-      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://openai.com/index/human-oversight-of-ai-research",
-      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://openai.com/index/how-we-built-intelligent-ui",
-      "title": "How we built Intelligent UI in ChatGPT",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://openai.com/index/introducing-gpt-live-1-2",
-      "title": "Introducing GPT-Live-1.2 with full-duplex video",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
-      "title": "Introducing GLM 5.4 on Amazon Bedrock",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
-      "title": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/startups/how-10-cybersecurity-startups-are-turning-autonomous-defense-into-a-growth-engine/",
-      "title": "How 10 cybersecurity startups are turning autonomous defense into a growth engin",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/",
-      "title": "How our field engineers fixed production issues faster with real-time agent eval",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/products/ai-machine-learning/top-gen-ai-how-to-guides-for-enterprise/",
-      "title": "88+ top gen AI how-to guides for enterprise",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
-    {
-      "url": "https://cloud.google.com/blog/topics/public-sector/interoperability-and-choice-in-the-agentic-era/",
-      "title": "Interoperability and choice in the agentic era",
-      "published_date": "2026-12-19",
-      "expires_at": "2026-12-26T05:24:15.964356+00:00"
-    },
     {
       "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
       "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
@@ -1164,6 +1074,96 @@
       "title": "AI 공격 도구 ARTEX가 로그에 남기는 흔적과 대응법",
       "published_date": "2027-01-01",
       "expires_at": "2027-01-07T23:08:16.320855+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+      "title": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without Us",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerabili",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+      "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templ",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+      "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Ye",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App S",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-47000-iran",
+      "title": "Bitcoin Price Falls to $47,000 After U.S. and Israel Strike Iran",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/magazine/where-cryptos-biggest-predictions-went-wrong-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Where crypto’s biggest predictions went wrong in 2026",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/magazine/bitcoin-mining-difficulty-posts-first-annual-decline-ai-reshapes-industry?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://www.coindesk.com/markets/2027/01/01/bitcoin-sinks-to-usd47-000-as-u-s-unleashes-fresh-attacks-on-iran",
+      "title": "Bitcoin sinks to $47,000 as U.S. unleashes fresh attacks on Iran",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=40177&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "1931년판 『The Joy of Cooking』을 EPUB으로 읽는다",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=40176&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "『Whole Earth Catalog』를 만든 스튜어트 브랜드가 세상을 떠남",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=40175&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Show HN: OoOpsie - CPU의 비순차 실행을 시각화하는 시뮬레이터",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=40173&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "통제 불능인 건 AI가 아니라 AI 기업의 CEO들이다",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
+    },
+    {
+      "url": "https://news.hada.io/topic?id=40171&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+      "title": "Ask HN: 특정 AI 업체에 종속되지 않기 위해 어떤 도구를 쓰시나요?",
+      "published_date": "2027-01-02",
+      "expires_at": "2027-01-09T06:38:17.747628+00:00"
     }
   ]
 }
