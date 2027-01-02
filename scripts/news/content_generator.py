@@ -353,7 +353,16 @@ _DANGLING_SUFFIXES_RE = re.compile(
 # Compound Korean units (5천만 = 50 million, 2억 5천 등) are matched greedily
 # so "5천만" is consumed as a single unit rather than leaving "만" dangling.
 _TRAILING_COUNT_RE = re.compile(
-    r"(?:\d+(?:천만|백만|억|조|천|만|%|\s?[GMK]B))\s*[,]?\s*$"
+    r"(?:(?<![\d.])(?<!\d,)(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
+    r"(?:천만|백만|억|조|천|만|%|\s?[GMK]B))"
+    r"\s*[,]?\s*$"
+)
+
+
+# Words that only qualify the number after them ("약 42,000건"). After 가짜 or
+# 위조, 약 is the noun "medicine" ("가짜 약 42,000정") and stays.
+_COUNT_QUALIFIER_TAIL_RE = re.compile(
+    r"(?:(?<!가짜)(?<!위조)\s+약|\s+(?:총|최대|최소|무려))\s*$"
 )
 
 
@@ -370,9 +379,14 @@ def _trim_dangling_particles(text: str, min_len: int = 6) -> str:
         _DANGLING_SUFFIXES_RE.search(text) or _TRAILING_COUNT_RE.search(text)
     ):
         stripped = _DANGLING_SUFFIXES_RE.sub("", text)
-        stripped = _TRAILING_COUNT_RE.sub("", stripped)
+        without_count = _TRAILING_COUNT_RE.sub("", stripped)
+        lost_number = without_count != stripped
+        stripped = without_count
         if " " in stripped:
-            stripped = stripped.rsplit(" ", 1)[0]
+            stripped, last = stripped.rsplit(" ", 1)
+            lost_number = lost_number or last[:1].isdigit()
+        if lost_number:
+            stripped = _COUNT_QUALIFIER_TAIL_RE.sub("", stripped)
         stripped = stripped.rstrip(" ,.")
         if stripped == text or not stripped:
             break
@@ -411,6 +425,62 @@ def _drop_dangling_lone_syllable(text: str, min_len: int = 12) -> str:
         text = trimmed
 
 
+_THOUSANDS_TAIL_RE = re.compile(r"\d{3}(?!\d)")
+
+
+def _is_number_separator(text: str, idx: int) -> bool:
+    """True for a thousands "," (42,000) or a decimal "." (1.5) at text[idx].
+
+    A comma needs exactly three digits after it, matching
+    _split_keyword_segments, so "429,5분간" stays a keyword boundary.
+    """
+    if not (0 < idx < len(text) - 1 and text[idx - 1].isdigit()):
+        return False
+    if text[idx] == ",":
+        return bool(_THOUSANDS_TAIL_RE.match(text, idx + 1))
+    return text[idx] == "." and text[idx + 1].isdigit()
+
+
+def _slice_keep_numbers(text: str, max_len: int) -> str:
+    """text[:max_len], backing off when the cut would split a number."""
+    if len(text) <= max_len:
+        return text
+    head = text[:max_len]
+    if not head:
+        return head
+    last, nxt = head[-1], text[max_len]
+    cut_after_digit = last.isdigit() and (
+        nxt.isdigit() or _is_number_separator(text, max_len)
+    )
+    cut_after_separator = _is_number_separator(text, max_len - 1)
+    if cut_after_digit or cut_after_separator:
+        # Drop only the number being cut: walk back over its digits and its own
+        # separators, stopping at a keyword comma such as the one in 429,55.
+        start = len(head)
+        while start > 0 and (
+            head[start - 1].isdigit() or _is_number_separator(text, start - 1)
+        ):
+            start -= 1
+        head = head[:start]
+    return head
+
+
+def _drop_orphan_qualifier(text: str, head: str) -> str:
+    """Drop a qualifier that ends head when the cut removed its number.
+
+    head is a prefix of text: "포함 약" from "포함 약 42,000건" becomes "포함".
+    """
+    head = head.rstrip(" ,.")
+    if text[len(head) :].lstrip()[:1].isdigit():
+        head = _COUNT_QUALIFIER_TAIL_RE.sub("", head)
+    return head
+
+
+def _finish_cut(text: str, head: str) -> str:
+    """Clean up head, a prefix of text, after a length cut."""
+    return _trim_dangling_particles(_drop_orphan_qualifier(text, head))
+
+
 def _smart_truncate_korean(text: str, max_len: int) -> str:
     """Truncate Korean text while preserving sentence/phrase boundaries.
 
@@ -427,21 +497,41 @@ def _smart_truncate_korean(text: str, max_len: int) -> str:
         return _trim_dangling_particles(text.rstrip(" ,.") if text else text)
 
     window = text[: max_len + 1]
-    # Prefer strong terminators
+    # Prefer strong terminators. Skip "," and "." inside numbers (42,000 / 1.5)
+    # so a count is never cut to its leading digits.
     for terminators in (".!?", ",;:—|"):
         cut = -1
-        for ch in terminators:
-            idx = window.rfind(ch)
-            if idx > cut:
+        for idx in range(len(window) - 1, -1, -1):
+            if window[idx] in terminators and not _is_number_separator(text, idx):
                 cut = idx
+                break
         if cut > max_len // 2:
-            return _trim_dangling_particles(window[:cut].rstrip(" ,."))
+            return _finish_cut(text, window[:cut])
 
     # Fall back to last space
     if " " in window:
-        return _trim_dangling_particles(window.rsplit(" ", 1)[0].rstrip(" ,."))
+        return _finish_cut(text, window.rsplit(" ", 1)[0])
 
-    return _trim_dangling_particles(text[:max_len].rstrip(" ,."))
+    return _finish_cut(text, _slice_keep_numbers(text, max_len))
+
+
+# Longest headline fragment used in a digest title.
+_TITLE_PHRASE_MAX_LEN = 26
+# A grouped count with its unit: "42,000건", "1억 3,300만 달러".
+_GROUPED_COUNT_RE = re.compile(
+    r"(?<![\d,.])(?:\d+(?:조|억)\s?)?\d{1,3}(?:,\d{3})+"
+    r"(?:(?:만|억|조)?\s?(?:달러|원)|건|명|개|곳|대|회|종|편)"
+)
+
+
+def _slice_title(title: str, max_len: int) -> str:
+    """title[:max_len] without a partial count: "3,300만 달러" never ends as "3,300"."""
+    head = _slice_keep_numbers(title, max_len)
+    for count in _GROUPED_COUNT_RE.finditer(title):
+        if count.start() < len(head) < count.end():
+            head = title[: count.start()]
+            break
+    return _drop_orphan_qualifier(title, head)
 
 
 def _extract_digest_title_phrases(
@@ -458,8 +548,8 @@ def _extract_digest_title_phrases(
 
         if len(candidate) < 8:
             candidate = raw_title.strip(" ,.")
-        if len(candidate) > 26:
-            candidate = _smart_truncate_korean(candidate, max_len=26)
+        if len(candidate) > _TITLE_PHRASE_MAX_LEN:
+            candidate = _smart_truncate_korean(candidate, _TITLE_PHRASE_MAX_LEN)
 
         # Trim dangling Korean particles (cut back to last noun)
         candidate = _trim_dangling_particles(candidate, min_len=6)
@@ -686,12 +776,22 @@ _DANGLING_KEYWORD_SEGMENT_TAIL_RE = re.compile(
 )
 
 
+# A comma between a digit and exactly three digits is a thousands separator
+# (42,000), not a keyword boundary.
+_KEYWORD_SEGMENT_SPLIT_RE = re.compile(r"(?<!\d),|,(?!\d{3}(?!\d))")
+
+
+def _split_keyword_segments(text: str) -> list[str]:
+    """Split comma-separated keywords without breaking numbers like 42,000."""
+    return _KEYWORD_SEGMENT_SPLIT_RE.split(text)
+
+
 def _clean_title_keywords_segments(title_keywords: str) -> str:
     """Trim dangling connectives/adverbial endings from each comma-separated keyword segment."""
     if not title_keywords:
         return title_keywords
     cleaned_parts = []
-    for raw_part in title_keywords.split(","):
+    for raw_part in _split_keyword_segments(title_keywords):
         part = _normalize_korean_verb_endings(raw_part.strip())
         while len(part) > 4 and _DANGLING_KEYWORD_SEGMENT_TAIL_RE.search(part):
             next_part = _DANGLING_KEYWORD_SEGMENT_TAIL_RE.sub("", part).rstrip(" ,.")
@@ -776,7 +876,7 @@ def _build_clean_description(
     """품질 검증된 description 생성 - 단어 나열 방지"""
     title_keywords = _clean_title_keywords_segments(title_keywords)
     # title_keywords에서 핵심 구문 3개를 추출하여 자연스러운 문장 구성
-    parts = [p.strip() for p in title_keywords.split(",") if p.strip()]
+    parts = [p.strip() for p in _split_keyword_segments(title_keywords) if p.strip()]
     if len(parts) >= 3:
         keywords_text = f"{parts[0]}, {parts[1]}, {parts[2]}"
     elif len(parts) == 2:
@@ -821,6 +921,28 @@ def _build_clean_description(
     return _normalize_korean_verb_endings(desc[:300])
 
 
+def _join_with_and(topics: List[str]) -> str:
+    """Join topics with 와/과 by the last sound of the word before.
+
+    Hangul, digits and % (퍼센트) have a known reading. A Latin word does not (npm
+    ends in a consonant sound, Linux is read 리눅스), so it and any other symbol
+    take 및, which never changes.
+    """
+    joined = topics[0]
+    for topic in topics[1:]:
+        last = re.sub(r"[\s'\"’”)\]}>」』]+$", "", joined)[-1:]
+        if re.fullmatch(r"[가-힣]", last):
+            joined += "과 " if _has_batchim(last) else "와 "
+        elif last.isdigit():
+            joined += "와 " if last in "2459" else "과 "
+        elif last == "%":
+            joined += "와 "
+        else:
+            joined += " 및 "
+        joined += topic
+    return joined
+
+
 def _build_clean_image_alt(
     title_keywords: str,
     mode: str,
@@ -829,7 +951,7 @@ def _build_clean_image_alt(
 ) -> str:
     """품질 검증된 image_alt 생성."""
     if mode == "security":
-        raw_topics = [part.strip() for part in title_keywords.split(",")]
+        raw_topics = [part.strip() for part in _split_keyword_segments(title_keywords)]
         cleaned_topics: List[str] = []
         seen: set[str] = set()
 
@@ -838,7 +960,7 @@ def _build_clean_image_alt(
             if not topic:
                 continue
             # 숫자만 있는 조각(예: "2026", "15건")은 제외하되, CVE-2026-1234 같은 고유명사는 유지.
-            if re.fullmatch(r"(?:#?\d+|#?\d+\s*건)", topic):
+            if re.fullmatch(r"#?\d[\d,]*(?:\s*건)?", topic):
                 continue
             if topic not in seen:
                 cleaned_topics.append(topic)
@@ -854,11 +976,13 @@ def _build_clean_image_alt(
                 " ,;:-()[]{}"
             )
             if context_topic and not re.fullmatch(
-                r"(?:#?\d+|#?\d+\s*건)", context_topic
+                r"#?\d[\d,]*(?:\s*건)?", context_topic
             ):
                 cleaned_topics.append(context_topic)
 
-        topics_text = "와 ".join(cleaned_topics) if cleaned_topics else "핵심 보안 이슈"
+        topics_text = (
+            _join_with_and(cleaned_topics) if cleaned_topics else "핵심 보안 이슈"
+        )
         date_text = date_str.strip() or "이번 주"
         date_match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", date_text)
         if date_match:
@@ -875,8 +999,11 @@ def _build_clean_image_alt(
     alt_text = re.sub(r"\s*,\s*,\s*", ", ", alt_text)
     alt_text = re.sub(r"\s{2,}", " ", alt_text)
     alt_text = alt_text.strip(" ,;:-")
-    # 너무 짧거나 폴백인 경우 mode 기반 기본값
-    if not alt_text or alt_text == "Security News Update" or len(alt_text) < 10:
+    # 너무 짧거나 폴백인 경우 mode 기반 기본값. Thousands separators used to be
+    # spaced ("42, 000"); count them that way so keeping 42,000 intact does not
+    # push a short alt text under the threshold.
+    measured_len = len(re.sub(r"(?<=\d),(?=\d{3})", ", ", alt_text))
+    if not alt_text or alt_text == "Security News Update" or measured_len < 10:
         suffix = "security" if mode == "security" else "tech"
         return f"Weekly {suffix} digest overview"
     suffix = "security" if mode == "security" else "tech"
@@ -891,22 +1018,46 @@ def _has_batchim(char: str) -> bool:
     return (code % 28) != 0
 
 
+_DOTTED_LIST_TAIL_RE = re.compile(r"(?<!\S)\.\w+\s*,\s*\.\w+$")
+
+
+def _cut_dotted_list(phrases: List[str], news_items: List[Dict]) -> bool:
+    """True when a phrase stops in the middle of its headline's dotted list.
+
+    "공격자들이 .gh, .sl" from "공격자들이 .gh, .sl, .as 레지스트리를 탈취해" reads as
+    noise whatever its score. The headline has to go on with another dotted
+    token, so a whole list (".exe, .dll, 다음 달부터 적용") or ".NET" is not affected.
+    """
+    cut = [p for p in phrases if _DOTTED_LIST_TAIL_RE.search(p)]
+    if not cut:
+        return False
+    headlines = [
+        re.sub(r"\s+", " ", _korean_display_title(item, max_len=72)).strip()
+        for item in news_items[:8]
+    ]
+    return any(
+        h.startswith(p) and re.match(r"\s*,\s*\.\w", h[len(p) :])
+        for p in cut
+        for h in headlines
+    )
+
+
 def _title_quality_score(title: str) -> int:
     """제목 품질 점수 (0-100). 낮을수록 나쁨."""
     score = 100
     # Dangling Korean particles at phrase boundaries (shared with trim helper)
-    for part in title.split(","):
+    for part in _split_keyword_segments(title):
         stripped = part.strip()
         if _DANGLING_SUFFIXES_RE.search(stripped):
             score -= 20
         elif _TRAILING_COUNT_RE.search(stripped):
             score -= 15
     # Too many commas = keyword soup
-    comma_count = title.count(",")
+    comma_count = len(_split_keyword_segments(title)) - 1
     if comma_count > 4:
         score -= 15
     # Very short phrases between commas
-    parts = [p.strip() for p in title.split(",")]
+    parts = [p.strip() for p in _split_keyword_segments(title)]
     short_parts = sum(1 for p in parts if len(p) < 4)
     score -= short_parts * 10
     # Repeated words
@@ -988,16 +1139,16 @@ def _build_digest_title(news_items: List[Dict], mode: str = "security") -> str:
         score = _title_quality_score(title)
         logging.info(f"[Title QA] score={score} title={title!r}")
         # Quality gate: reject low-quality titles
-        if score < 50:
+        if score < 50 or _cut_dotted_list(headline_phrases, news_items):
             label_title = ", ".join(_extract_digest_title_labels(news_items, mode=mode))
             if label_title:
-                fallback = label_title[:80].rstrip(" ,.")
-                logging.warning(f"[Title QA] fallback={fallback!r} (score {score}<50)")
+                fallback = _slice_title(label_title, 80)
+                logging.warning(f"[Title QA] fallback={fallback!r} (score {score})")
                 return fallback
         if len(title) <= 80:
             return title
         # Over 80 chars: trim at word boundary rather than silently falling through
-        trimmed = title[:77].rstrip(" ,.")
+        trimmed = _slice_title(title, 77)
         logging.info(f"[Title QA] trimmed to 80 chars: {trimmed!r}")
         return trimmed
 
