@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, 
 author: Twodragon
 comments: true
 image: /assets/images/2026-07-29-Tech_Security_Weekly_Digest_AI_Botnet_Zero-Day_Cloud.svg
-image_alt: "Claude AI, Tengu Botnet, 24, 650 BMC - security digest overview"
+image_alt: "Claude AI, Tengu Botnet, BMC 24,650개 - security digest overview"
 toc: true
 summary_card:
   title: "2026년 07월 29일 주간 보안 다이제스트: Telnetd·제로데이·AI 에이전트 (29건)"

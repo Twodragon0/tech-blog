@@ -6,12 +6,12 @@ last_modified_at: 2026-12-26T15:05:53+09:00
 categories: [security, devsecops]
 tags: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, Go, Bitcoin]
 excerpt: "2026년 12월 26일 공개된 17건의 위협·취약점 가운데 ‘INTERPOL 주도 사이버 사기 작전’ 소식 · ‘공격자, 351,000개 이상 사이트를 스캔한 WordPress’ 소식이 즉각 대응 우선순위에 올랐습니다. 각 항목의 원문 링크를 함께 실어 1차 출처에서 바로 확인할 수 있습니다."
-description: "2026년 12월 26일 보안 뉴스 요약. The Hacker News 등 17건을 분석하고 INTERPOL 주도 사이버 사기 작전, 공격자, 351 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 실무 대응 방안을 한곳에서 확인하세요. CVE, 패치, 인프라 보안 이슈를 빠르게 파악하세요."
+description: "2026년 12월 26일 보안 뉴스 요약. The Hacker News 등 17건을 분석하고 INTERPOL 주도 사이버 사기 작전, 351,000개 이상 사이트를 스캔한 WordPress 캠페인 등 DevSecOps 대응 포인트를 정리합니다. 주간 보안 위협 동향과 대응 방안을 확인하세요."
 keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, AI, Go, Bitcoin]
 author: Twodragon
 comments: true
 image: /assets/images/2026-12-26-Tech_Security_Weekly_Digest_AI_Docker_Go.svg
-image_alt: "보안 다이제스트 표지 (2026년 12월 26일): INTERPOL 주도 사이버 사기 작전와 공격자 관련 주요 소식 요약 이미지"
+image_alt: "보안 다이제스트 표지 (2026년 12월 26일): INTERPOL 주도 사이버 사기 작전과 WordPress 캠페인 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 12월 26일 주간 보안 다이제스트: 패치·보안 위협·블록체인 (17건)"
