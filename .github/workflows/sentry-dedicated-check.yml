@@ -1,0 +1,84 @@
+name: Sentry dedicated credential check
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      # Fail visibly instead of skipping: a skipped job reports success without checking anything.
+      - name: Require main in this repository
+        env:
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          if [ "$REPO" != "Twodragon0/tech-blog" ] || [ "$REF" != "refs/heads/main" ]; then
+            echo "::error::Run this check from main in Twodragon0/tech-blog."
+            exit 1
+          fi
+      - name: Check dedicated project and issue access
+        env:
+          TOKEN: ${{ secrets.SENTRY_MONITOR_AUTH_TOKEN }}
+          ORG: ${{ secrets.SENTRY_ORG }}
+          PROJECT: ${{ secrets.SENTRY_PROJECT }}
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          token, org, project = (os.environ.get(k, "") for k in ("TOKEN", "ORG", "PROJECT"))
+          if not re.fullmatch(r"[!-~]+", token):
+              raise SystemExit("credential: missing or malformed")
+          if not all(re.fullmatch(r"[A-Za-z0-9_-]+", s) for s in (org, project)):
+              raise SystemExit("target: missing or malformed")
+
+          opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+          def fetch(stage, path):
+              try:
+                  req = urllib.request.Request("https://sentry.io/api/0/" + path,
+                      headers={"Authorization": "Bearer " + token, "Accept": "application/json"})
+                  with opener.open(req, timeout=15) as response:
+                      if response.status != 200:
+                          raise SystemExit(stage + ": unexpected status")
+                      body = response.read(1048577)
+                      if len(body) > 1048576:
+                          raise SystemExit(stage + ": oversized response")
+                      return json.loads(body.decode("utf-8"))
+              except urllib.error.HTTPError as exc:
+                  raise SystemExit(f"{stage}: HTTP {exc.code}") from None
+              except Exception:
+                  raise SystemExit(stage + ": transport or response error") from None
+
+          info = fetch("project", f"projects/{org}/{project}/")
+          if not isinstance(info, dict) or not re.fullmatch(r"[0-9]+", str(info.get("id", ""))):
+              raise SystemExit("project: invalid response")
+          if project not in (str(info["id"]), info.get("slug")):
+              raise SystemExit("project: target mismatch")
+          organization = info.get("organization")
+          if not isinstance(organization, dict):
+              raise SystemExit("project: invalid organization")
+          org_id = str(organization.get("id", ""))
+          if organization.get("slug") != org and not (org.isdigit() and org_id == org):
+              raise SystemExit("project: organization mismatch")
+          print("project: HTTP 200")
+          query = urllib.parse.urlencode({"project": info["id"], "query": "is:unresolved", "limit": 1})
+          issues = fetch("issues", f"organizations/{org}/issues/?{query}")
+          # An empty list also confirms read access when no unresolved issues match.
+          if not isinstance(issues, list) or not all(isinstance(i, dict) for i in issues):
+              raise SystemExit("issues: invalid response")
+          print("issues: HTTP 200")
+          PY
