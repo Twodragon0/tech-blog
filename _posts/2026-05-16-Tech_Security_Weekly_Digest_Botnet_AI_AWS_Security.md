@@ -11,7 +11,7 @@ keywords: [Security-Weekly, DevSecOps, Cloud-Security, Weekly-Digest, 2026, Botn
 author: Twodragon
 comments: true
 image: /assets/images/2026-05-16-Tech_Security_Weekly_Digest_Botnet_AI_AWS_Security.svg
-image_alt: "Turla, Kazuar P2P, AWS AI, 45 - security digest overview"
+image_alt: "보안 다이제스트 표지 (2026년 05월 16일): Kazuar 봇넷화 관련 주요 소식 요약 이미지"
 toc: true
 summary_card:
   title: "2026년 05월 16일 주간 보안 다이제스트: BYOVD EDR·AI 에이전트·쿠버네티스 (13건)"
