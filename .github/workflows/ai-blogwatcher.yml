@@ -104,7 +104,7 @@ jobs:
       DRY_RUN: ${{ github.event.inputs.dry_run || github.event.client_payload.dry_run || 'false' }}
       FORCE_PUBLISH: ${{ github.event.inputs.force_publish || github.event.client_payload.force_publish || 'false' }}
       USE_AI: ${{ github.event.inputs.use_ai || github.event.client_payload.use_ai || 'auto' }}
-      RUN_CHECKS: ${{ github.event.inputs.run_checks || github.event.client_payload.run_checks || 'true' }}
+      RUN_CHECKS: ${{ format('{0}', github.event.inputs.run_checks) || format('{0}', github.event.client_payload.run_checks) || 'true' }}
       BLOGWATCHER_NEWS_URL: ${{ github.event.client_payload.collected_news_url || '' }}
       BLOGWATCHER_NEWS_JSON: ${{ github.event.client_payload.collected_news_json || '' }}
       BLOGWATCHER_PAYLOAD: ${{ toJson(github.event.client_payload) }}
