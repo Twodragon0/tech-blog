@@ -14,11 +14,8 @@ The workflow now runs that regeneration as a self-heal step before the corpus
 gate and stages the three files into the digest commit. This guard fails if the
 regen call, its ordering, or the ``git add`` disappears.
 
-It also pins the schedule: a primary run off the top of the hour (the 00:00 UTC
-slot was regularly delayed 3-5 h and once 19 h, which moved the 11-17 digest to
-11-18) plus a same-day retry. Both must stay inside 00:00-14:59 UTC so the KST
-filename date and the UTC permalink date agree; the retry is a no-op when the
-day's post exists (``same_day_exists``).
+The morning run uses the previous UTC day. Check both KST slots and the
+publisher's early-morning redirect contract in test_publisher_midnight_redirect.
 """
 
 from __future__ import annotations
@@ -72,12 +69,11 @@ def test_regenerated_tier2_files_are_staged_into_the_digest_commit():
 def test_schedule_is_off_the_hour_with_a_same_day_retry():
     on = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))[True]
     crons = [entry["cron"] for entry in on["schedule"]]
-    assert len(crons) == 2, crons
+    slots = []
     for cron in crons:
-        minute, hour = cron.split()[:2]
-        assert minute != "0", (
-            f"{cron}: the top of the hour is GitHub's most delayed slot"
-        )
-        assert 0 <= int(hour) <= 14, (
-            f"{cron}: must stay inside the same KST and UTC date"
-        )
+        minute, hour, *days = cron.split()
+        assert days == ["*", "*", "*"]
+        minute, hour = int(minute), int(hour)
+        assert 0 <= hour < 24
+        slots.append(((hour + 9) % 24, minute))
+    assert slots == [(6, 23), (15, 17)]

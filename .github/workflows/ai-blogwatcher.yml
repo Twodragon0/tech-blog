@@ -4,11 +4,9 @@ on:
   repository_dispatch:
     types: [ai_blogwatcher]
   schedule:
-    # Off the top of the hour: the 00:00 UTC slot ran 3-5 h late and once 19 h
-    # (the 11-17 digest landed as 11-18). The retry is a no-op once the day's
-    # post exists (same_day_exists). Keep both inside 00:00-14:59 UTC so the
-    # KST filename date and the UTC permalink date agree.
-    - cron: "23 0 * * *"  # 09:23 KST
+    # The morning trigger falls on the previous UTC date. Use the KST
+    # manifest and pre-09:00 redirect. The retry skips an existing digest.
+    - cron: "23 21 * * *"  # 06:23 KST
     - cron: "17 6 * * *"  # 15:17 KST retry
   workflow_dispatch:
     inputs:
@@ -313,6 +311,22 @@ jobs:
           python3 scripts/blogwatcher_manifest.py resolve \
             --manifest .blogwatcher-publish.json \
             --github-output "$GITHUB_OUTPUT"
+
+      - name: L20 render pre-flight
+        if: steps.check_post.outputs.post_created == 'true' && env.RUN_CHECKS == 'true' && env.DRY_RUN != 'true'
+        shell: bash
+        run: |
+          # Catch renderer drift before any QR repair or the full corpus suite.
+          version=$(python3 -c 'from importlib.metadata import version; print(version("qrcode"))')
+          if ! grep -Fxq "qrcode[pil]==$version" requirements-blogwatcher.txt; then
+            echo "::error::Installed qrcode does not match the reviewed BlogWatcher pin."
+            exit 1
+          fi
+          if ! compgen -G '_data/l20_covers/*.yml' >/dev/null || [[ ! -f scripts/l20_drift_baseline.txt ]]; then
+            echo "::error::Missing L20 specs or drift baseline."
+            exit 1
+          fi
+          python3 scripts/upgrade_l20_cover.py --all --check --baseline scripts/l20_drift_baseline.txt
 
       - name: Verify L20 cover (QR block present)
         if: steps.check_post.outputs.post_created == 'true' && env.DRY_RUN != 'true'
